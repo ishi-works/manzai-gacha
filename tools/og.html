@@ -1,0 +1,23 @@
+<!DOCTYPE html><html lang="ja"><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Zen+Kaku+Gothic+New:wght@700;900&display=swap" rel="stylesheet">
+<style>
+html,body{margin:0;width:1200px;height:630px;overflow:hidden}
+body{background:#d42a1c;color:#fff;font-family:"Zen Kaku Gothic New",sans-serif;display:grid;grid-template-columns:auto 1fr;gap:56px;padding:56px 70px;box-sizing:border-box}
+.mk{writing-mode:vertical-rl;background:#fffaf0;color:#1b1511;font-family:"Dela Gothic One";font-size:80px;line-height:1.05;padding:24px 20px;letter-spacing:.02em!important;white-space:nowrap;border-radius:6px;box-shadow:0 10px 0 #00000033;text-align:center;letter-spacing:.06em;height:518px;box-sizing:border-box}
+h1{font-family:"Dela Gothic One";font-weight:400;font-size:64px;line-height:1.15;margin:8px 0 20px}
+p{font-size:30px;font-weight:700;margin:0 0 26px;line-height:1.45}
+.b{display:grid;grid-template-columns:repeat(8,1fr);gap:7px;margin-top:6px}
+.b i{height:30px;border-radius:4px;background:#ffffff26}
+.l0{background:#f6e4dc!important}.l1{background:#f1c3b5!important}.l2{background:#e98d77!important}.l3{background:#de5a42!important}.l4{background:#a51d12!important}.g{background:#f0b400!important}
+.u{position:absolute;right:70px;bottom:40px;font-size:24px;font-weight:700;opacity:.9}
+</style></head><body>
+<div class="mk">漫才ガチャ</div>
+<div><h1>あなたのコンビは<br>漫才グランプリで<br>優勝できる？</h1>
+<p>才能も相方もガチャで決まる。<br>結成15年のラストイヤーまで挑み続けよう。</p>
+<div class="b" id="b"></div></div>
+<div class="u">ishiworks.net/manzai-gacha</div>
+<script>
+const rows=[[0],[1],[1],[2],[3],[4],[2],[4],[5],[7]];let h="";
+for(const [lv] of rows.slice(-4)){for(let r=0;r<8;r++)h+=`<i class="${r<=lv?(r>=5?"g":"l"+Math.min(r,4)):""}"></i>`}
+document.getElementById("b").innerHTML=h;
+</script></body></html>

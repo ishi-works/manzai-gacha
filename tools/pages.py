@@ -1,0 +1,211 @@
+"""Generate the text pages (about, data, privacy, contact) for 漫才ガチャ."""
+import json, pathlib
+
+ROOT = pathlib.Path(__file__).resolve().parent.parent
+U = "https://ishiworks.net/manzai-gacha/"
+GAME = "漫才ガチャ"
+
+CSS = """:root{color-scheme:light dark;--bg:light-dark(#fffdf8,#14100e);--ink:light-dark(#1b1511,#f3ece4);--mute:light-dark(#6e625a,#a99c92);--line:light-dark(#eadfd3,#2e2520);--ver:#d42a1c;--ver2:light-dark(#a51d12,#ff6a55)}
+*{box-sizing:border-box;min-width:0}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.85 "Zen Kaku Gothic New","Hiragino Sans","Yu Gothic",sans-serif}
+header{background:var(--ver);color:#fff;padding:14px max(5vw,16px)}header a{color:#fff;font-weight:700;text-decoration:none}
+main{max-width:780px;margin:0 auto;padding:24px 18px 60px}a{color:var(--ver2)}
+h1{font-size:30px;line-height:1.3;margin:8px 0 18px}h2{font-size:21px;margin:34px 0 8px;border-bottom:2px solid var(--ver);padding-bottom:4px}h3{font-size:17px;margin:22px 0 4px}
+.lead{font-size:17px}.note{font-size:13px;color:var(--mute)}
+table{width:100%;border-collapse:collapse;font-size:15px;margin:10px 0}th,td{border-bottom:1px solid var(--line);padding:7px 6px;text-align:left;vertical-align:top}th{font-weight:700}td.n,th.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.tw{overflow-x:auto}.cta{display:inline-block;background:var(--ver);color:#fff;text-decoration:none;font-weight:700;border-radius:10px;padding:10px 22px;margin:8px 0}
+nav.links{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:14px;margin-top:40px;padding-top:16px;border-top:1px solid var(--line)}"""
+
+NAV = ('<nav class="links"><a href="./">ゲームで遊ぶ</a><a href="about.html">遊び方と仕組み</a>'
+       '<a href="data.html">大会のデータと出典</a><a href="privacy.html">プライバシーポリシー</a>'
+       '<a href="contact.html">運営者・お問い合わせ</a><a href="/">ほかの作品</a></nav>')
+
+
+def page(slug, title, desc, body):
+    crumbs = {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
+        {"@type": "ListItem", "position": 1, "name": GAME, "item": U},
+        {"@type": "ListItem", "position": 2, "name": title, "item": U + slug}]}
+    html = f"""<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{title}｜{GAME}</title>
+<meta name="description" content="{desc}">
+<link rel="canonical" href="{U}{slug}">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="article">
+<meta property="og:url" content="{U}{slug}">
+<meta property="og:title" content="{title}｜{GAME}">
+<meta property="og:description" content="{desc}">
+<meta property="og:image" content="{U}og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;700&display=swap" rel="stylesheet">
+<style>{CSS}</style>
+<script type="application/ld+json">{json.dumps(crumbs, ensure_ascii=False)}</script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6886239413739998" crossorigin="anonymous"></script>
+</head>
+<body>
+<header><a href="./">← {GAME}（ゲーム）</a></header>
+<main>
+<h1>{title}</h1>
+{body.strip()}
+{NAV}
+<p class="note">© 2026 ishi-works</p>
+</main>
+</body>
+</html>
+"""
+    (ROOT / slug).write_text(html, encoding="utf-8")
+
+
+ABOUT = """
+<p class="lead">「漫才ガチャ」は、漫才コンビの芸人人生を1年ずつ生きるブラウザゲームです。才能や入口はガチャで決まり、人生ゲームのような出来事と分かれ道を越えながら、年末の漫才グランプリで優勝を目指します。無料で、登録もいりません。</p>
+<p><a class="cta" href="./">ゲームで遊ぶ</a></p>
+
+<h2>遊び方</h2>
+<ol>
+<li>「ガチャを回す」で、コンビ名、入口、出身、相方との出会い、結成時の年齢、才能（ネタ力・掛け合い・華を★1〜5）、実家の太さが決まります。気に入らなければ3回まで引き直せます。</li>
+<li>毎年、過ごし方を4つから選びます。<b>ネタを書きまくる</b>（ネタ力が伸びる）、<b>劇場に出まくる</b>（掛け合いが伸びる）、<b>バイトを増やす</b>（お金が増える）、<b>SNS・動画に力を入れる</b>（華と知名度が伸びる）。</li>
+<li>1年のあいだに、芸人としての出来事と、私生活の出来事が起きます。年によっては「分かれ道」が現れ、2つの選択肢から選びます。</li>
+<li>年末には漫才グランプリが開かれ、1回戦・2回戦・3回戦・準々決勝・準決勝・決勝・最終決戦と勝ち上がります。どこまで進んだかが戦績表に記録されます。</li>
+<li>優勝するか、コンビを解散するか、結成15年のラストイヤーが終わるとゲーム終了です。最後に「その後の人生」が表示され、結果をLINEやXで共有できます。</li>
+</ol>
+<p>「おまかせで最後まで」を押すと、過ごし方と分かれ道を自動で選んで最後まで進みます。</p>
+
+<h2>分かれ道の例</h2>
+<ul>
+<li>相方と大ゲンカした。自分から謝るか、本音でぶつかるか。</li>
+<li>バイト先の店長に「社員にならないか」と誘われた。</li>
+<li>別の事務所から移籍の誘いが来た。</li>
+<li>東京に拠点を移すか、地元の劇場に残るか。</li>
+<li>大物の先輩から番組のロケに誘われた。ただし大会の時期と重なる。</li>
+<li>恋人に「そろそろ将来のこと、考えてる？」と聞かれた。</li>
+<li>相方が「ピンでやってみたい」と言い出した。</li>
+<li>来年はラストイヤー。すべてを懸けるか、いつも通りにやるか。</li>
+</ul>
+
+<h2>大会の勝ち上がりの仕組み</h2>
+<p>コンビの実力は、ネタ力・掛け合い・華・芸歴・知名度から計算します。大会では、その年の調子（運）と各回戦の出来が加わり、回戦ごとの合格ラインを超えると次に進めます。準決勝で敗れても、まれに敗者復活戦から決勝に進めます。決勝では最終決戦に残り、さらに勝ち抜くと優勝です。</p>
+<p>芸歴が長くなるほど実力は伸びやすいですが、やる気が尽きると解散してしまいます。1回戦や2回戦で負け続けると、やる気は年々減りやすくなります。お金が尽きると借金がふくらみ、やる気にも響きます。</p>
+
+<h2>どれくらいの確率で優勝できる？</h2>
+<p>過ごし方と分かれ道をランダムに選んで4万回遊んだときの結果です（ゲームのバージョンによって少し変わります）。</p>
+<div class="tw"><table>
+<thead><tr><th>1回の芸人人生で一度でも</th><th class="n">確率</th></tr></thead>
+<tbody>
+<tr><td>3回戦に進む</td><td class="n">約78%</td></tr>
+<tr><td>準々決勝に進む</td><td class="n">約54%</td></tr>
+<tr><td>準決勝に進む</td><td class="n">約35%</td></tr>
+<tr><td>決勝に進む</td><td class="n">約11%</td></tr>
+<tr><td>最終決戦に残る</td><td class="n">約4%</td></tr>
+<tr><td>優勝する</td><td class="n">約0.9%</td></tr>
+<tr><td>（解散で終わる）</td><td class="n">約56%</td></tr>
+</tbody></table></div>
+<p>ゲームとして遊べるように、実際よりかなり甘くしています。実際の大会は1万組以上がエントリーし、優勝するのは1組だけです。くわしくは<a href="data.html">大会のデータと出典</a>をご覧ください。</p>
+
+<h2>よくある質問</h2>
+<h3>M-1グランプリの公式ゲームですか？</h3>
+<p>いいえ、非公式のファンゲームです。ゲームに出てくる大会・コンビ・出来事はすべて架空で、大会の仕組みや進出数を実在の大会から参考にしています。M-1グランプリ事務局や関係各社とは関係ありません。</p>
+<h3>実在の芸人は出てきますか？</h3>
+<p>出てきません。コンビ名は単語の組み合わせで自動的に作っています。</p>
+<h3>入口の「NSC」とは？</h3>
+<p>お笑いの大手事務所が運営する養成所です。ゲームでは、入口によって最初の才能に少し差がつきます（たとえば大学のお笑いサークル出身はネタ力が少し高め）。</p>
+<h3>データは保存されますか？</h3>
+<p>これまでのコンビの結果（コンビ名・芸歴・最高成績）だけを、お使いのブラウザに保存します。サーバーには送りません。</p>
+"""
+
+DATA = """
+<p class="lead">ゲームの大会は、実在する年末の漫才の大会「M-1グランプリ」を参考にしています。ここでは、参考にした実際の数字と、ゲームでの扱いをまとめます。</p>
+
+<h2>エントリー数の移り変わり</h2>
+<p>エントリーは年々増えていて、2024年に初めて1万組を超えました。</p>
+<div class="tw"><table>
+<thead><tr><th>年</th><th class="n">エントリー数</th><th>メモ</th></tr></thead>
+<tbody>
+<tr><td>2001年</td><td class="n">1,603組</td><td>第1回</td></tr>
+<tr><td>2017年</td><td class="n">4,094組</td><td></td></tr>
+<tr><td>2021年</td><td class="n">6,017組</td><td>当時の過去最多</td></tr>
+<tr><td>2022年</td><td class="n">7,261組</td><td>1年での増加数も過去最多</td></tr>
+<tr><td>2024年</td><td class="n">10,330組</td><td>初めて5桁に</td></tr>
+<tr><td>2025年</td><td class="n">11,521組</td><td></td></tr>
+<tr><td>2026年</td><td class="n">12,663組</td><td>過去最多</td></tr>
+</tbody></table></div>
+<p class="note">報道にもとづく数字です。掲載していない年は、確かめられた数字が見つからなかったためです。</p>
+
+<h2>どこまで進めるか（例年の目安）</h2>
+<div class="tw"><table>
+<thead><tr><th>段階</th><th class="n">進出するコンビ</th><th>ゲームでの扱い</th></tr></thead>
+<tbody>
+<tr><td>1回戦</td><td class="n">約1万2,000組</td><td>アマチュアも含めて誰でも出場</td></tr>
+<tr><td>3回戦</td><td class="n">約400組</td><td>2024年の報道より</td></tr>
+<tr><td>準々決勝</td><td class="n">約100〜130組</td><td>シードのコンビを含む</td></tr>
+<tr><td>準決勝</td><td class="n">約30組</td><td></td></tr>
+<tr><td>決勝</td><td class="n">10組</td><td>準決勝から9組＋敗者復活戦から1組</td></tr>
+<tr><td>最終決戦</td><td class="n">3組</td><td>決勝の上位3組</td></tr>
+<tr><td>優勝</td><td class="n">1組</td><td></td></tr>
+</tbody></table></div>
+<p>2回戦に進む数は、まとまった公表が見つからなかったため載せていません。出場できるのは結成15年以内のコンビで、ゲームでも結成15年目を「ラストイヤー」としています。</p>
+
+<h2>実際の大会とゲームの違い</h2>
+<ul>
+<li>ゲームの主人公は、プロとして芸人人生を始めたコンビです。実際のエントリーには、アマチュアや、その年だけ組んだコンビも多く含まれます。</li>
+<li>実際に1組が優勝する確率は、2026年のエントリー数で割ると約1万2,663分の1（約0.008%）です。ゲームでは遊べるように、1回の芸人人生で約1%の確率で優勝できるようにしています。</li>
+<li>出来事や分かれ道、解散の起こりやすさはゲームとしての調整で、統計にもとづくものではありません。</li>
+</ul>
+
+<h2>出典</h2>
+<ul>
+<li><a href="https://natalie.mu/owarai/news/496393" target="_blank" rel="noopener">「M-1グランプリ」エントリー総数が過去最多を更新、1年での増加数も歴代最高</a>（お笑いナタリー、2022年）</li>
+<li><a href="https://natalie.mu/owarai/news/646328" target="_blank" rel="noopener">「M-1グランプリ2025」準々決勝進出者の発表</a>（お笑いナタリー、2025年）</li>
+<li><a href="https://www.oricon.co.jp/news/2415761/full/" target="_blank" rel="noopener">M-1グランプリ2025 エントリー数の報道</a>（ORICON NEWS）</li>
+<li><a href="https://tinpanblog.com/?p=72441" target="_blank" rel="noopener">M-1グランプリ2026 1回戦の結果まとめ</a>（2026年のエントリー数 12,663組）</li>
+</ul>
+<p class="note">「M-1グランプリ」は、M-1グランプリ事務局が主催する大会の名称です。本サイトは非公式で、主催者とは関係ありません。</p>
+"""
+
+PRIVACY = """
+<p>「漫才ガチャ」（以下「本サイト」）は、ishiworks.net（以下「運営者」）が運営しています。本サイトでの情報の扱いについて、次のとおり定めます。</p>
+<h2>1. 本サイトが保存する情報</h2>
+<p>本サイトは会員登録やログインがなく、氏名やメールアドレスなどの個人情報を集めません。これまでに遊んだコンビの結果（コンビ名・芸歴・最高成績・日付）だけを、お使いのブラウザ内（localStorage）に保存します。この情報は運営者のサーバーには送られず、ブラウザのデータを消去すると削除されます。</p>
+<h2>2. 外部サービスの利用</h2>
+<ul>
+<li><b>Google Fonts</b>：文字の表示に Google のフォント配信を使っています。フォントを読み込む際、IPアドレスなどが Google に送られます。</li>
+<li><b>GitHub Pages</b>：本サイトは GitHub のサービス上で公開されています。アクセス時の情報は GitHub が処理します。</li>
+<li><b>SNSでの共有</b>：共有ボタンを押すと、LINE・X の共有画面に移動します。移動先での情報の扱いは、各サービスのポリシーに従います。</li>
+</ul>
+<h2>3. 広告について</h2>
+<p>本サイトでは、第三者配信の広告サービス「Google アドセンス」を利用することがあります。広告配信事業者は、ユーザーの興味に応じた広告を表示するため、Cookie を使用することがあります。</p>
+<p>Google などの第三者配信事業者は Cookie を使い、ユーザーが本サイトや他のサイトに過去にアクセスした情報にもとづいて広告を配信します。Google が広告 Cookie を使うことで、Google やそのパートナーは、本サイトや他のサイトへのアクセス情報にもとづいて適切な広告を表示できます。</p>
+<p>パーソナライズ広告は、<a href="https://adssettings.google.com/" target="_blank" rel="noopener">Google の広告設定</a>で無効にできます。また、<a href="https://www.aboutads.info/" target="_blank" rel="noopener">www.aboutads.info</a> で、第三者配信事業者の Cookie を無効にできます。Google による情報の扱いについては、<a href="https://policies.google.com/technologies/partner-sites?hl=ja" target="_blank" rel="noopener">Google のポリシー</a>をご覧ください。</p>
+<h2>4. アクセス解析について</h2>
+<p>現在、本サイトはアクセス解析ツールを使っていません。導入する場合は、このページでお知らせします。</p>
+<h2>5. 免責事項</h2>
+<p>本サイトの大会・コンビ・出来事はすべて架空です。実在の大会の数字は報道にもとづく目安で、正確さを保証するものではありません。本サイトの利用によって生じた損害について、運営者は責任を負いません。</p>
+<h2>6. 改定</h2>
+<p>このポリシーは、必要に応じて改定します。改定後の内容は、このページに掲載した時点から適用されます。</p>
+<p class="note">制定日：2026年12月8日</p>
+"""
+
+CONTACT = """
+<h2>運営者</h2>
+<p>ishiworks.net</p>
+<h2>お問い合わせ</h2>
+<p>ご意見、不具合の報告、データの誤りのご指摘は、GitHub の Issues からお送りください。</p>
+<p><a href="https://github.com/ishi-works/manzai-gacha/issues" target="_blank" rel="noopener">お問い合わせ（GitHub Issues）</a></p>
+<p class="note">投稿は GitHub 上で公開されます。個人情報は書かないようご注意ください。</p>
+<h2>このサイトについて</h2>
+<p>「漫才ガチャ」は、漫才コンビの芸人人生を1年ずつ生き、年末の漫才グランプリで優勝を目指すブラウザゲームです。仕組みは<a href="about.html">遊び方と仕組み</a>、参考にした数字は<a href="data.html">大会のデータと出典</a>をご覧ください。本サイトは非公式のファンゲームで、実在の大会の主催者とは関係ありません。</p>
+"""
+
+page("about.html", "遊び方と仕組み", "漫才ガチャの遊び方、分かれ道の例、大会の勝ち上がりの仕組み、優勝できる確率をまとめました。", ABOUT)
+page("data.html", "大会のデータと出典", "M-1グランプリのエントリー数の移り変わり（2001年1,603組→2026年12,663組）と、各回戦に進むコンビ数の目安、ゲームとの違い。", DATA)
+page("privacy.html", "プライバシーポリシー", "「漫才ガチャ」のプライバシーポリシー（保存する情報、外部サービス、広告、Cookie について）。", PRIVACY)
+page("contact.html", "運営者・お問い合わせ", "「漫才ガチャ」の運営者とお問い合わせ先。", CONTACT)
+
+pages = ["", "about.html", "data.html", "privacy.html", "contact.html"]
+(ROOT / "sitemap.xml").write_text(
+    '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+    + "".join(f"  <url><loc>{U}{p}</loc><lastmod>2026-12-08</lastmod></url>\n" for p in pages)
+    + "</urlset>\n", encoding="utf-8")
+print("ok")

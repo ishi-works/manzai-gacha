@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>漫才ガチャ｜結成15年で漫才グランプリ優勝を目指す芸人人生ゲーム</title>
+<meta name="claude:search" content="漫才コンビの芸歴をガチャで始め、結成15年のラストイヤーまで年末の漫才グランプリに挑み続けるブラウザゲーム。入口・出身・才能をくじで決め、毎年の過ごし方と分かれ道を選ぶと、1回戦から決勝まで勝ち上がった段が戦績表に積み上がる。朱色と白の寄席のめくり風デザイン。学歴ガチャや人生ゲームの仲間。">
+<meta name="description" content="才能・入口・相方はガチャで決まる。M-1グランプリのような年末の漫才大会に、結成15年のラストイヤーまで挑み続ける無料の芸人人生シミュレーション。優勝できる確率は約1%。">
+<link rel="canonical" href="https://ishiworks.net/manzai-gacha/">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#d42a1c">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://ishiworks.net/manzai-gacha/">
+<meta property="og:site_name" content="ishiworks.net">
+<meta property="og:title" content="漫才ガチャ｜あなたのコンビは漫才グランプリで優勝できる？">
+<meta property="og:description" content="才能・入口・相方はガチャで決まる。M-1グランプリのような年末の漫才大会に、結成15年のラストイヤーまで挑み続ける無料の芸人人生シミュレーション。優勝できる確率は約1%。">
+<meta property="og:image" content="https://ishiworks.net/manzai-gacha/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="漫才ガチャ｜あなたのコンビは漫才グランプリで優勝できる？">
+<meta name="twitter:description" content="才能も相方もガチャで決まる。結成15年のラストイヤーまで、年末の漫才大会に挑み続けよう。">
+<meta name="twitter:image" content="https://ishiworks.net/manzai-gacha/og.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"漫才ガチャ","url":"https://ishiworks.net/manzai-gacha/","description":"才能・入口・相方はガチャで決まる。M-1グランプリのような年末の漫才大会に、結成15年のラストイヤーまで挑み続ける無料の芸人人生シミュレーション。優勝できる確率は約1%。","applicationCategory":"GameApplication","genre":["シミュレーション","人生ゲーム"],"operatingSystem":"Any","inLanguage":"ja","image":"https://ishiworks.net/manzai-gacha/og.png","offers":{"@type":"Offer","price":"0","priceCurrency":"JPY"},"author":{"@type":"Organization","name":"ishiworks.net","url":"https://ishiworks.net/"}}</script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6886239413739998" crossorigin="anonymous"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Zen+Kaku+Gothic+New:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion, a game: lively but tidy, one stage colour, gold only for the final
+   IDEA the yose theatre's mekuri (name card) and a dressing-room tally of every year's result
+   PICTURE the record board: 15 years x 8 stages, each year's row lit up to where the combo reached, gold from the final up
+   COLOUR washi white / sumi ink, vermilion stage bands, gold for the final and the title
+   TYPE Dela Gothic One for the mekuri, names and big numbers; Zen Kaku Gothic New for text
+   LAYOUT laptop: vermilion header band with mekuri + year, then board left, choices and log right; phone: band, board, choices, log */
+:root{color-scheme:light dark;--bg:light-dark(#fffdf8,#14100e);--ink:light-dark(#1b1511,#f3ece4);--mute:light-dark(#6e625a,#a99c92);--line:light-dark(#eadfd3,#2e2520);--panel:light-dark(#f7efe4,#1e1815);--ver:#d42a1c;--ver2:light-dark(#a51d12,#ff6a55);--v0:light-dark(#f6e4dc,#2b1d19);--v1:light-dark(#f1c3b5,#4a241d);--v2:light-dark(#e98d77,#7a2c21);--v3:light-dark(#de5a42,#b23524);--v4:#c4261a;--gold:#f0b400;--gold2:light-dark(#9a6f00,#ffd34d);--paper:#fffaf0}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.65 "Zen Kaku Gothic New","Hiragino Sans","Yu Gothic",sans-serif;overflow-x:clip}
+.band{padding:clamp(22px,3.5vw,52px) max(5vw,16px);max-width:1240px;margin:0 auto}
+.red{background:var(--ver);color:#fff}
+.red .band{padding-block:clamp(18px,3vw,36px)}
+h1,.disp{font-family:"Dela Gothic One","Zen Kaku Gothic New",sans-serif;font-weight:400}
+h1{font-size:clamp(40px,7vw,72px);line-height:1.05;margin:0 0 10px;letter-spacing:-.01em}
+h2{font-size:20px;margin:0 0 10px;font-weight:900}
+p{margin:0 0 12px}
+.lead{max-width:34em;font-size:17px}
+.small{font-size:13px;color:var(--mute)}
+.red .small{color:#ffe2db}
+a{color:var(--ver2)}
+button{font:inherit;font-size:16px;min-height:44px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);padding:0 16px;cursor:pointer}
+button:hover{border-color:var(--ver)}
+button:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+button.go{background:var(--ink);color:var(--bg);border-color:var(--ink);font-weight:700;padding:0 26px}
+.red button.go{background:var(--paper);color:var(--ver2);border-color:var(--paper)}
+.red button{background:transparent;color:#fff;border-color:#ffffff88}
+button:disabled{opacity:.45;cursor:default}
+.hero{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:center}
+.funnel{display:grid;gap:7px}
+.funnel div{display:grid;grid-template-columns:6.2em minmax(0,1fr) 4.6em;gap:10px;align-items:center;font-size:14px}
+.funnel b{display:block;height:14px;border-radius:3px;background:var(--paper)}
+.funnel b.g{background:var(--gold)}
+.funnel span:last-child{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.btns{display:flex;flex-wrap:wrap;gap:8px}
+.view{display:none}
+.view.on{display:block}
+.pull{display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(18px,3vw,40px);align-items:start}
+.mekuri{writing-mode:vertical-rl;background:var(--paper);color:#1b1511;font-family:"Dela Gothic One",sans-serif;font-size:clamp(30px,5vw,46px);line-height:1.1;padding:18px 12px;border-radius:4px;min-height:6.2em;box-shadow:0 6px 0 #00000033;text-align:center;letter-spacing:.06em;max-height:9.5em;overflow:hidden}
+.mekuri small{font-family:"Zen Kaku Gothic New",sans-serif;font-size:14px;font-weight:700;color:var(--ver2);letter-spacing:0;margin-top:10px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(9.5em,1fr));gap:10px}
+.cards div{background:var(--panel);color:var(--ink);border-radius:10px;padding:10px 14px}
+.cards span{display:block;font-size:13px;color:var(--mute)}
+.cards b{font-size:17px}
+.star{color:var(--ver2);letter-spacing:.08em;white-space:nowrap}
+.star i{font-style:normal;color:var(--line)}
+.reveal{animation:pop .45s ease-out both}
+@keyframes pop{from{transform:translateY(8px) scale(.97);opacity:0}}
+.top{display:flex;flex-wrap:wrap;gap:14px 28px;align-items:center;justify-content:space-between}
+.top .who{display:flex;gap:16px;align-items:center}
+.top .mekuri{font-size:22px;min-height:0;padding:12px 8px;max-height:8.5em}
+.yr{font-family:"Dela Gothic One",sans-serif;font-size:clamp(46px,8vw,84px);line-height:.95;white-space:nowrap}
+.yr small{font-family:"Zen Kaku Gothic New",sans-serif;font-size:18px;font-weight:700;margin-left:4px}
+.meters{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px 18px;min-width:min(100%,420px)}
+.meters div{font-size:13px}
+.meters i{display:block;height:7px;border-radius:4px;background:#ffffff40;margin-top:3px;overflow:hidden}
+.meters i b{display:block;height:100%;background:var(--paper);transition:width .5s}
+.main{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(20px,3vw,40px);align-items:start}
+.board{display:grid;gap:4px}
+.brow{display:grid;grid-template-columns:3.2em repeat(8,minmax(0,1fr)) 4.6em;gap:4px;align-items:center}
+.brow>span{font-size:13px;color:var(--mute);white-space:nowrap;font-variant-numeric:tabular-nums}
+.brow>span:last-child{text-align:right;font-size:12px}
+.brow.head>span{font-size:12px;text-align:center;line-height:1.2;white-space:normal}
+.c{height:26px;border-radius:3px;background:var(--panel);border:1px solid var(--line)}
+.c.l0{background:var(--v0);border-color:transparent}.c.l1{background:var(--v1);border-color:transparent}.c.l2{background:var(--v2);border-color:transparent}.c.l3{background:var(--v3);border-color:transparent}.c.l4{background:var(--v4);border-color:transparent}.c.g{background:var(--gold);border-color:transparent}
+.c.win{background:var(--gold);border-color:transparent;position:relative}
+.c.win::after{content:"★";position:absolute;inset:0;display:grid;place-items:center;font-size:14px;color:#1b1511}
+.c.lit{animation:lit .35s ease-out both}
+@keyframes lit{from{transform:scaleX(.2);opacity:0}}
+.brow.now>span:first-child{color:var(--ver2);font-weight:900}
+.brow.off .c{opacity:.35}
+.key{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:13px;color:var(--mute);margin-top:10px}
+.key i{display:inline-block;width:12px;height:12px;border-radius:2px;vertical-align:-1px;margin-right:4px}
+.panel{background:var(--panel);border-radius:14px;padding:16px 18px;margin-bottom:14px}
+.plan{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:8px}
+.plan button{text-align:left;padding:8px 12px;line-height:1.35;height:auto}
+.plan button b{display:block;font-size:16px}
+.plan button span{font-size:13px;color:var(--mute)}
+.log{list-style:none;margin:0;padding:0;max-height:440px;overflow-y:auto;border-top:1px solid var(--line)}
+.log li{display:grid;grid-template-columns:3.4em minmax(0,1fr);gap:8px;padding:8px 0;border-bottom:1px solid var(--line);font-size:15px}
+.log li b{color:var(--mute);white-space:nowrap;font-variant-numeric:tabular-nums}
+.log li.big span{font-weight:700;color:var(--ver2)}
+.log li.ask span{font-weight:700}
+.panel.ask{background:var(--ver);color:#fff}
+.panel.ask button{background:var(--paper);color:#1b1511;border-color:var(--paper)}
+.log li.gold span{font-weight:900;color:var(--gold2)}
+.end{display:none;border:2px solid var(--ver);border-radius:16px;padding:clamp(18px,3vw,28px);margin-bottom:18px}
+.end.on{display:block}
+.end .best{font-family:"Dela Gothic One",sans-serif;font-size:clamp(32px,5vw,52px);line-height:1.1;color:var(--ver2);margin:4px 0 10px}
+.end .best.gd{color:var(--gold2)}
+.share{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.share a{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:10px;border:1.5px solid var(--line);color:var(--ink);text-decoration:none;font-weight:700}
+.share a:hover{border-color:var(--ver)}
+.past{margin:8px 0 0;padding-left:1.2em}
+.past li{font-size:14px;margin-bottom:3px}
+.foot{border-top:1px solid var(--line)}
+.info .cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 40px}
+.info h3{font-size:17px;margin:12px 0 4px}
+.info ol{padding-left:1.3em;margin:0}
+.info p,.info li{max-width:40em}
+.links{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:14px;margin-bottom:12px}
+@media(max-width:760px){.info .cols{grid-template-columns:minmax(0,1fr)}}
+.foot p{font-size:13px;color:var(--mute);max-width:60em}
+@media(max-width:760px){.hero,.main{grid-template-columns:minmax(0,1fr)}.main>div:last-child{order:-1}.log{max-height:240px}}
+@media(max-width:520px){.brow{grid-template-columns:2.4em repeat(8,minmax(0,1fr)) 3.6em;gap:3px}.brow.head>span{font-size:10px}.c{height:22px}.plan{grid-template-columns:minmax(0,1fr)}.pull{grid-template-columns:minmax(0,1fr)}.pull .mekuri{writing-mode:horizontal-tb;min-height:0;max-height:none}.meters{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(prefers-reduced-motion:reduce){.reveal,.c.lit{animation:none}}
+</style>
+</head>
+<body>
+<main>
+
+<section class="view on" id="vStart">
+  <div class="red"><div class="band hero">
+    <div>
+      <h1>漫才ガチャ</h1>
+      <p class="lead">才能も、入口も、相方も、ガチャで決まる。結成15年のラストイヤーまで、年末の漫才グランプリに挑み続けよう。</p>
+      <div class="btns"><button class="go" id="bPull">ガチャを回す</button></div>
+      <p class="small" style="margin-top:12px">1年ずつ過ごし方を選ぶと、その年の大会の結果が出ます。所要時間は3〜5分。</p>
+    </div>
+    <div>
+      <h2>実際の大会は、こんなに狭き門</h2>
+      <div class="funnel" id="funnel"></div>
+      <p class="small" style="margin-top:8px">実在する年末の漫才グランプリの2026年大会（エントリー12,663組）と例年の進出数をもとにした目安。</p>
+    </div>
+  </div></div>
+  <div class="band">
+    <h2>これまでのコンビ</h2>
+    <ol class="past" id="past"></ol>
+  </div>
+</section>
+
+<section class="view" id="vGacha">
+  <div class="red"><div class="band pull">
+    <div class="mekuri reveal" id="gName"></div>
+    <div>
+      <h2 style="font-size:24px">このコンビで芸人人生を始めますか？</h2>
+      <div class="cards" id="gCards"></div>
+      <div class="btns" style="margin-top:16px">
+        <button class="go" id="bStart">このコンビで行く</button>
+        <button id="bReroll">引き直す</button>
+      </div>
+      <p class="small" style="margin-top:10px">引き直しは3回まで。★は才能の目安で、あとから伸ばせます。</p>
+    </div>
+  </div></div>
+</section>
+
+<section class="view" id="vGame">
+  <div class="red"><div class="band top">
+    <div class="who">
+      <div class="mekuri" id="hName"></div>
+      <div><div class="yr" id="hYear"></div><div class="small" id="hSub"></div></div>
+    </div>
+    <div class="meters" id="meters"></div>
+  </div></div>
+  <div class="band main">
+    <div>
+      <h2>戦績表</h2>
+      <div class="board" id="board"></div>
+      <div class="key" id="key"></div>
+    </div>
+    <div>
+      <div class="end" id="end"></div>
+      <div class="panel" id="plan">
+        <h2 id="planQ">結成1年目。今年はどう過ごす？</h2>
+        <div class="plan" id="planBtns"></div>
+        <div class="btns" style="margin-top:10px"><button id="bAuto">おまかせで最後まで</button></div>
+      </div>
+      <ul class="log" id="log"></ul>
+    </div>
+  </div>
+</section>
+
+</main>
+<section class="band info">
+  <h2>漫才ガチャとは</h2>
+  <p>漫才ガチャは、漫才コンビの芸人人生を1年ずつ生きる無料のブラウザゲームです。入口（NSC大阪・NSC東京・ほかの養成所・大学のお笑いサークル・フリー）、出身、相方との出会い、ネタ力・掛け合い・華の才能はガチャで決まります。毎年の過ごし方を選び、人生ゲームのように起きる出来事や分かれ道を越えながら、年末の漫才グランプリで優勝を目指します。結成15年を過ぎると大会には出られません。</p>
+  <div class="cols">
+    <div><h3>遊び方</h3><ol><li>ガチャを回してコンビを決める（引き直しは3回まで）。</li><li>毎年「ネタ・劇場・バイト・SNS」から過ごし方を選ぶ。</li><li>恋愛、移籍、上京、相方とのケンカなどの分かれ道で2択を選ぶ。</li><li>年末の大会の結果が戦績表に積み上がる。優勝・解散・ラストイヤーのどれかで終わり。</li></ol></div>
+    <div><h3>優勝できる確率は？</h3><p>このゲームで1回の芸人人生のうちに優勝できるのは約1%、決勝に進めるのは約11%です（4万回のシミュレーションより）。実際の大会は2026年のエントリーが12,663組で、優勝は1組だけです。</p><p><a href="about.html">遊び方と仕組み</a> ・ <a href="data.html">実際の大会のデータと出典</a></p></div>
+  </div>
+</section>
+<footer class="band foot">
+  <nav class="links"><a href="./">ゲームで遊ぶ</a><a href="about.html">遊び方と仕組み</a><a href="data.html">大会のデータと出典</a><a href="privacy.html">プライバシーポリシー</a><a href="contact.html">運営者・お問い合わせ</a><a href="/">ishiworks.net のほかの作品</a></nav>
+  <p>大会・コンビ・出来事はすべて架空です。大会の段階と進出数は、実在する「M-1グランプリ」（結成15年以内のコンビが出場する漫才の大会）を参考にした目安です。本サイトは非公式のファンゲームで、M-1グランプリ事務局や関係各社とは関係ありません。</p>
+  <p>© 2026 ishi-works</p>
+</footer>
+
+<script>
+{
+const ST=["1回戦","2回戦","3回戦","準々決勝","準決勝","決勝","最終決戦","優勝"];
+const STS=["1回","2回","3回","準々","準決","決勝","最終","優勝"];
+const FUN=[["エントリー",12663],["3回戦",400],["準々決勝",120],["準決勝",30],["決勝",10],["優勝",1]];
+const GATE=[["NSC大阪",26,{kake:6}],["NSC東京",20,{hana:5}],["ほかの事務所の養成所",18,{kake:3}],["大学のお笑いサークル",16,{neta:6}],["フリー・地下ライブ",20,{kon:10}]];
+const HOME=[["大阪",22,{kake:4}],["関西のほか",12,{kake:2}],["東京",20,{hana:3}],["首都圏のほか",14,{}],["地方",32,{kon:6}]];
+const MEET=["幼なじみ","養成所の同期","サークルの先輩後輩","相方募集の掲示板","バイト先の同僚","兄弟"];
+const NA=["からし","真空","ぬるま湯","深夜","メガネ","さざなみ","月曜","ガラス","まんじゅう","ボイラー","うすしお","午後","極楽","雨上がりの","ネオン","畳","かたつむり","ハイエナ","とんかつ","おととい"];
+const NB=["電車","警察","工務店","銀行","商店","通信","ホテル","パーク","クラブ","サーカス","兄弟","団地","ステーション","劇場","探偵団","マシーン","研究所","大臣"];
+const PLAN=[
+  ["neta","ネタを書きまくる","ネタ力が伸びる"],
+  ["stage","劇場に出まくる","掛け合いと度胸が伸びる"],
+  ["work","バイトを増やす","お金が増えるが伸びは小さい"],
+  ["sns","SNS・動画に力を入れる","華と知名度が伸びる"]];
+
+const R=Math.random;
+const pick=a=>a[Math.floor(R()*a.length)];
+const wpick=a=>{let t=a.reduce((s,x)=>s+x[1],0)*R();for(const x of a){if((t-=x[1])<0)return x}return a[a.length-1]};
+const gauss=()=>{let u=0,v=0;while(!u)u=R();v=R();return Math.sqrt(-2*Math.log(u))*Math.cos(2*Math.PI*v)};
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const $=id=>document.getElementById(id);
+
+/* ---------- engine ---------- */
+function roll(){
+  const g=wpick(GATE),h=wpick(HOME);
+  const st={neta:1+Math.floor(R()*5),kake:1+Math.floor(R()*5),hana:1+Math.floor(R()*5)};
+  const s={name:pick(NA)+pick(NB),gate:g[0],home:h[0],meet:pick(MEET),age:18+Math.floor(R()*R()*13),
+    stars:st,money:Math.round(-10+R()*60),fame:0,kon:60+Math.floor(R()*25),year:0,res:[],log:[],over:"",best:-1,love:0,kids:0,pend:null};
+  for(const k of ["neta","kake","hana"])s[k]=18+st[k]*9+Math.round(R()*6);
+  for(const b of [g[2],h[2]])for(const k in b)s[k]+=b[k];
+  s.kon=clamp(s.kon,0,100);
+  return s;
+}
+const grow=(s,k,n)=>{s[k]=clamp(s[k]+n*(1-s[k]/115),0,100)};
+function skill(s){
+  const y=s.year, ripe=Math.min(y,10)*.5;
+  return s.neta*.42+s.kake*.36+s.hana*.22+ripe+s.fame*.02;
+}
+const TH=[56,65.5,74,82,92,93,95];
+function contest(s){
+  const sk=skill(s)-(s.tired?3:0)+gauss()*5;let lv=0;const tag=[];
+  for(let r=0;r<5;r++){
+    const sc=sk+gauss()*4;
+    if(sc>=TH[r])lv=r+1;else break;
+  }
+  if(lv===4&&R()<.05){lv=5;tag.push("敗者復活")}
+  if(lv===5){
+    if(sk+gauss()*4>=TH[5]){lv=6;if(sk+gauss()*4>=TH[6]&&R()<.45)lv=7}
+  }
+  return {lv,tag};
+}
+const g2=(s,a,b,n1,n2)=>{grow(s,a,n1);if(b)grow(s,b,n2)};
+/* 芸人としての出来事 */
+const GEV=[
+  {w:s=>9,t:"劇場の出番が増えた。",f:s=>g2(s,"kake",0,3)},
+  {w:s=>7,t:"先輩に毎晩飲みに連れて行かれた。財布は軽く、心は少し温かい。",f:s=>{s.money-=8;s.kon+=4}},
+  {w:s=>7,t:"新ネタが劇場で一度も笑いを取れなかった。",f:s=>{s.kon-=8;g2(s,"neta",0,2)}},
+  {w:s=>s.year>2?6:1,t:"単独ライブを開いた。客席は半分。でも新ネタが3本できた。",f:s=>{g2(s,"neta",0,4);s.money-=6}},
+  {w:s=>3+s.hana/12,t:"ネタ動画がバズって、再生数が100万回を超えた。",f:s=>{s.fame+=12;g2(s,"hana",0,4)}},
+  {w:s=>s.fame>15?7:1,t:"深夜のネタ番組に出られた。",f:s=>{s.fame+=8;s.money+=6;s.kon+=6}},
+  {w:s=>5,t:"地方の営業で、ショッピングモールの特設ステージに立った。",f:s=>{s.money+=6;g2(s,"kake",0,2)}},
+  {w:s=>5,t:"作家さんにネタを見てもらい、ボロボロに直された。",f:s=>{g2(s,"neta",0,5);s.kon-=3}},
+  {w:s=>5,t:"劇場のランクが一つ上がった。",f:s=>{g2(s,"kake",0,3);s.kon+=8;s.fame+=3}},
+  {w:s=>4,t:"漫才の型を変えてみた。しっくりきた。",f:s=>g2(s,"neta","hana",3,3)},
+  {w:s=>s.year<4?7:2,t:"同期が次々と辞めていった。",f:s=>{s.kon-=6}},
+  {w:s=>s.fame>8?5:1,t:"ラジオのゲストに呼ばれ、フリートークが好評だった。",f:s=>{g2(s,"hana",0,3);s.fame+=4}},
+  {w:s=>4,t:"コントの大会にも出てみたら、準決勝まで進んだ。",f:s=>{g2(s,"kake",0,2);s.fame+=3;s.kon+=5}},
+  {w:s=>5,t:"先輩の単独ライブで前説を任された。",f:s=>{g2(s,"kake",0,2);s.kon+=2}},
+  {w:s=>s.fame>12?5:1,t:"ドッキリ番組の仕掛けられ役に呼ばれた。リアクションが好評。",f:s=>{s.fame+=6;s.money+=5}},
+  {w:s=>4,t:"営業先の客が3人だった。そのうち1人は店長だった。",f:s=>{s.kon-=4;g2(s,"kake",0,2)}},
+  {w:s=>s.year>4?5:1,t:"後輩に「あのネタ、めっちゃ好きです」と言われた。",f:s=>{s.kon+=5}},
+  {w:s=>4,t:"劇場の大喜利イベントで優勝した。",f:s=>{g2(s,"hana",0,2);s.kon+=4}},
+  {w:s=>4,t:"本番中に相方がセリフを飛ばした。客席は静まり返った。",f:s=>{s.kon-=4}},
+  {w:s=>s.year>3?4:1,t:"ベテラン漫才師に楽屋で声をかけられ、間の取り方を教わった。",f:s=>g2(s,"neta","kake",3,3)},
+  {w:s=>s.fame>5?5:1,t:"初めてファンレターが届いた。",f:s=>{s.kon+=8}},
+  {w:s=>s.fame>20?4:0,t:"ネットでの何気ない発言が炎上した。",f:s=>{s.fame+=3;s.kon-=10}},
+  {w:s=>s.hana>55?3:0,t:"CMのオーディションに受かった。",f:s=>{s.money+=20;s.fame+=6}},
+  {w:s=>3,t:"ネタ合わせ中に、新しいツッコミのフレーズが生まれた。",f:s=>g2(s,"kake","hana",3,2)}];
+/* 人生の出来事 */
+const LEV=[
+  {w:s=>5,t:"バイト先が閉店した。",f:s=>{s.money-=15;s.kon-=4}},
+  {w:s=>s.money<0?6:2,t:"家賃を3か月滞納して、風呂なしのアパートに引っ越した。",f:s=>{s.money+=8;s.kon-=5}},
+  {w:s=>4,t:"親から「いつまで続けるの」と電話が来た。",f:s=>{s.kon-=6;s.money+=8}},
+  {w:s=>!s.love?6:0,t:"恋人ができた。ライブに毎回来てくれる。",f:s=>{s.love=1;s.kon+=8}},
+  {w:s=>s.love===1?4:0,t:"恋人にフラれた。失恋を漫才にしたら、少しウケた。",f:s=>{s.love=0;s.kon-=8;g2(s,"neta",0,3)}},
+  {w:s=>s.love===2&&s.kids<3?4:0,t:"子どもが生まれた。おむつ代のために、もっと頑張らないと。",f:s=>{s.kids++;s.money-=12;s.kon+=10}},
+  {w:s=>s.year>4&&!s.pmar?4:0,t:"相方が結婚した。ご祝儀で財布が空になった。",f:s=>{s.pmar=1;s.money-=5;s.kon+=2}},
+  {w:s=>3,t:"宝くじで3,000円当たった。焼肉に消えた。",f:s=>{s.kon+=2}},
+  {w:s=>3,t:"無理がたたって入院した。病室でネタを10本書いた。",f:s=>{s.money-=10;s.kon-=3;g2(s,"neta",0,2)}},
+  {w:s=>s.fame>10?4:1,t:"地元の夏祭りに呼ばれた。凱旋ステージは大盛り上がり。",f:s=>{s.kon+=6;s.money+=3}},
+  {w:s=>s.money<0?4:1,t:"実家から仕送りと段ボールいっぱいの野菜が届いた。",f:s=>{s.money+=15;s.kon+=2}},
+  {w:s=>4,t:"同級生の結婚式で余興をした。新郎の上司に名刺をもらった。",f:s=>{s.money-=3;g2(s,"hana",0,2);s.kon+=2}},
+  {w:s=>3,t:"引っ越した部屋で毎晩物音がする。怪談のネタができた。",f:s=>g2(s,"neta",0,3)},
+  {w:s=>3,t:"相方とルームシェアを始めた。生活のすべてがネタ合わせになった。",f:s=>g2(s,"kake",0,4)},
+  {w:s=>3,t:"スマホを落として、先輩の連絡先が全部消えた。",f:s=>{s.kon-=2}},
+  {w:s=>4,t:"コンビニの夜勤で、常連さんにネタを見てもらうのが日課になった。",f:s=>g2(s,"neta",0,2)},
+  {w:s=>s.year>6?3:0,t:"祖母が「テレビに出るまで死なれへん」と言っている。",f:s=>{s.kon+=5}}];
+/* 分かれ道（2択） */
+const CH=[
+  {w:s=>s.kon<55?7:3,t:"相方と大ゲンカした。どうする？",o:[
+    ["自分から謝る",s=>{s.kon+=5;return "先に謝ったら、相方も謝ってきた。帰りにラーメンをおごった。"}],
+    ["本音でぶつかる",s=>{if(R()<.5){g2(s,"neta",0,5);s.kon-=4;return "朝まで言い合った。翌日、ネタが一段よくなった。"}s.kon-=15;return "言い過ぎた。しばらく口をきいていない。"}]]},
+  {w:s=>s.year>2&&s.year<11?4:0,t:"バイト先の店長に「社員にならないか」と誘われた。",o:[
+    ["芸人を続ける",s=>{s.kon+=5;return "「夢、応援してるよ」と言われた。"}],
+    ["社員になって両立する",s=>{s.money+=35;s.kon-=10;s.job=1;return "給料は安定したが、ネタを書く時間が減った。"}]]},
+  {w:s=>s.year>3?3:0,t:"別の事務所から移籍の誘いが来た。",o:[
+    ["移籍する",s=>{if(R()<.55){s.fame+=8;g2(s,"kake",0,3);return "新しい事務所で劇場の出番が倍になった。"}s.kon-=8;return "新しい事務所の空気が合わなかった。"}],
+    ["今の事務所に残る",s=>{s.kon+=3;return "マネージャーが少しだけ優しくなった。"}]]},
+  {w:s=>s.year>1&&s.year<7&&s.best<3&&!s.renamed?3:0,t:"「コンビ名が覚えにくい」と言われた。変える？",o:[
+    ["変える",s=>{const o=s.name;s.name=pick(NA)+pick(NB);s.renamed=1;g2(s,"hana",0,3);return "「"+o+"」から「"+s.name+"」に改名した。"}],
+    ["変えない",s=>{s.kon+=2;return "名前を覚えてもらうまで、やり続けるしかない。"}]]},
+  {w:s=>s.fame>10?4:0,t:"大物の先輩から番組の密着ロケに誘われた。ただし大会の時期と重なる。",o:[
+    ["ロケに行く",s=>{s.fame+=10;s.money+=15;s.tired=1;return "番組は好評。でも今年はネタ合わせが足りない。"}],
+    ["ネタに集中する",s=>{g2(s,"neta",0,3);return "丁重に断った。先輩は「ええやん」と笑っていた。"}]]},
+  {w:s=>s.money<-30?8:0,t:"借金が膨らんでいる。どうする？",o:[
+    ["実家に頭を下げる",s=>{s.money+=30;s.kon-=6;return "父は黙って振り込んでくれた。"}],
+    ["夜勤を増やす",s=>{s.money+=20;grow(s,"neta",-2);return "昼は劇場、夜は倉庫。ネタを考える時間がない。"}]]},
+  {w:s=>s.love===1&&s.year>3?5:0,t:"恋人に「そろそろ将来のこと、考えてる？」と聞かれた。",o:[
+    ["結婚する",s=>{s.love=2;s.kon+=6;s.money-=10;return "結婚した。式の司会は同期がやってくれた。"}],
+    ["もう少し待ってもらう",s=>{if(R()<.5){s.love=0;s.kon-=8;return "待ってもらえなかった。"}return "「グランプリの決勝に出たらね」と言われた。"}]]},
+  {w:s=>s.year>5&&s.kon<60?3:0,t:"相方が「ピンでやってみたい」と言い出した。",o:[
+    ["説得する",s=>{if(R()<.65){s.kon+=5;return "居酒屋で3時間話した。「もう1年だけやろう」と決まった。"}s.split=1;return "相方の決意は固かった。"}],
+    ["好きにさせる",s=>{s.split=1;return "笑って送り出した。"}]]},
+  {w:s=>s.kake>55?3:0,t:"劇場の若手ユニットのメンバーに選ばれた。",o:[
+    ["ユニットに入る",s=>{s.fame+=6;g2(s,"kake",0,3);s.money-=3;return "毎週の公演で顔と名前が売れてきた。"}],
+    ["漫才に集中する",s=>{g2(s,"neta",0,4);return "その分、ネタ作りに打ち込んだ。"}]]},
+  {w:s=>!s.moved&&s.year>2&&s.year<11&&!/東京|首都圏/.test(s.home+s.gate)?4:0,t:"東京に拠点を移すか、迷っている。",o:[
+    ["上京する",s=>{s.moved=1;g2(s,"hana",0,3);s.fame+=4;s.money-=15;s.kon+=4;return "新幹線で東京へ。家賃の高さに震えた。"}],
+    ["地元の劇場に残る",s=>{s.moved=1;g2(s,"kake",0,4);return "地元の劇場で看板を目指すことにした。"}]]},
+  {w:s=>!s.yt&&s.year>1?3:0,t:"YouTubeチャンネルを始めるか、相方と相談した。",o:[
+    ["始める",s=>{s.yt=1;if(R()<.3){s.fame+=15;s.money+=20;return "企画が当たり、登録者が10万人を超えた。"}s.kon-=4;return "再生数は2桁から動かない。"}],
+    ["やめておく",s=>{g2(s,"neta",0,2);return "その時間でネタを書くことにした。"}]]},
+  {w:s=>3,t:"今年のネタの方向性を決める。",o:[
+    ["王道のしゃべくり漫才",s=>{g2(s,"kake",0,4);return "テンポを磨き上げた。"}],
+    ["変わった設定で勝負",s=>{if(R()<.6){g2(s,"neta","hana",5,2);return "誰も見たことのない設定が生まれた。"}s.kon-=4;return "設定に凝りすぎて、誰にも伝わらなかった。"}]]},
+  {w:s=>s.year===14?30:0,t:"来年はラストイヤー。どう向き合う？",o:[
+    ["すべてを懸ける",s=>{g2(s,"neta","kake",5,5);s.money-=20;s.kon+=10;return "バイトを辞め、ネタ合わせだけの1年にすると決めた。"}],
+    ["いつも通りにやる",s=>{s.kon+=5;return "特別なことはしない。いつもの漫才を信じる。"}]]}];
+const AFTER={
+  win:["冠番組が始まり、年末の特番の顔になった。","全国ツアーは全公演が完売した。","地元の駅に記念のパネルが飾られた。"],
+  final:["決勝の翌日からテレビの仕事が途切れなくなった。","バラエティのひな壇の常連になった。","劇場の看板コンビとして、毎日漫才を続けた。"],
+  last:["大会を卒業しても、劇場で漫才を続けている。","若手の大会の審査員を頼まれるようになった。","40歳を過ぎて、営業の仕事が一番の稼ぎになった。"],
+  split:["放送作家になり、後輩のネタを直している。","地元に戻って家業を継いだ。宴会の挨拶だけは誰にも負けない。","会社員になった。忘年会の出し物は毎年大ウケ。","ピン芸人として再出発した。","YouTuberとして食べていけるようになった。","俳優の仕事が増え、ドラマに出ている。"]};
+function evPick(pool,s){const p=pool.map(e=>[e,e.w(s)]).filter(x=>x[1]>0);return wpick(p)[0]}
+function yearStep(s,plan){
+  s.year++;s.tired=0;const L=[];
+  const base=.6;for(const k of ["neta","kake","hana"])grow(s,k,base);
+  if(plan==="neta"){grow(s,"neta",4);s.money-=8}
+  else if(plan==="stage"){grow(s,"kake",4);grow(s,"hana",1);s.money-=6;s.kon+=2}
+  else if(plan==="work"){grow(s,"neta",-1);s.money+=24;s.kon+=5}
+  else {grow(s,"hana",3);s.fame+=4+Math.round(R()*4);s.money-=4}
+  s.money-=8+(s.kids||0)*4;if(s.job)s.money+=12;
+  for(const pool of [GEV,LEV]){const e=evPick(pool,s);e.f(s);L.push([e.t,""])}
+  const ch=CH.map((c,i)=>[i,c.w(s)]).filter(x=>x[1]>0);
+  if(ch.length&&(s.year===14||R()<.55)){s.pend=wpick(ch)[0];L.push([CH[s.pend].t,"ask"]);return L}
+  return finish(s,L);
+}
+function choose(s,k){
+  const c=CH[s.pend];s.pend=null;const L=[["→ "+c.o[k][0]+"。"+c.o[k][1](s),"big"]];
+  return finish(s,L);
+}
+function finish(s,L){
+  if(s.split)return end(s,L,"コンビを解散した。","split");
+  if(s.money<-40){s.kon-=8;L.push(["借金が膨らんでいる。",""])}
+  const c=contest(s);s.res.push(c.lv);s.best=Math.max(s.best,c.lv);
+  const txt=c.lv===7?"漫才グランプリで優勝！":c.lv===6?"決勝の最終決戦まで進んだ。":c.lv===5?(c.tag.length?"敗者復活戦を勝ち上がり、":"")+"決勝の舞台に立った。":c.lv===0?"大会は1回戦で敗退した。":"大会は"+ST[c.lv]+"で敗退した。";
+  L.push([txt,c.lv>=5?"gold":c.lv>=3?"big":""]);
+  if(c.lv>=5){s.fame+=c.lv*6;s.money+=20+c.lv*8;s.kon+=25;if(c.lv<7)L.push([pick(["翌週からテレビの仕事が10本入った。","地元の新聞に載った。","バイトを辞めた。"]),""])}
+  else if(c.lv>=3){s.kon+=8;s.fame+=c.lv}
+  else if(c.lv>=2){s.kon-=2}
+  else s.kon-=6+Math.max(0,s.year-4);
+  s.kon-=2;
+  s.kon=clamp(s.kon,0,100);s.fame=clamp(s.fame,0,100);
+  if(c.lv===7)return end(s,L,"結成"+s.year+"年目で頂点に立った。翌朝から、電話が鳴りやまない。","win");
+  if(s.kon<=0||(s.kon<15&&R()<.3))return end(s,L,"話し合って、コンビを解散した。","split");
+  if(s.year>=15)return end(s,L,"ラストイヤーが終わった。大会には出られなくなっても、漫才は続く。",s.best>=5?"final":"last");
+  return L;
+}
+function end(s,L,t,k){s.over=t;s.after=pick(AFTER[k==="last"&&s.best>=5?"final":k]);L.push([t,"big"]);return L}
+
+/* ---------- ui ---------- */
+let S=null,rerolls=3,auto=null;
+const stars=n=>'<span class="star">'+"★".repeat(n)+"<i>"+"★".repeat(5-n)+"</i></span>";
+const bestText=s=>s.best<0?"出場なし":s.best===7?"優勝":s.best>=5?ST[s.best]+"進出":ST[s.best]+(s.best===0?"敗退":"進出");
+$("funnel").innerHTML=FUN.map((f,i)=>`<div><span>${f[0]}</span><b class="${i>=4?"g":""}" style="width:${Math.max(1.2,Math.sqrt(f[1]/FUN[0][1])*100)}%"></b><span>${i===0||i>=4?"":"約"}${f[1].toLocaleString()}組</span></div>`).join("")+'<p class="small" style="margin:2px 0 0">棒の長さは平方根で表示。</p>';
+function load(){try{return JSON.parse(localStorage.getItem("manzaiGacha.past")||"[]")}catch(e){return[]}}
+function save(s){try{const p=load();p.unshift({n:s.name,y:s.year,b:bestText(s),d:new Date().toLocaleDateString("ja-JP")});localStorage.setItem("manzaiGacha.past",JSON.stringify(p.slice(0,20)))}catch(e){}}
+function showPast(){const p=load();$("past").innerHTML=p.length?p.map(x=>`<li>${esc(x.n)}　結成${esc(x.y)}年・最高成績 ${esc(x.b)}<span class="small">　${esc(x.d)}</span></li>`).join(""):'<li class="small" style="list-style:none;margin-left:-1.2em">まだありません。最初のガチャを回してみよう。</li>'}
+function view(id){for(const v of document.querySelectorAll(".view"))v.classList.toggle("on",v.id===id);window.scrollTo(0,0)}
+function showGacha(){
+  S=roll();const n=$("gName");n.classList.remove("reveal");void n.offsetWidth;n.classList.add("reveal");
+  n.innerHTML=esc(S.name)+"<small>結成時 "+S.age+"歳</small>";
+  $("gCards").innerHTML=[["入口",S.gate],["出身",S.home],["相方との出会い",S.meet],["ネタ力",stars(S.stars.neta)],["掛け合い",stars(S.stars.kake)],["華",stars(S.stars.hana)],["実家の太さ",S.money>25?"太い":S.money>5?"ふつう":"細い"]].map(c=>`<div><span>${c[0]}</span><b>${c[1].startsWith("<")?c[1]:esc(c[1])}</b></div>`).join("");
+  $("bReroll").textContent="引き直す（あと"+rerolls+"回）";$("bReroll").disabled=rerolls<=0;
+  view("vGacha");
+}
+$("bPull").onclick=()=>{rerolls=3;showGacha()};
+$("bReroll").onclick=()=>{if(rerolls>0){rerolls--;showGacha()}};
+$("bStart").onclick=()=>{S.log=[[0,S.meet+"とコンビを組み、"+S.gate+"から芸人人生が始まった。",""]];view("vGame");draw()};
+$("planBtns").onclick=e=>{const b=e.target.closest("button");if(!b||!S||S.over)return;if(b.dataset.c!==undefined){if(S.pend!=null)step(+b.dataset.c)}else if(S.pend==null)step(b.dataset.p)};
+function step(p){const L=p==null?yearStep(S,null):typeof p==="number"?choose(S,p):yearStep(S,p);for(const l of L)S.log.push([S.year,l[0],l[1]]);draw(S.pend==null);if(S.over){save(S);stopAuto();$("end").scrollIntoView({behavior:"smooth",block:"nearest"})}}
+function stopAuto(){clearInterval(auto);auto=null;$("bAuto").textContent="おまかせで最後まで"}
+$("bAuto").onclick=()=>{if(auto){stopAuto();return}$("bAuto").textContent="止める";auto=setInterval(()=>{if(!S||S.over){stopAuto();return}if(S.pend!=null){step(Math.floor(R()*2));return}const w=S.money<-20?"work":pick(["neta","neta","stage","stage","sns"]);step(w)},matchMedia("(prefers-reduced-motion:reduce)").matches?150:650)};
+function meter(l,v,txt){return `<div>${l}<span style="float:right">${txt}</span><i><b style="width:${clamp(v,0,100)}%"></b></i></div>`}
+function draw(anim){
+  const s=S;
+  $("hName").textContent=s.name;
+  $("hYear").innerHTML=s.over?`${s.year}<small>年で幕</small>`:`${s.pend!=null?s.year:s.year+1}<small>年目</small>`;
+  $("hSub").textContent=`${s.gate}・${s.home}出身・${s.age+s.year}歳`;
+  $("meters").innerHTML=meter("ネタ力",s.neta,Math.round(s.neta))+meter("掛け合い",s.kake,Math.round(s.kake))+meter("華",s.hana,Math.round(s.hana))+meter("やる気",s.kon,Math.round(s.kon))+meter("知名度",s.fame,Math.round(s.fame))+meter("お金",(s.money+60)/1.6,(s.money>=0?"":"−")+Math.abs(Math.round(s.money))+"万");
+  let h='<div class="brow head"><span></span>'+STS.map(x=>`<span>${x}</span>`).join("")+"<span></span></div>";
+  for(let y=1;y<=15;y++){
+    const lv=s.res[y-1];const done=lv!==undefined;const cur=!s.over&&y===s.year+1;const dead=s.over&&!done;
+    h+=`<div class="brow${cur?" now":""}${dead?" off":""}"><span>${y}年目</span>`;
+    for(let r=0;r<8;r++){
+      let c="c";
+      if(done&&r<=lv)c+=(r===7?" win":r>=5?" g":" l"+Math.min(r,4))+(anim&&y===s.year?" lit":"");
+      h+=`<i class="${c}" style="${anim&&y===s.year&&r<=lv?"animation-delay:"+r*70+"ms":""}"></i>`;
+    }
+    h+=`<span>${done?(lv===7?"優勝":lv>=5?ST[lv]:ST[lv]+(lv?"":"")):cur?"挑戦中":y===15?"ラスト":""}</span></div>`;
+  }
+  $("board").innerHTML=h;
+  $("log").innerHTML=s.log.slice().reverse().map(l=>`<li class="${l[2]}"><b>${l[0]?l[0]+"年目":"結成"}</b><span>${esc(l[1])}</span></li>`).join("");
+  if(s.pend!=null){const c=CH[s.pend];$("plan").classList.add("ask");$("planQ").textContent=`${s.year}年目の分かれ道：${c.t}`;$("planBtns").innerHTML=c.o.map((o,i)=>`<button data-c="${i}"><b>${esc(o[0])}</b></button>`).join("")}
+  else{$("plan").classList.remove("ask");$("planQ").textContent=`結成${s.year+1}年目。今年はどう過ごす？`;$("planBtns").innerHTML=PLAN.map(p=>`<button data-p="${p[0]}"><b>${p[1]}</b><span>${p[2]}</span></button>`).join("")}
+  $("plan").style.display=s.over?"none":"";
+  const E=$("end");E.classList.toggle("on",!!s.over);
+  if(s.over){
+    const bt=bestText(s);
+    const msg=`漫才ガチャ：コンビ「${s.name}」は結成${s.year}年、最高成績は${bt}。 https://ishiworks.net/manzai-gacha/`;
+    const enc=encodeURIComponent(msg);
+    const mobile=/iPhone|iPad|Android/i.test(navigator.userAgent);
+    E.innerHTML=`<p class="small" style="margin:0">${esc(s.name)}の芸人人生</p><div class="best${s.best>=5?" gd":""}">最高成績 ${esc(bt)}</div><p>${esc(s.over)}</p>${s.after?`<p><b>その後</b>　${esc(s.after)}</p>`:""}<p class="small">出場${s.res.length}回・準々決勝以上${s.res.filter(x=>x>=3).length}回・決勝${s.res.filter(x=>x>=5).length}回</p>
+    <div class="share"><a href="${mobile?"https://line.me/R/msg/text/?"+enc:"https://social-plugins.line.me/lineit/share?url="+encodeURIComponent("https://ishiworks.net/manzai-gacha/")+"&text="+enc}" target="_blank" rel="noopener">LINEで送る</a><a href="https://x.com/intent/post?text=${enc}" target="_blank" rel="noopener">Xにポスト</a></div>
+    <div class="btns"><button class="go" id="bAgain">もう一度ガチャを回す</button><button id="bTop">トップへ</button></div>`;
+    $("bAgain").onclick=()=>{rerolls=3;showGacha()};
+    $("bTop").onclick=()=>{showPast();view("vStart")};
+  }
+}
+$("key").innerHTML=[["v0","1回戦"],["v2","3回戦"],["v4","準決勝"],["gold","決勝から上"]].map(k=>`<span><i style="background:var(--${k[0]})"></i>${k[1]}まで進んだ</span>`).join("");
+showPast();
+window.claude?.hot?.snapshot?.(()=>({S,rerolls}));
+const boot=d=>{if(d&&d.S){S=d.S;rerolls=d.rerolls??3;view("vGame");draw()}};
+window.claude?.hot?.ready?window.claude.hot.ready(boot):boot(window.claude?.hot?.data??{});
+}
+</script>
+</body>
+</html>
