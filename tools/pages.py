@@ -16,14 +16,15 @@ table{width:100%;border-collapse:collapse;font-size:15px;margin:10px 0}th,td{bor
 nav.links{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:14px;margin-top:40px;padding-top:16px;border-top:1px solid var(--line)}"""
 
 NAV = ('<nav class="links"><a href="./">ゲームで遊ぶ</a><a href="about.html">遊び方と仕組み</a>'
-       '<a href="data.html">大会のデータと出典</a><a href="privacy.html">プライバシーポリシー</a>'
+       '<a href="data.html">M-1のエントリー数と優勝確率</a><a href="privacy.html">プライバシーポリシー</a>'
        '<a href="contact.html">運営者・お問い合わせ</a><a href="/">ほかの作品</a></nav>')
 
 
-def page(slug, title, desc, body):
+def page(slug, title, desc, body, extra=None, h1=None):
     crumbs = {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
         {"@type": "ListItem", "position": 1, "name": GAME, "item": U},
         {"@type": "ListItem", "position": 2, "name": title, "item": U + slug}]}
+    extra_ld = ("\n<script type=\"application/ld+json\">" + json.dumps(extra, ensure_ascii=False) + "</script>") if extra else ""
     html = f"""<!DOCTYPE html>
 <html lang="ja">
 <head>
@@ -42,13 +43,13 @@ def page(slug, title, desc, body):
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;700&display=swap" rel="stylesheet">
 <style>{CSS}</style>
-<script type="application/ld+json">{json.dumps(crumbs, ensure_ascii=False)}</script>
+<script type="application/ld+json">{json.dumps(crumbs, ensure_ascii=False)}</script>{extra_ld}
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6886239413739998" crossorigin="anonymous"></script>
 </head>
 <body>
 <header><a href="./">← {GAME}（ゲーム）</a></header>
 <main>
-<h1>{title}</h1>
+<h1>{h1 or title}</h1>
 {body.strip()}
 {NAV}
 <p class="note">© 2026 ishi-works</p>
@@ -102,7 +103,7 @@ ABOUT = """
 <tr><td>優勝する</td><td class="n">約0.9%</td></tr>
 <tr><td>（解散で終わる）</td><td class="n">約56%</td></tr>
 </tbody></table></div>
-<p>ゲームとして遊べるように、実際よりかなり甘くしています。実際の大会は1万組以上がエントリーし、優勝するのは1組だけです。くわしくは<a href="data.html">大会のデータと出典</a>をご覧ください。</p>
+<p>ゲームとして遊べるように、実際よりかなり甘くしています。実際の大会は1万組以上がエントリーし、優勝するのは1組だけです。くわしくは<a href="data.html">M-1のエントリー数と優勝確率</a>をご覧ください。</p>
 
 <h2>よくある質問</h2>
 <h3>M-1グランプリの公式ゲームですか？</h3>
@@ -116,7 +117,24 @@ ABOUT = """
 """
 
 DATA = """
-<p class="lead">ゲームの大会は、実在する年末の漫才の大会「M-1グランプリ」を参考にしています。ここでは、参考にした実際の数字と、ゲームでの扱いをまとめます。</p>
+<p class="lead">M-1グランプリには毎年1万組以上の漫才師がエントリーし、優勝できるのは1組だけです。エントリー数の推移、各回戦に進めるコンビの数、優勝する確率をまとめました。</p>
+<p>このページは、M-1グランプリ風の芸人人生ゲーム<a href="./">「漫才ガチャ」</a>で参考にした数字の出典も兼ねています。</p>
+
+<h2>M-1グランプリ2026の日程</h2>
+<div class="tw"><table>
+<thead><tr><th>段階</th><th>日程</th></tr></thead>
+<tbody>
+<tr><td>準々決勝</td><td>2026年11月18日（水）</td></tr>
+<tr><td>準決勝</td><td>2026年12月3日（木）　東京・NEW PIER HALL</td></tr>
+<tr><td>敗者復活戦</td><td>2026年12月20日（日）15:00〜18:30（生放送）</td></tr>
+<tr><td>決勝</td><td>2026年12月20日（日）18:30〜22:10（ABCテレビ・テレビ朝日系で生放送）</td></tr>
+</tbody></table></div>
+
+<h2>M-1で優勝する確率は？</h2>
+<p>2026年はエントリーが12,663組で、優勝は1組です。単純に割ると<b>約1万2,663分の1（約0.008%）</b>です。決勝に進める10組に入る確率でも、約1,266分の1（約0.08%）になります。</p>
+<p>ただし、エントリーにはアマチュアや、その年だけ組んだコンビも多く含まれます。プロとして何年も挑み続けるコンビに限れば確率は上がりますが、それでも決勝に一度も進めないまま結成15年を迎えるコンビがほとんどです。</p>
+<p><a class="cta" href="./">ゲームで優勝を目指してみる</a></p>
+
 
 <h2>エントリー数の移り変わり</h2>
 <p>エントリーは年々増えていて、2024年に初めて1万組を超えました。</p>
@@ -154,12 +172,23 @@ DATA = """
 <li>出来事や分かれ道、解散の起こりやすさはゲームとしての調整で、統計にもとづくものではありません。</li>
 </ul>
 
+<h2>M-1グランプリのよくある疑問</h2>
+<h3>出場の条件は？</h3>
+<p>結成15年以内の2人以上のコンビ・グループなら、プロでもアマチュアでも出場できます。15年目は「ラストイヤー」と呼ばれます。</p>
+<h3>決勝には何組が出る？</h3>
+<p>準決勝を勝ち抜いた9組と、敗者復活戦を勝ち上がった1組の、計10組です。決勝のファーストラウンドで上位3組が最終決戦に進み、優勝が決まります。</p>
+<h3>敗者復活戦とは？</h3>
+<p>準決勝で敗れたコンビが決勝当日にもう一度ネタを披露し、勝ち上がった1組だけが決勝に進める仕組みです。</p>
+<h3>エントリーはどれくらい増えている？</h3>
+<p>第1回の2001年は1,603組でした。2024年に初めて1万組を超え、2026年は過去最多の12,663組です。</p>
+
 <h2>出典</h2>
 <ul>
 <li><a href="https://natalie.mu/owarai/news/496393" target="_blank" rel="noopener">「M-1グランプリ」エントリー総数が過去最多を更新、1年での増加数も歴代最高</a>（お笑いナタリー、2022年）</li>
 <li><a href="https://natalie.mu/owarai/news/646328" target="_blank" rel="noopener">「M-1グランプリ2025」準々決勝進出者の発表</a>（お笑いナタリー、2025年）</li>
 <li><a href="https://www.oricon.co.jp/news/2415761/full/" target="_blank" rel="noopener">M-1グランプリ2025 エントリー数の報道</a>（ORICON NEWS）</li>
 <li><a href="https://tinpanblog.com/?p=72441" target="_blank" rel="noopener">M-1グランプリ2026 1回戦の結果まとめ</a>（2026年のエントリー数 12,663組）</li>
+<li><a href="https://tinpanblog.com/?p=83524" target="_blank" rel="noopener">M-1グランプリ2026 決勝・敗者復活・準決勝の日程</a></li>
 </ul>
 <p class="note">「M-1グランプリ」は、M-1グランプリ事務局が主催する大会の名称です。本サイトは非公式で、主催者とは関係ありません。</p>
 """
@@ -195,11 +224,18 @@ CONTACT = """
 <p><a href="https://github.com/ishi-works/manzai-gacha/issues" target="_blank" rel="noopener">お問い合わせ（GitHub Issues）</a></p>
 <p class="note">投稿は GitHub 上で公開されます。個人情報は書かないようご注意ください。</p>
 <h2>このサイトについて</h2>
-<p>「漫才ガチャ」は、漫才コンビの芸人人生を1年ずつ生き、年末の漫才グランプリで優勝を目指すブラウザゲームです。仕組みは<a href="about.html">遊び方と仕組み</a>、参考にした数字は<a href="data.html">大会のデータと出典</a>をご覧ください。本サイトは非公式のファンゲームで、実在の大会の主催者とは関係ありません。</p>
+<p>「漫才ガチャ」は、漫才コンビの芸人人生を1年ずつ生き、年末の漫才グランプリで優勝を目指すブラウザゲームです。仕組みは<a href="about.html">遊び方と仕組み</a>、参考にした数字は<a href="data.html">M-1のエントリー数と優勝確率</a>をご覧ください。本サイトは非公式のファンゲームで、実在の大会の主催者とは関係ありません。</p>
 """
 
 page("about.html", "遊び方と仕組み", "漫才ガチャの遊び方、分かれ道の例、大会の勝ち上がりの仕組み、優勝できる確率をまとめました。", ABOUT)
-page("data.html", "大会のデータと出典", "M-1グランプリのエントリー数の移り変わり（2001年1,603組→2026年12,663組）と、各回戦に進むコンビ数の目安、ゲームとの違い。", DATA)
+FAQ = {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
+    {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in [
+        ("M-1グランプリで優勝する確率は？", "2026年はエントリー12,663組に対して優勝は1組で、単純に割ると約1万2,663分の1（約0.008%）です。"),
+        ("M-1グランプリ2026の決勝はいつ？", "2026年12月20日（日）18時30分から、ABCテレビ・テレビ朝日系で生放送です。敗者復活戦は同日15時からです。"),
+        ("M-1グランプリの出場条件は？", "結成15年以内の2人以上のコンビ・グループなら、プロでもアマチュアでも出場できます。"),
+        ("M-1グランプリの決勝には何組が出る？", "準決勝を勝ち抜いた9組と、敗者復活戦を勝ち上がった1組の計10組です。"),
+        ("M-1グランプリのエントリー数の推移は？", "2001年の第1回は1,603組で、2024年に初めて1万組を超え、2026年は過去最多の12,663組です。")]]}
+page("data.html", "M-1グランプリのエントリー数の推移と優勝する確率", "M-1グランプリのエントリー数は2001年の1,603組から2026年は過去最多の12,663組に。優勝する確率は約1万2,663分の1。2026年の決勝の日程、各回戦に進めるコンビ数、出場条件もまとめました。", DATA, extra=FAQ)
 page("privacy.html", "プライバシーポリシー", "「漫才ガチャ」のプライバシーポリシー（保存する情報、外部サービス、広告、Cookie について）。", PRIVACY)
 page("contact.html", "運営者・お問い合わせ", "「漫才ガチャ」の運営者とお問い合わせ先。", CONTACT)
 
