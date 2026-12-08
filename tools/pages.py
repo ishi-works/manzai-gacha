@@ -227,6 +227,7 @@ PRIVACY = """
 <p>本サイトでは、第三者配信の広告サービス「Google アドセンス」を利用することがあります。広告配信事業者は、ユーザーの興味に応じた広告を表示するため、Cookie を使用することがあります。</p>
 <p>Google などの第三者配信事業者は Cookie を使い、ユーザーが本サイトや他のサイトに過去にアクセスした情報にもとづいて広告を配信します。Google が広告 Cookie を使うことで、Google やそのパートナーは、本サイトや他のサイトへのアクセス情報にもとづいて適切な広告を表示できます。</p>
 <p>パーソナライズ広告は、<a href="https://adssettings.google.com/" target="_blank" rel="noopener">Google の広告設定</a>で無効にできます。また、<a href="https://www.aboutads.info/" target="_blank" rel="noopener">www.aboutads.info</a> で、第三者配信事業者の Cookie を無効にできます。Google による情報の扱いについては、<a href="https://policies.google.com/technologies/partner-sites?hl=ja" target="_blank" rel="noopener">Google のポリシー</a>をご覧ください。</p>
+<p>本サイトは、A8.net、もしもアフィリエイトなどのアフィリエイトプログラムに参加しています。紹介した商品やサービスのリンクから購入や申し込みがあった場合、運営者が紹介料を受け取ることがあります。アフィリエイトのリンクには「PR」と表示します。</p>
 <h2>4. アクセス解析について</h2>
 <p>現在、本サイトはアクセス解析ツールを使っていません。導入する場合は、このページでお知らせします。</p>
 <h2>5. 免責事項</h2>
