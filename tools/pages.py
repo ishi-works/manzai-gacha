@@ -145,6 +145,8 @@ def page(slug, title, desc, body, extra=None, h1=None):
 <link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;700&display=swap" rel="stylesheet">
 <style>{CSS}</style>
 <script type="application/ld+json">{json.dumps(crumbs, ensure_ascii=False)}</script>{extra_ld}
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-WRWCQLC3NX"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){{dataLayer.push(arguments);}}gtag("js",new Date());gtag("config","G-WRWCQLC3NX");</script>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6886239413739998" crossorigin="anonymous"></script>
 </head>
 <body>
@@ -334,7 +336,8 @@ PRIVACY = """
 <p>パーソナライズ広告は、<a href="https://adssettings.google.com/" target="_blank" rel="noopener">Google の広告設定</a>で無効にできます。また、<a href="https://www.aboutads.info/" target="_blank" rel="noopener">www.aboutads.info</a> で、第三者配信事業者の Cookie を無効にできます。Google による情報の扱いについては、<a href="https://policies.google.com/technologies/partner-sites?hl=ja" target="_blank" rel="noopener">Google のポリシー</a>をご覧ください。</p>
 <p>本サイトは、A8.net、もしもアフィリエイトなどのアフィリエイトプログラムに参加しています。紹介した商品やサービスのリンクから購入や申し込みがあった場合、運営者が紹介料を受け取ることがあります。アフィリエイトのリンクには「PR」と表示します。</p>
 <h2>4. アクセス解析について</h2>
-<p>現在、本サイトはアクセス解析ツールを使っていません。導入する場合は、このページでお知らせします。</p>
+<p>本サイトでは、Google が提供するアクセス解析ツール「Google アナリティクス」を利用しています。Google アナリティクスは、訪問者の利用状況（見たページ、滞在時間、おおよその地域、使っている端末など）を把握するために Cookie を使い、個人を特定しない形でデータを集めます。</p>
+<p>集めたデータは、Google のプライバシーポリシーにもとづいて管理されます。くわしくは<a href="https://marketingplatform.google.com/about/analytics/terms/jp/" target="_blank" rel="noopener">Google アナリティクス利用規約</a>と、<a href="https://policies.google.com/technologies/partner-sites?hl=ja" target="_blank" rel="noopener">Google によるデータの使用</a>をご覧ください。ブラウザの設定で Cookie を無効にするか、<a href="https://tools.google.com/dlpage/gaoptout?hl=ja" target="_blank" rel="noopener">Google アナリティクス オプトアウト アドオン</a>を使うと、データの収集を止められます。</p>
 <h2>5. 免責事項</h2>
 <p>本サイトの大会・コンビ・出来事はすべて架空です。実在の大会の数字は報道にもとづく目安で、正確さを保証するものではありません。本サイトの利用によって生じた損害について、運営者は責任を負いません。</p>
 <h2>6. 改定</h2>
