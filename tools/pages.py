@@ -16,8 +16,109 @@ table{width:100%;border-collapse:collapse;font-size:15px;margin:10px 0}th,td{bor
 nav.links{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:14px;margin-top:40px;padding-top:16px;border-top:1px solid var(--line)}"""
 
 NAV = ('<nav class="links"><a href="./">ゲームで遊ぶ</a><a href="about.html">遊び方と仕組み</a>'
-       '<a href="data.html">M-1のエントリー数と優勝確率</a><a href="privacy.html">プライバシーポリシー</a>'
+       '<a href="data.html">M-1のエントリー数と優勝確率</a><a href="simulation.html">20万回まわした結果</a><a href="privacy.html">プライバシーポリシー</a>'
        '<a href="contact.html">運営者・お問い合わせ</a><a href="/">ほかの作品</a></nav>')
+
+
+SIM = """
+<p class="lead">芸人人生ゲーム「漫才ガチャ」を、コンピューターで<b>20万回</b>遊ばせてみました。優勝できたのは何組か、何年目に勝つのか、ガチャで引いた何が結果を分けるのかを、数字でまとめます。</p>
+<p class="note">2026年12月8日に、公開中のゲームと同じプログラムで集計しました。乱数を使うので、もう一度まわすと小数点以下の数字は少し変わります。ゲームの大会や出来事はすべて架空です。</p>
+
+<h2>集計のしかた</h2>
+<ul>
+<li>ゲームの最初のガチャ（入口・出身・相方・ネタ力・掛け合い・華・実家の太さ）を、ふつうに遊ぶときと同じ確率で20万回引きました。</li>
+<li>毎年の作戦は「ネタを書く」「劇場に出る」を中心に、ときどき「SNS・動画」を選ぶ混ぜ方にしました。お金が大きく赤字のときだけ「バイトを増やす」にしています。</li>
+<li>「分かれ道」の選択は、毎回ランダムに選びました。</li>
+<li>1組ごとに、優勝・解散・結成15年のどれかで終わるまで続けました。</li>
+</ul>
+
+<h2>20万組の最高成績</h2>
+<p>20万組のうち、優勝できたのは<b>1,799組（0.90%）</b>でした。決勝まで行けたのは約11%で、半分以上は準々決勝より先に進めないまま終わります。</p>
+<div class="tw"><table>
+<tr><th>最高成績</th><th class="n">割合</th></tr>
+<tr><td>1回戦で敗退</td><td class="n">3.1%</td></tr>
+<tr><td>2回戦</td><td class="n">18.6%</td></tr>
+<tr><td>3回戦</td><td class="n">24.6%</td></tr>
+<tr><td>準々決勝</td><td class="n">19.1%</td></tr>
+<tr><td>準決勝</td><td class="n">23.5%</td></tr>
+<tr><td>決勝</td><td class="n">7.2%</td></tr>
+<tr><td>最終決戦</td><td class="n">3.1%</td></tr>
+<tr><td><b>優勝</b></td><td class="n"><b>0.9%</b></td></tr>
+</table></div>
+<p>そして<b>56.4%</b>のコンビが、15年を待たずに解散しました。優勝より解散の方が、ずっと起こりやすいゲームです。</p>
+
+<h2>優勝するのは何年目？</h2>
+<p>優勝した1,799組を、優勝した年で分けました。</p>
+<div class="tw"><table>
+<tr><th>結成何年目</th><th class="n">優勝した組数</th></tr>
+<tr><td>6〜10年目</td><td class="n">103組（5.7%）</td></tr>
+<tr><td>11〜12年目</td><td class="n">297組（16.5%）</td></tr>
+<tr><td>13年目</td><td class="n">291組（16.2%）</td></tr>
+<tr><td>14年目</td><td class="n">495組（27.5%）</td></tr>
+<tr><td>15年目（ラストイヤー）</td><td class="n">613組（34.1%）</td></tr>
+</table></div>
+<p>いちばん多いのは<b>ラストイヤーの優勝</b>で、3組に1組です。13〜15年目に勝ったコンビが全体の<b>78%</b>を占め、5年目までに優勝したコンビは1組もいませんでした。ネタと掛け合いは年数をかけて伸びるので、早く結果を出すのは難しくなっています。</p>
+<p>はじめて決勝に進んだ年も同じ傾向で、初めての決勝が13〜15年目だったコンビが56%、10年目までだったのは21%でした。</p>
+
+<h2>解散するのは何年目？</h2>
+<p>解散した11万2,755組を、解散した年で分けました。</p>
+<div class="tw"><table>
+<tr><th>結成何年目</th><th class="n">解散した割合</th></tr>
+<tr><td>2〜5年目</td><td class="n">6.2%</td></tr>
+<tr><td>6〜10年目</td><td class="n">67.9%</td></tr>
+<tr><td>11〜15年目</td><td class="n">25.9%</td></tr>
+</table></div>
+<p>いちばん多いのは<b>8年目</b>（15.5%）でした。最初の数年は「まだこれから」と続けられても、結果が出ないまま8年ほどたつと、気持ちが切れてしまうコンビが増えます。</p>
+
+<h2>結果をいちばん分けるのは「才能の星」</h2>
+<p>ガチャでは、ネタ力・掛け合い・華の3つに、それぞれ星が1〜5個つきます。3つの星の合計で分けると、差がはっきり出ました。</p>
+<div class="tw"><table>
+<tr><th>星の合計</th><th class="n">コンビの割合</th><th class="n">優勝</th><th class="n">決勝進出</th><th class="n">解散</th></tr>
+<tr><td>3〜6</td><td class="n">16%</td><td class="n">0.00%</td><td class="n">0.1%</td><td class="n">93.9%</td></tr>
+<tr><td>7〜9</td><td class="n">41%</td><td class="n">0.02%</td><td class="n">1.9%</td><td class="n">71.1%</td></tr>
+<tr><td>10〜12</td><td class="n">34%</td><td class="n">0.69%</td><td class="n">16.3%</td><td class="n">32.8%</td></tr>
+<tr><td>13〜15</td><td class="n">8%</td><td class="n"><b>8.08%</b></td><td class="n"><b>58.5%</b></td><td class="n">7.1%</td></tr>
+</table></div>
+<p>星の合計が13以上のコンビは、全体の8%しかいません。それでも優勝したコンビの約7割を占めました。逆に、星が6以下だと20万回の中で優勝はゼロです。引き直しを3回まで使えるのは、このためです。</p>
+
+<h2>入口と出身は、あまり関係ない</h2>
+<p>入口（養成所など）と出身地で分けても、差は才能の星ほど大きくありません。</p>
+<div class="tw"><table>
+<tr><th>入口</th><th class="n">優勝</th><th class="n">決勝進出</th><th class="n">解散</th></tr>
+<tr><td>NSC大阪</td><td class="n">1.12%</td><td class="n">12.2%</td><td class="n">55.0%</td></tr>
+<tr><td>大学のお笑いサークル</td><td class="n">1.10%</td><td class="n">13.3%</td><td class="n">54.2%</td></tr>
+<tr><td>ほかの事務所の養成所</td><td class="n">0.83%</td><td class="n">10.4%</td><td class="n">58.8%</td></tr>
+<tr><td>NSC東京</td><td class="n">0.79%</td><td class="n">10.4%</td><td class="n">59.6%</td></tr>
+<tr><td>フリー・地下ライブ</td><td class="n">0.64%</td><td class="n">9.3%</td><td class="n">54.6%</td></tr>
+</table></div>
+<p>ゲームでは、NSC大阪は掛け合い、大学のお笑いサークルはネタ力に少しおまけがつきます。そのぶん少しだけ有利ですが、差は1.7倍ほどです。フリー・地下ライブは優勝しにくい代わりに、最初の「やる気」が高いので解散はしにくくなっています。</p>
+<p>出身地では、大阪が優勝1.09%、首都圏のほかが0.83%でした。実家の太さ（最初のお金）も、多い組が1.05%、少ない組が0.68%と、効き目は小さめです。</p>
+
+<h2>毎年の作戦で、どれだけ変わる？</h2>
+<p>15年間ずっと同じ作戦を選び続けた場合も、10万回ずつ試しました。</p>
+<div class="tw"><table>
+<tr><th>作戦</th><th class="n">優勝</th><th class="n">決勝進出</th><th class="n">解散</th></tr>
+<tr><td>劇場に出まくる</td><td class="n"><b>1.00%</b></td><td class="n">12.3%</td><td class="n">48.4%</td></tr>
+<tr><td>（混ぜて選ぶ）</td><td class="n">0.90%</td><td class="n">11.1%</td><td class="n">56.4%</td></tr>
+<tr><td>ネタを書きまくる</td><td class="n">0.83%</td><td class="n">10.1%</td><td class="n">61.7%</td></tr>
+<tr><td>SNS・動画に力を入れる</td><td class="n">0.39%</td><td class="n">7.3%</td><td class="n">67.8%</td></tr>
+<tr><td>バイトを増やす</td><td class="n">0.07%</td><td class="n">2.9%</td><td class="n">48.2%</td></tr>
+</table></div>
+<p>いちばん強いのは「劇場に出まくる」でした。優勝率がいちばん高いうえに、解散もしにくくなります。「ネタを書きまくる」はネタ力が伸びる一方で、ウケない日が続くと心が折れやすく、解散が増えました。「バイトを増やす」は生活が安定して解散こそ少ないものの、ほとんど勝てません。</p>
+
+<h2>実際の大会と比べると</h2>
+<p>実際のM-1グランプリ2026には12,663組がエントリーし、優勝できるのは1組です。単純に割ると約0.008%で、ゲームの0.9%は<b>100倍以上やさしく</b>してあります。実際の数字は<a href="data.html">M-1グランプリのエントリー数の推移と優勝する確率</a>にまとめています。</p>
+<p>それでも、20万回のうち半分以上が解散し、優勝の3組に1組はラストイヤーに勝っています。結成15年という締め切りのある大会の厳しさは、やさしくしたゲームでも出てきます。</p>
+
+<h2>まとめ</h2>
+<ul>
+<li>優勝できるのは約0.9%。半分以上のコンビは解散する。</li>
+<li>優勝はラストイヤーが最多で、13〜15年目に8割が集中する。解散は8年目が最多。</li>
+<li>結果をいちばん分けるのは、ガチャで引いた才能の星。合計13以上なら、優勝率は約8%まで上がる。</li>
+<li>入口や出身の差は小さい。毎年の作戦は「劇場に出まくる」がいちばん強い。</li>
+</ul>
+<p><a class="cta" href="./">漫才ガチャで自分のコンビを試す</a></p>
+"""
 
 
 def page(slug, title, desc, body, extra=None, h1=None):
@@ -262,10 +363,11 @@ FAQ = {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
         ("M-1グランプリ2026の決勝進出者は？", "ジョックロック、ヤーレンズ、豪快キャプテン、空前メテオ、しんみ、ダンビラムーチョ、ミキ、アインシュタイン、真空ジェシカの9組（発表順）と、敗者復活戦の勝者1組です。"),
         ("M-1グランプリのエントリー数の推移は？", "2001年の第1回は1,603組で、2024年に初めて1万組を超え、2026年は過去最多の12,663組です。")]]}
 page("data.html", "M-1グランプリのエントリー数の推移と優勝する確率", "M-1グランプリのエントリー数は2001年の1,603組から2026年は過去最多の12,663組に。優勝する確率は約1万2,663分の1。2026年の決勝進出者9組と日程、各回戦に進めるコンビ数、出場条件もまとめました。", DATA, extra=FAQ)
+page("simulation.html", "漫才ガチャを20万回まわしてわかった、優勝と解散の確率", "芸人人生ゲーム「漫才ガチャ」を20万回シミュレーション。優勝は0.9%、解散は56%。優勝はラストイヤーが最多、解散は8年目が最多。才能の星・入口・出身・作戦で、結果がどれだけ変わるかを数字でまとめました。", SIM)
 page("privacy.html", "プライバシーポリシー", "「漫才ガチャ」のプライバシーポリシー（保存する情報、外部サービス、広告、Cookie について）。", PRIVACY)
 page("contact.html", "運営者・お問い合わせ", "「漫才ガチャ」の運営者とお問い合わせ先。", CONTACT)
 
-pages = ["", "about.html", "data.html", "privacy.html", "contact.html"]
+pages = ["", "about.html", "data.html", "simulation.html", "privacy.html", "contact.html"]
 (ROOT / "sitemap.xml").write_text(
     '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
     + "".join(f"  <url><loc>{U}{p}</loc><lastmod>2026-12-08</lastmod></url>\n" for p in pages)
