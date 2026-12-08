@@ -10,7 +10,7 @@ CSS = """:root{color-scheme:light dark;--bg:light-dark(#fffdf8,#14100e);--ink:li
 header{background:var(--ver);color:#fff;padding:14px max(5vw,16px)}header a{color:#fff;font-weight:700;text-decoration:none}
 main{max-width:780px;margin:0 auto;padding:24px 18px 60px}a{color:var(--ver2)}
 h1{font-size:30px;line-height:1.3;margin:8px 0 18px}h2{font-size:21px;margin:34px 0 8px;border-bottom:2px solid var(--ver);padding-bottom:4px}h3{font-size:17px;margin:22px 0 4px}
-.lead{font-size:17px}.note{font-size:13px;color:var(--mute)}
+.pr{border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin:10px 0;font-weight:700}.prl{display:inline-block;font-size:11px;border:1px solid var(--mute);color:var(--mute);border-radius:4px;padding:0 5px;margin-right:8px;vertical-align:2px}.lead{font-size:17px}.note{font-size:13px;color:var(--mute)}
 table{width:100%;border-collapse:collapse;font-size:15px;margin:10px 0}th,td{border-bottom:1px solid var(--line);padding:7px 6px;text-align:left;vertical-align:top}th{font-weight:700}td.n,th.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
 .tw{overflow-x:auto}.cta{display:inline-block;background:var(--ver);color:#fff;text-decoration:none;font-weight:700;border-radius:10px;padding:10px 22px;margin:8px 0}
 nav.links{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:14px;margin-top:40px;padding-top:16px;border-top:1px solid var(--line)}"""
@@ -200,6 +200,10 @@ DATA = """
 <p>準決勝で敗れたコンビが決勝当日にもう一度ネタを披露し、勝ち上がった1組だけが決勝に進める仕組みです。</p>
 <h3>エントリーはどれくらい増えている？</h3>
 <p>第1回の2001年は1,603組でした。2024年に初めて1万組を超え、2026年は過去最多の12,663組です。</p>
+
+<h2>過去の大会を見返す</h2>
+<p>決勝の前に過去の大会を見返したい人へ。M-1グランプリは、2001年の第1回をはじめ、多くの大会の決勝がDVDになっています。</p>
+<div class="pr"><span class="prl">PR</span><a href="https://rpx.a8.net/svt/ejp?a8mat=4BILT0+3U4L4I+2HOM+BW8O1&rakuten=y&a8ejpredirect=http%3A%2F%2Fhb.afl.rakuten.co.jp%2Fhgc%2F0ea62065.34400275.0ea62066.204f04c0%2Fa26120895648_4BILT0_3U4L4I_2HOM_BW8O1%3Fpc%3Dhttps%253A%252F%252Fsearch.rakuten.co.jp%252Fsearch%252Fmall%252FM-1%2525E3%252582%2525B0%2525E3%252583%2525A9%2525E3%252583%2525B3%2525E3%252583%252597%2525E3%252583%2525AA%252BDVD%252F%26m%3Dhttps%253A%252F%252Fsearch.rakuten.co.jp%252Fsearch%252Fmall%252FM-1%2525E3%252582%2525B0%2525E3%252583%2525A9%2525E3%252583%2525B3%2525E3%252583%252597%2525E3%252583%2525AA%252BDVD%252F" rel="nofollow sponsored noopener" target="_blank">歴代のM-1グランプリDVDを楽天市場で見る</a><img border="0" width="1" height="1" src="https://www10.a8.net/0.gif?a8mat=4BILT0+3U4L4I+2HOM+BW8O1" alt=""></div>
 
 <h2>出典</h2>
 <ul>
