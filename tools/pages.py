@@ -146,7 +146,7 @@ def page(slug, title, desc, body, extra=None, h1=None):
 <style>{CSS}</style>
 <script type="application/ld+json">{json.dumps(crumbs, ensure_ascii=False)}</script>{extra_ld}
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-WRWCQLC3NX"></script>
-<script>window.dataLayer=window.dataLayer||[];function gtag(){{dataLayer.push(arguments);}}gtag("js",new Date());gtag("config","G-WRWCQLC3NX");</script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){{dataLayer.push(arguments);}}(function(){{try{{var k="iw_notrack",q=location.search;if(/[?&]notrack=1/.test(q))localStorage.setItem(k,"1");if(/[?&]notrack=0/.test(q))localStorage.removeItem(k);if(location.hostname!=="ishiworks.net"||localStorage.getItem(k)==="1")window["ga-disable-G-WRWCQLC3NX"]=true}}catch(e){{}}}})();gtag("js",new Date());gtag("config","G-WRWCQLC3NX");</script>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6886239413739998" crossorigin="anonymous"></script>
 </head>
 <body>

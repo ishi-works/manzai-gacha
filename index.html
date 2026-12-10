@@ -24,7 +24,7 @@
 <meta name="twitter:image" content="https://ishiworks.net/manzai-gacha/og.png">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"漫才ガチャ","url":"https://ishiworks.net/manzai-gacha/","description":"才能・入口・相方はガチャで決まる。M-1グランプリのような年末の漫才大会に、結成15年のラストイヤーまで挑み続ける無料の芸人人生シミュレーション。優勝できる確率は約1%。","applicationCategory":"GameApplication","genre":["シミュレーション","人生ゲーム"],"operatingSystem":"Any","inLanguage":"ja","image":"https://ishiworks.net/manzai-gacha/og.png","offers":{"@type":"Offer","price":"0","priceCurrency":"JPY"},"author":{"@type":"Organization","name":"ishiworks.net","url":"https://ishiworks.net/"}}</script>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-WRWCQLC3NX"></script>
-<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag("js",new Date());gtag("config","G-WRWCQLC3NX");</script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}(function(){try{var k="iw_notrack",q=location.search;if(/[?&]notrack=1/.test(q))localStorage.setItem(k,"1");if(/[?&]notrack=0/.test(q))localStorage.removeItem(k);if(location.hostname!=="ishiworks.net"||localStorage.getItem(k)==="1")window["ga-disable-G-WRWCQLC3NX"]=true}catch(e){}})();gtag("js",new Date());gtag("config","G-WRWCQLC3NX");</script>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6886239413739998" crossorigin="anonymous"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Zen+Kaku+Gothic+New:wght@400;700;900&display=swap" rel="stylesheet">
@@ -397,7 +397,7 @@ function finish(s,L){
   if(s.year>=15)return end(s,L,"ラストイヤーが終わった。大会には出られなくなっても、漫才は続く。",s.best>=5?"final":"last");
   return L;
 }
-function end(s,L,t,k){s.over=t;s.after=pick(AFTER[k==="last"&&s.best>=5?"final":k]);L.push([t,"big"]);return L}
+function end(s,L,t,k){gtag("event","game_complete",{game:"manzai",result:k,best:s.best,years:s.year});s.over=t;s.after=pick(AFTER[k==="last"&&s.best>=5?"final":k]);L.push([t,"big"]);return L}
 
 /* ---------- ui ---------- */
 let S=null,rerolls=3,auto=null;
@@ -417,7 +417,8 @@ function showGacha(){
 }
 $("bPull").onclick=()=>{rerolls=3;showGacha()};
 $("bReroll").onclick=()=>{if(rerolls>0){rerolls--;showGacha()}};
-$("bStart").onclick=()=>{S.log=[[0,S.meet+"とコンビを組み、"+S.gate+"から芸人人生が始まった。",""]];view("vGame");draw()};
+$("end").addEventListener("click",e=>{const a=e.target.closest(".share a");if(a)gtag("event","share",{game:"manzai",method:a.href.includes("line")?"line":"x"})});
+$("bStart").onclick=()=>{gtag("event","game_start",{game:"manzai"});S.log=[[0,S.meet+"とコンビを組み、"+S.gate+"から芸人人生が始まった。",""]];view("vGame");draw()};
 $("planBtns").onclick=e=>{const b=e.target.closest("button");if(!b||!S||S.over)return;if(b.dataset.c!==undefined){if(S.pend!=null)step(+b.dataset.c)}else if(S.pend==null)step(b.dataset.p)};
 function step(p){const L=p==null?yearStep(S,null):typeof p==="number"?choose(S,p):yearStep(S,p);for(const l of L)S.log.push([S.year,l[0],l[1]]);draw(S.pend==null);if(S.over){save(S);stopAuto();$("end").scrollIntoView({behavior:"smooth",block:"nearest"})}}
 function stopAuto(){clearInterval(auto);auto=null;$("bAuto").textContent="おまかせで最後まで"}
