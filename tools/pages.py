@@ -12,17 +12,17 @@ main{max-width:780px;margin:0 auto;padding:24px 18px 60px}a{color:var(--ver2)}
 h1{font-size:30px;line-height:1.3;margin:8px 0 18px}h2{font-size:21px;margin:34px 0 8px;border-bottom:2px solid var(--ver);padding-bottom:4px}h3{font-size:17px;margin:22px 0 4px}
 .pr{border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin:10px 0;font-weight:700}.prl{display:inline-block;font-size:11px;border:1px solid var(--mute);color:var(--mute);border-radius:4px;padding:0 5px;margin-right:8px;vertical-align:2px}.lead{font-size:17px}.note{font-size:13px;color:var(--mute)}
 table{width:100%;border-collapse:collapse;font-size:15px;margin:10px 0}th,td{border-bottom:1px solid var(--line);padding:7px 6px;text-align:left;vertical-align:top}th{font-weight:700}td.n,th.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
-.tw{overflow-x:auto}.cta{display:inline-block;background:var(--ver);color:#fff;text-decoration:none;font-weight:700;border-radius:10px;padding:10px 22px;margin:8px 0}
+.tw{overflow-x:auto}.bar{display:inline-block;height:12px;background:var(--ver);border-radius:3px;vertical-align:middle}.cta{display:inline-block;background:var(--ver);color:#fff;text-decoration:none;font-weight:700;border-radius:10px;padding:10px 22px;margin:8px 0}
 nav.links{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:14px;margin-top:40px;padding-top:16px;border-top:1px solid var(--line)}"""
 
 NAV = ('<nav class="links"><a href="./">ゲームで遊ぶ</a><a href="about.html">遊び方と仕組み</a>'
-       '<a href="data.html">M-1のエントリー数と優勝確率</a><a href="simulation.html">20万回まわした結果</a><a href="privacy.html">プライバシーポリシー</a>'
+       '<a href="data.html">M-1のエントリー数と優勝確率</a><a href="simulation.html">20万回まわした結果</a><a href="kessei.html">M-1は結成何年目が強い？</a><a href="privacy.html">プライバシーポリシー</a>'
        '<a href="contact.html">運営者・お問い合わせ</a><a href="/">ほかの作品</a></nav>')
 
 
 SIM = """
 <p class="lead">芸人人生ゲーム「漫才ガチャ」を、コンピューターで<b>20万回</b>遊ばせてみました。優勝できたのは何組か、何年目に勝つのか、ガチャで引いた何が結果を分けるのかを、数字でまとめます。</p>
-<p class="note">2026年12月8日に、公開中のゲームと同じプログラムで集計しました。乱数を使うので、もう一度まわすと小数点以下の数字は少し変わります。ゲームの大会や出来事はすべて架空です。</p>
+<p class="note">2026年12月12日に、公開中のゲームと同じプログラムで集計し直しました（同じ日に、大会の勝ち上がりやすさを<a href="kessei.html">実際のM-1の戦績</a>に合わせて調整したためです）。乱数を使うので、もう一度まわすと小数点以下の数字は少し変わります。ゲームの大会や出来事はすべて架空です。</p>
 
 <h2>集計のしかた</h2>
 <ul>
@@ -33,51 +33,52 @@ SIM = """
 </ul>
 
 <h2>20万組の最高成績</h2>
-<p>20万組のうち、優勝できたのは<b>1,799組（0.90%）</b>でした。決勝まで行けたのは約11%で、半分以上は準々決勝より先に進めないまま終わります。</p>
+<p>20万組のうち、優勝できたのは<b>1,580組（0.79%）</b>でした。決勝まで行けたのは約10%で、8割近くのコンビは準決勝に届かないまま終わります。</p>
 <div class="tw"><table>
 <tr><th>最高成績</th><th class="n">割合</th></tr>
-<tr><td>1回戦で敗退</td><td class="n">3.1%</td></tr>
-<tr><td>2回戦</td><td class="n">18.6%</td></tr>
-<tr><td>3回戦</td><td class="n">24.6%</td></tr>
-<tr><td>準々決勝</td><td class="n">19.1%</td></tr>
-<tr><td>準決勝</td><td class="n">23.5%</td></tr>
-<tr><td>決勝</td><td class="n">7.2%</td></tr>
-<tr><td>最終決戦</td><td class="n">3.1%</td></tr>
-<tr><td><b>優勝</b></td><td class="n"><b>0.9%</b></td></tr>
+<tr><td>1回戦で敗退</td><td class="n">3.8%</td></tr>
+<tr><td>2回戦</td><td class="n">30.9%</td></tr>
+<tr><td>3回戦</td><td class="n">18.2%</td></tr>
+<tr><td>準々決勝</td><td class="n">26.0%</td></tr>
+<tr><td>準決勝</td><td class="n">11.0%</td></tr>
+<tr><td>決勝</td><td class="n">6.9%</td></tr>
+<tr><td>最終決戦</td><td class="n">2.4%</td></tr>
+<tr><td><b>優勝</b></td><td class="n"><b>0.8%</b></td></tr>
 </table></div>
-<p>そして<b>56.4%</b>のコンビが、15年を待たずに解散しました。優勝より解散の方が、ずっと起こりやすいゲームです。</p>
+<p>そして<b>60.5%</b>のコンビが、15年を待たずに解散しました。優勝より解散の方が、ずっと起こりやすいゲームです。</p>
 
 <h2>優勝するのは何年目？</h2>
-<p>優勝した1,799組を、優勝した年で分けました。</p>
+<p>優勝した1,580組を、優勝した年で分けました。</p>
 <div class="tw"><table>
 <tr><th>結成何年目</th><th class="n">優勝した組数</th></tr>
-<tr><td>6〜10年目</td><td class="n">103組（5.7%）</td></tr>
-<tr><td>11〜12年目</td><td class="n">297組（16.5%）</td></tr>
-<tr><td>13年目</td><td class="n">291組（16.2%）</td></tr>
-<tr><td>14年目</td><td class="n">495組（27.5%）</td></tr>
-<tr><td>15年目（ラストイヤー）</td><td class="n">613組（34.1%）</td></tr>
+<tr><td>2〜5年目</td><td class="n">26組（1.6%）</td></tr>
+<tr><td>6〜10年目</td><td class="n">264組（16.7%）</td></tr>
+<tr><td>11〜12年目</td><td class="n">332組（21.0%）</td></tr>
+<tr><td>13年目</td><td class="n">236組（14.9%）</td></tr>
+<tr><td>14年目</td><td class="n">326組（20.6%）</td></tr>
+<tr><td>15年目（ラストイヤー）</td><td class="n">396組（25.1%）</td></tr>
 </table></div>
-<p>いちばん多いのは<b>ラストイヤーの優勝</b>で、3組に1組です。13〜15年目に勝ったコンビが全体の<b>78%</b>を占め、5年目までに優勝したコンビは1組もいませんでした。ネタと掛け合いは年数をかけて伸びるので、早く結果を出すのは難しくなっています。</p>
-<p>はじめて決勝に進んだ年も同じ傾向で、初めての決勝が13〜15年目だったコンビが56%、10年目までだったのは21%でした。</p>
+<p>いちばん多いのは<b>ラストイヤーの優勝</b>で、4組に1組です。13〜15年目に勝ったコンビが全体の<b>61%</b>を占めました。一方で、10年目までに優勝したコンビも18%います。</p>
+<p>はじめて決勝に進んだ年で見ると、13〜15年目が41%、10年目までが37%でした。実際のM-1でも、2015〜2025年の決勝進出者の半分は結成10年以上です（<a href="kessei.html">結成年数ごとの集計</a>）。</p>
 
 <h2>解散するのは何年目？</h2>
-<p>解散した11万2,755組を、解散した年で分けました。</p>
+<p>解散した12万1,016組を、解散した年で分けました。</p>
 <div class="tw"><table>
 <tr><th>結成何年目</th><th class="n">解散した割合</th></tr>
-<tr><td>2〜5年目</td><td class="n">6.2%</td></tr>
-<tr><td>6〜10年目</td><td class="n">67.9%</td></tr>
-<tr><td>11〜15年目</td><td class="n">25.9%</td></tr>
+<tr><td>2〜5年目</td><td class="n">2.3%</td></tr>
+<tr><td>6〜10年目</td><td class="n">48.4%</td></tr>
+<tr><td>11〜15年目</td><td class="n">49.3%</td></tr>
 </table></div>
-<p>いちばん多いのは<b>8年目</b>（15.5%）でした。最初の数年は「まだこれから」と続けられても、結果が出ないまま8年ほどたつと、気持ちが切れてしまうコンビが増えます。</p>
+<p>いちばん多いのは<b>11年目</b>（12.8%）で、6年目から13年目まで毎年1割前後が解散します。最初の数年は「まだこれから」と続けられても、結果が出ないまま年数がたつと、気持ちが切れてしまうコンビが増えます。</p>
 
 <h2>結果をいちばん分けるのは「才能の星」</h2>
 <p>ガチャでは、ネタ力・掛け合い・華の3つに、それぞれ星が1〜5個つきます。3つの星の合計で分けると、差がはっきり出ました。</p>
 <div class="tw"><table>
 <tr><th>星の合計</th><th class="n">コンビの割合</th><th class="n">優勝</th><th class="n">決勝進出</th><th class="n">解散</th></tr>
-<tr><td>3〜6</td><td class="n">16%</td><td class="n">0.00%</td><td class="n">0.1%</td><td class="n">93.9%</td></tr>
-<tr><td>7〜9</td><td class="n">41%</td><td class="n">0.02%</td><td class="n">1.9%</td><td class="n">71.1%</td></tr>
-<tr><td>10〜12</td><td class="n">34%</td><td class="n">0.69%</td><td class="n">16.3%</td><td class="n">32.8%</td></tr>
-<tr><td>13〜15</td><td class="n">8%</td><td class="n"><b>8.08%</b></td><td class="n"><b>58.5%</b></td><td class="n">7.1%</td></tr>
+<tr><td>3〜6</td><td class="n">16%</td><td class="n">0.00%</td><td class="n">0.1%</td><td class="n">84.5%</td></tr>
+<tr><td>7〜9</td><td class="n">42%</td><td class="n">0.03%</td><td class="n">1.5%</td><td class="n">72.8%</td></tr>
+<tr><td>10〜12</td><td class="n">35%</td><td class="n">0.64%</td><td class="n">14.4%</td><td class="n">45.3%</td></tr>
+<tr><td>13〜15</td><td class="n">8%</td><td class="n"><b>6.99%</b></td><td class="n"><b>55.8%</b></td><td class="n">14.6%</td></tr>
 </table></div>
 <p>星の合計が13以上のコンビは、全体の8%しかいません。それでも優勝したコンビの約7割を占めました。逆に、星が6以下だと20万回の中で優勝はゼロです。引き直しを3回まで使えるのは、このためです。</p>
 
@@ -85,36 +86,38 @@ SIM = """
 <p>入口（養成所など）と出身地で分けても、差は才能の星ほど大きくありません。</p>
 <div class="tw"><table>
 <tr><th>入口</th><th class="n">優勝</th><th class="n">決勝進出</th><th class="n">解散</th></tr>
-<tr><td>NSC大阪</td><td class="n">1.12%</td><td class="n">12.2%</td><td class="n">55.0%</td></tr>
-<tr><td>大学のお笑いサークル</td><td class="n">1.10%</td><td class="n">13.3%</td><td class="n">54.2%</td></tr>
-<tr><td>ほかの事務所の養成所</td><td class="n">0.83%</td><td class="n">10.4%</td><td class="n">58.8%</td></tr>
-<tr><td>NSC東京</td><td class="n">0.79%</td><td class="n">10.4%</td><td class="n">59.6%</td></tr>
-<tr><td>フリー・地下ライブ</td><td class="n">0.64%</td><td class="n">9.3%</td><td class="n">54.6%</td></tr>
+<tr><td>大学のお笑いサークル</td><td class="n">1.09%</td><td class="n">12.2%</td><td class="n">59.0%</td></tr>
+<tr><td>NSC大阪</td><td class="n">0.96%</td><td class="n">11.3%</td><td class="n">59.9%</td></tr>
+<tr><td>NSC東京</td><td class="n">0.69%</td><td class="n">9.2%</td><td class="n">64.5%</td></tr>
+<tr><td>ほかの事務所の養成所</td><td class="n">0.67%</td><td class="n">9.2%</td><td class="n">63.3%</td></tr>
+<tr><td>フリー・地下ライブ</td><td class="n">0.53%</td><td class="n">8.3%</td><td class="n">55.9%</td></tr>
 </table></div>
-<p>ゲームでは、NSC大阪は掛け合い、大学のお笑いサークルはネタ力に少しおまけがつきます。そのぶん少しだけ有利ですが、差は1.7倍ほどです。フリー・地下ライブは優勝しにくい代わりに、最初の「やる気」が高いので解散はしにくくなっています。</p>
-<p>出身地では、大阪が優勝1.09%、首都圏のほかが0.83%でした。実家の太さ（最初のお金）も、多い組が1.05%、少ない組が0.68%と、効き目は小さめです。</p>
+<p>ゲームでは、NSC大阪は掛け合い、大学のお笑いサークルはネタ力に少しおまけがつきます。そのぶん少しだけ有利ですが、差は2倍ほどです。フリー・地下ライブは優勝しにくい代わりに、最初の「やる気」が高いので解散はしにくくなっています。</p>
+<p>出身地では、大阪が優勝0.98%、首都圏のほかが0.66%でした。実家の太さ（最初のお金）は、多い組が0.82%、少ない組が0.76%と、ほとんど差がありません。</p>
 
 <h2>毎年の作戦で、どれだけ変わる？</h2>
-<p>15年間ずっと同じ作戦を選び続けた場合も、10万回ずつ試しました。</p>
+<p>15年間ずっと同じ作戦を選び続けた場合も、10万回ずつ試しました（お金が大きく赤字の年だけは「バイトを増やす」にしています）。</p>
 <div class="tw"><table>
 <tr><th>作戦</th><th class="n">優勝</th><th class="n">決勝進出</th><th class="n">解散</th></tr>
-<tr><td>劇場に出まくる</td><td class="n"><b>1.00%</b></td><td class="n">12.3%</td><td class="n">48.4%</td></tr>
-<tr><td>（混ぜて選ぶ）</td><td class="n">0.90%</td><td class="n">11.1%</td><td class="n">56.4%</td></tr>
-<tr><td>ネタを書きまくる</td><td class="n">0.83%</td><td class="n">10.1%</td><td class="n">61.7%</td></tr>
-<tr><td>SNS・動画に力を入れる</td><td class="n">0.39%</td><td class="n">7.3%</td><td class="n">67.8%</td></tr>
-<tr><td>バイトを増やす</td><td class="n">0.07%</td><td class="n">2.9%</td><td class="n">48.2%</td></tr>
+<tr><td>劇場に出まくる</td><td class="n"><b>0.89%</b></td><td class="n">11.3%</td><td class="n">50.1%</td></tr>
+<tr><td>（混ぜて選ぶ）</td><td class="n">0.79%</td><td class="n">10.1%</td><td class="n">60.5%</td></tr>
+<tr><td>ネタを書きまくる</td><td class="n">0.74%</td><td class="n">9.4%</td><td class="n">67.5%</td></tr>
+<tr><td>SNS・動画に力を入れる</td><td class="n">0.53%</td><td class="n">7.9%</td><td class="n">69.8%</td></tr>
+<tr><td>バイトを増やす</td><td class="n">0.18%</td><td class="n">4.9%</td><td class="n">25.0%</td></tr>
 </table></div>
 <p>いちばん強いのは「劇場に出まくる」でした。優勝率がいちばん高いうえに、解散もしにくくなります。「ネタを書きまくる」はネタ力が伸びる一方で、ウケない日が続くと心が折れやすく、解散が増えました。「バイトを増やす」は生活が安定して解散こそ少ないものの、ほとんど勝てません。</p>
 
 <h2>実際の大会と比べると</h2>
-<p>実際のM-1グランプリ2026には12,663組がエントリーし、優勝できるのは1組です。単純に割ると約0.008%で、ゲームの0.9%は<b>100倍以上やさしく</b>してあります。実際の数字は<a href="data.html">M-1グランプリのエントリー数の推移と優勝する確率</a>にまとめています。</p>
-<p>それでも、20万回のうち半分以上が解散し、優勝の3組に1組はラストイヤーに勝っています。結成15年という締め切りのある大会の厳しさは、やさしくしたゲームでも出てきます。</p>
+<p>実際のM-1グランプリ2026には12,663組がエントリーし、優勝できるのは1組です。単純に割ると約0.008%で、ゲームの0.8%は<b>およそ100倍やさしく</b>してあります。</p>
+<p>一方で、<b>1年ごとの勝ち上がりやすさは実際の大会に合わせています</b>。たとえば結成15年目で準決勝まで進む割合は、ゲームで約15%、実際のプロのコンビで12.4%です。年数ごとの実際の数字は<a href="kessei.html">M-1は結成何年目が強い？</a>にまとめました。</p>
+<p>実際の数字は<a href="data.html">M-1グランプリのエントリー数の推移と優勝する確率</a>にまとめています。</p>
+<p>それでも、20万回のうち6割が解散し、優勝の4組に1組はラストイヤーに勝っています。結成15年という締め切りのある大会の厳しさは、やさしくしたゲームでも出てきます。</p>
 
 <h2>まとめ</h2>
 <ul>
-<li>優勝できるのは約0.9%。半分以上のコンビは解散する。</li>
-<li>優勝はラストイヤーが最多で、13〜15年目に8割が集中する。解散は8年目が最多。</li>
-<li>結果をいちばん分けるのは、ガチャで引いた才能の星。合計13以上なら、優勝率は約8%まで上がる。</li>
+<li>優勝できるのは約0.8%。6割のコンビは解散する。</li>
+<li>優勝はラストイヤーが最多で、13〜15年目に6割が集中する。解散は11年目が最多。</li>
+<li>結果をいちばん分けるのは、ガチャで引いた才能の星。合計13以上なら、優勝率は約7%まで上がる。</li>
 <li>入口や出身の差は小さい。毎年の作戦は「劇場に出まくる」がいちばん強い。</li>
 </ul>
 <p><a class="cta" href="./">漫才ガチャで自分のコンビを試す</a></p>
@@ -194,17 +197,17 @@ ABOUT = """
 <p>芸歴が長くなるほど実力は伸びやすいですが、やる気が尽きると解散してしまいます。1回戦や2回戦で負け続けると、やる気は年々減りやすくなります。お金が尽きると借金がふくらみ、やる気にも響きます。</p>
 
 <h2>どれくらいの確率で優勝できる？</h2>
-<p>過ごし方と分かれ道をランダムに選んで4万回遊んだときの結果です（ゲームのバージョンによって少し変わります）。</p>
+<p>過ごし方と分かれ道をランダムに選んで20万回遊んだときの結果です（2026年12月12日の版。1年ごとの勝ち上がりやすさは、<a href="kessei.html">実際のM-1の結成年数ごとの戦績</a>に合わせています）。</p>
 <div class="tw"><table>
 <thead><tr><th>1回の芸人人生で一度でも</th><th class="n">確率</th></tr></thead>
 <tbody>
-<tr><td>3回戦に進む</td><td class="n">約78%</td></tr>
-<tr><td>準々決勝に進む</td><td class="n">約54%</td></tr>
-<tr><td>準決勝に進む</td><td class="n">約35%</td></tr>
-<tr><td>決勝に進む</td><td class="n">約11%</td></tr>
-<tr><td>最終決戦に残る</td><td class="n">約4%</td></tr>
-<tr><td>優勝する</td><td class="n">約0.9%</td></tr>
-<tr><td>（解散で終わる）</td><td class="n">約56%</td></tr>
+<tr><td>3回戦に進む</td><td class="n">約65%</td></tr>
+<tr><td>準々決勝に進む</td><td class="n">約47%</td></tr>
+<tr><td>準決勝に進む</td><td class="n">約21%</td></tr>
+<tr><td>決勝に進む</td><td class="n">約10%</td></tr>
+<tr><td>最終決戦に残る</td><td class="n">約3%</td></tr>
+<tr><td>優勝する</td><td class="n">約0.8%</td></tr>
+<tr><td>（解散で終わる）</td><td class="n">約60%</td></tr>
 </tbody></table></div>
 <p>ゲームとして遊べるように、実際よりかなり甘くしています。実際の大会は1万組以上がエントリーし、優勝するのは1組だけです。くわしくは<a href="data.html">M-1のエントリー数と優勝確率</a>をご覧ください。</p>
 
@@ -308,6 +311,8 @@ DATA = """
 <p>決勝の前に過去の大会を見返したい人へ。M-1グランプリは、2001年の第1回をはじめ、多くの大会の決勝がDVDになっています。</p>
 <div class="pr"><span class="prl">PR</span><a href="https://rpx.a8.net/svt/ejp?a8mat=4BILT0+3U4L4I+2HOM+BW8O1&rakuten=y&a8ejpredirect=http%3A%2F%2Fhb.afl.rakuten.co.jp%2Fhgc%2F0ea62065.34400275.0ea62066.204f04c0%2Fa26120895648_4BILT0_3U4L4I_2HOM_BW8O1%3Fpc%3Dhttps%253A%252F%252Fsearch.rakuten.co.jp%252Fsearch%252Fmall%252FM-1%2525E3%252582%2525B0%2525E3%252583%2525A9%2525E3%252583%2525B3%2525E3%252583%252597%2525E3%252583%2525AA%252BDVD%252F%26m%3Dhttps%253A%252F%252Fsearch.rakuten.co.jp%252Fsearch%252Fmall%252FM-1%2525E3%252582%2525B0%2525E3%252583%2525A9%2525E3%252583%2525B3%2525E3%252583%252597%2525E3%252583%2525AA%252BDVD%252F" rel="nofollow sponsored noopener" target="_blank">歴代のM-1グランプリDVDを楽天市場で見る</a><img border="0" width="1" height="1" src="https://www10.a8.net/0.gif?a8mat=4BILT0+3U4L4I+2HOM+BW8O1" alt=""></div>
 
+<p>結成年数ごとの勝ち上がりは<a href="kessei.html">M-1は結成何年目が強い？2015〜2025年の公式戦績を集計</a>にまとめています。</p>
+
 <h2>出典</h2>
 <ul>
 <li><a href="https://natalie.mu/owarai/news/496393" target="_blank" rel="noopener">「M-1グランプリ」エントリー総数が過去最多を更新、1年での増加数も歴代最高</a>（お笑いナタリー、2022年）</li>
@@ -357,6 +362,9 @@ CONTACT = """
 <p>「漫才ガチャ」は、漫才コンビの芸人人生を1年ずつ生き、年末の漫才グランプリで優勝を目指すブラウザゲームです。仕組みは<a href="about.html">遊び方と仕組み</a>、参考にした数字は<a href="data.html">M-1のエントリー数と優勝確率</a>をご覧ください。本サイトは非公式のファンゲームで、実在の大会の主催者とは関係ありません。</p>
 """
 
+KESSEI = '\n<p class="lead">M-1グランプリは、結成年数が長いコンビほど勝ち上がりやすいのでしょうか。M-1グランプリ公式サイトの「コンビ情報」に記録されている<b>2015〜2025年大会の約5万5,000エントリー</b>の戦績を、結成年数ごとに集計しました。</p>\n\n<h2>結論：年数を重ねるほど勝ち上がる。ただし差はゆるやか</h2>\n<ul>\n<li>プロのコンビが準決勝に進む割合は、結成1年で0.1%、結成5年で2.0%、結成10年で5.9%、<b>結成15年（ラストイヤー）で12.4%</b>。年数とともに、はっきり上がります。</li>\n<li>2015〜2025年の決勝進出者のべ108組のうち、<b>半分の54組が結成10年以上</b>。結成年数の真ん中の値は9.5年でした。</li>\n<li>一方で、結成5年以内で決勝に進んだのも、のべ20組。優勝11回のうち3回は結成5〜6年のコンビです。</li>\n<li>ラストイヤーで決勝に進んだのは10組。ラストイヤーのプロのコンビは、20組に1組が決勝に進んでいます（5.2%）。</li>\n</ul>\n\n<h2>集計のしかた</h2>\n<ul>\n<li>M-1グランプリ公式サイトの「コンビ情報」に載っている、各コンビの結成年と、大会ごとの戦績（何回戦で通過・敗退したか）を使いました。2026年12月に集計しています。</li>\n<li>対象は戦績がそろっている2015〜2025年大会です。全回戦を欠席したエントリーは除き、残りは5万5,417件でした（同じコンビの別の年は、別のエントリーとして数えています）。</li>\n<li><b>結成年数＝大会の年−結成年</b>です。たとえば2011年結成のコンビは、2026年大会で「結成15年（ラストイヤー）」になります。</li>\n<li>所属が「アマ」のエントリー（全体の46%）は、下の表から分けています。アマチュアで準決勝に進んだエントリーはありませんでした。</li>\n<li>公式サイトの記録をもとにした非公式の集計です。サイトに載っていないエントリーもあり（この期間の実際のエントリー数は約6万9,000組）、細かい数字には誤差があります。</li>\n</ul>\n\n<h2>結成年数ごとの勝ち上がり（プロ）</h2>\n<p>プロのコンビ（事務所所属とフリー）2万9,672件を、結成年数で分けました。「◯回戦以上」は、その回戦まで進んだエントリーの割合です。</p>\n<div class="tw"><table>\n<tr><th>結成年数</th><th class="n">エントリー</th><th class="n">2回戦以上</th><th class="n">3回戦以上</th><th class="n">準々決勝以上</th><th class="n">準決勝以上</th><th class="n">決勝進出</th></tr>\n<tr><td>結成した年</td><td class="n">10,861</td><td class="n">22.4%</td><td class="n">2.5%</td><td class="n">0.3%</td><td class="n">0.0%</td><td class="n">0組</td></tr>\n<tr><td>1年</td><td class="n">5,258</td><td class="n">31.1%</td><td class="n">4.7%</td><td class="n">0.8%</td><td class="n">0.1%</td><td class="n">1組</td></tr>\n<tr><td>2年</td><td class="n">3,272</td><td class="n">38.3%</td><td class="n">7.7%</td><td class="n">2.1%</td><td class="n">0.2%</td><td class="n">2組</td></tr>\n<tr><td>3年</td><td class="n">2,252</td><td class="n">47.6%</td><td class="n">12.7%</td><td class="n">4.0%</td><td class="n">0.4%</td><td class="n">3組</td></tr>\n<tr><td>4年</td><td class="n">1,672</td><td class="n">52.2%</td><td class="n">16.5%</td><td class="n">5.4%</td><td class="n">1.1%</td><td class="n">3組</td></tr>\n<tr><td>5年</td><td class="n">1,308</td><td class="n">56.7%</td><td class="n">18.8%</td><td class="n">6.4%</td><td class="n">2.0%</td><td class="n">11組</td></tr>\n<tr><td>6年</td><td class="n">1,039</td><td class="n">60.3%</td><td class="n">23.8%</td><td class="n">8.5%</td><td class="n">2.9%</td><td class="n">7組</td></tr>\n<tr><td>7年</td><td class="n">856</td><td class="n">66.9%</td><td class="n">26.5%</td><td class="n">11.0%</td><td class="n">2.6%</td><td class="n">3組</td></tr>\n<tr><td>8年</td><td class="n">693</td><td class="n">68.3%</td><td class="n">30.0%</td><td class="n">15.3%</td><td class="n">3.6%</td><td class="n">11組</td></tr>\n<tr><td>9年</td><td class="n">565</td><td class="n">73.6%</td><td class="n">32.4%</td><td class="n">18.1%</td><td class="n">4.1%</td><td class="n">13組</td></tr>\n<tr><td>10年</td><td class="n">473</td><td class="n">72.3%</td><td class="n">34.9%</td><td class="n">19.5%</td><td class="n">5.9%</td><td class="n">8組</td></tr>\n<tr><td>11年</td><td class="n">399</td><td class="n">74.4%</td><td class="n">36.1%</td><td class="n">20.6%</td><td class="n">7.0%</td><td class="n">8組</td></tr>\n<tr><td>12年</td><td class="n">328</td><td class="n">77.1%</td><td class="n">36.0%</td><td class="n">22.3%</td><td class="n">5.8%</td><td class="n">12組</td></tr>\n<tr><td>13年</td><td class="n">275</td><td class="n">79.3%</td><td class="n">42.2%</td><td class="n">24.0%</td><td class="n">8.7%</td><td class="n">9組</td></tr>\n<tr><td>14年</td><td class="n">228</td><td class="n">84.6%</td><td class="n">44.3%</td><td class="n">26.3%</td><td class="n">8.3%</td><td class="n">7組</td></tr>\n<tr><td>15年（ラストイヤー）</td><td class="n">193</td><td class="n">81.3%</td><td class="n">49.2%</td><td class="n">30.1%</td><td class="n">12.4%</td><td class="n">10組</td></tr>\n</table></div>\n<p>1回戦を突破できる割合は、結成した年の22%から、結成15年には81%まで上がります。準々決勝まで進む割合は、結成1年の0.8%から結成15年の30%まで、およそ35倍です。</p>\n<p>ただし、年数が長いエントリーには「長く続けられた＝もともと力のあるコンビ」が多く残っている点に注意が必要です。同じコンビが年数とともにどれだけ強くなったかと、強いコンビほど長く続くことの両方が、この数字に表れています。</p>\n\n<h2>決勝進出者のべ108組は、結成何年？</h2>\n<p>同じコンビが何度も決勝に進んだ場合は、その年ごとに数えています（コンビとしては61組）。</p>\n<div class="tw"><table>\n<tr><th>結成年数</th><th class="n">決勝進出</th><th></th></tr>\n<tr><td>1年</td><td class="n">1組</td><td><span class="bar" style="width:7px"></span></td></tr>\n<tr><td>2年</td><td class="n">2組</td><td><span class="bar" style="width:14px"></span></td></tr>\n<tr><td>3年</td><td class="n">3組</td><td><span class="bar" style="width:21px"></span></td></tr>\n<tr><td>4年</td><td class="n">3組</td><td><span class="bar" style="width:21px"></span></td></tr>\n<tr><td>5年</td><td class="n">11組</td><td><span class="bar" style="width:77px"></span></td></tr>\n<tr><td>6年</td><td class="n">7組</td><td><span class="bar" style="width:49px"></span></td></tr>\n<tr><td>7年</td><td class="n">3組</td><td><span class="bar" style="width:21px"></span></td></tr>\n<tr><td>8年</td><td class="n">11組</td><td><span class="bar" style="width:77px"></span></td></tr>\n<tr><td>9年</td><td class="n">13組</td><td><span class="bar" style="width:91px"></span></td></tr>\n<tr><td>10年</td><td class="n">8組</td><td><span class="bar" style="width:56px"></span></td></tr>\n<tr><td>11年</td><td class="n">8組</td><td><span class="bar" style="width:56px"></span></td></tr>\n<tr><td>12年</td><td class="n">12組</td><td><span class="bar" style="width:84px"></span></td></tr>\n<tr><td>13年</td><td class="n">9組</td><td><span class="bar" style="width:63px"></span></td></tr>\n<tr><td>14年</td><td class="n">7組</td><td><span class="bar" style="width:49px"></span></td></tr>\n<tr><td>15年</td><td class="n">10組</td><td><span class="bar" style="width:70px"></span></td></tr>\n</table></div>\n<p>決勝進出が多いのは結成9年（13組）、結成12年（12組）、結成5年と8年（11組ずつ）です。結成10年以上が54組で、ちょうど半分を占めました。</p>\n\n<h2>歴代王者の結成年数（2015〜2025年）</h2>\n<div class="tw"><table>\n<tr><th>大会</th><th>優勝</th><th class="n">結成年数</th></tr>\n<tr><td>2015年</td><td>トレンディエンジェル</td><td class="n">結成10年</td></tr>\n<tr><td>2016年</td><td>銀シャリ</td><td class="n">結成11年</td></tr>\n<tr><td>2017年</td><td>とろサーモン</td><td class="n">結成15年</td></tr>\n<tr><td>2018年</td><td>霜降り明星</td><td class="n">結成5年</td></tr>\n<tr><td>2019年</td><td>ミルクボーイ</td><td class="n">結成12年</td></tr>\n<tr><td>2020年</td><td>マヂカルラブリー</td><td class="n">結成13年</td></tr>\n<tr><td>2021年</td><td>錦鯉</td><td class="n">結成9年</td></tr>\n<tr><td>2022年</td><td>ウエストランド</td><td class="n">結成14年</td></tr>\n<tr><td>2023年</td><td>令和ロマン</td><td class="n">結成5年</td></tr>\n<tr><td>2024年</td><td>令和ロマン</td><td class="n">結成6年</td></tr>\n<tr><td>2025年</td><td>たくろう</td><td class="n">結成9年</td></tr>\n</table></div>\n<p>11回の優勝のうち、結成10年以上は6回、結成9年以下は5回です。結成年数の真ん中の値は10年でした。年数が浅い王者と、ラストイヤー近くの王者の両方がいます。</p>\n\n<h2>ラストイヤーは強い？</h2>\n<p>結成15年のプロのコンビは、準決勝に12.4%、決勝に5.2%が進んでいて、どちらも全年数の中でいちばん高い割合です。ラストイヤーまで出場を続けるコンビは数が少ないぶん、実力のあるコンビが残っていることも影響しています。</p>\n\n<h2>出場を続けること自体が難しい</h2>\n<p>同じコンビが翌年も出場したかどうかで見ると、結成1年のプロのコンビが翌年も出場した割合は59%でした。結成5年以降は毎年75〜82%ほどが翌年も出場しています。</p>\n<p>この割合を掛け合わせると、結成1年で出場したプロのコンビのうち、<b>結成15年まで出場し続けるのは約1.5%</b>という計算になります（年によって出場の傾向が違うので、おおよその目安です）。ユニットや短い期間だけのコンビも含んだ数字ですが、15年続けること自体の難しさがわかります。</p>\n\n<h2>この数字で、芸人人生を体験する</h2>\n<p>芸人人生ゲーム「漫才ガチャ」は、この集計に合わせて、1年ごとの勝ち上がりやすさを調整しています。結成15年目で準決勝まで進む割合は、ゲームで約15%（実際は12.4%）です。才能も相方もガチャで決まるコンビで、ラストイヤーまで挑戦できます。</p>\n<p><a class="cta" href="./">漫才ガチャで遊ぶ</a></p>\n<p>ゲームを20万回まわした結果は<a href="simulation.html">漫才ガチャを20万回まわしてわかった、優勝と解散の確率</a>に、エントリー数の推移は<a href="data.html">M-1グランプリのエントリー数の推移と優勝する確率</a>にまとめています。</p>\n\n<h2>よくある疑問</h2>\n<h3>M-1は結成何年目のコンビが一番強い？</h3>\n<p>勝ち上がる割合がいちばん高いのは、結成15年（ラストイヤー）です。プロのコンビの12.4%が準決勝、5.2%が決勝に進んでいます。ただし優勝は結成5年から15年まで幅広く、結成年数の真ん中の値は10年です。</p>\n<h3>M-1の決勝進出者は結成何年目が多い？</h3>\n<p>2015〜2025年の決勝進出者のべ108組では、結成9年が13組でいちばん多く、結成10年以上が半分の54組でした。</p>\n<h3>結成1〜2年目でも決勝に行ける？</h3>\n<p>まれですが、あります。2015〜2025年に結成3年以内で決勝に進んだのは6組でした。</p>\n<h3>ラストイヤーとは？</h3>\n<p>M-1グランプリに出場できるのは結成15年以内のコンビです。出場できる最後の年を「ラストイヤー」と呼びます。</p>\n\n<h2>出典</h2>\n<ul>\n<li><a href="https://www.m-1gp.com/combi/" target="_blank" rel="noopener">M-1グランプリ公式サイト「コンビ情報」</a>（各コンビの結成年と出場情報・結果）</li>\n</ul>\n<p class="note">「M-1グランプリ」は、M-1グランプリ事務局が主催する大会の名称です。本ページは非公式の集計で、主催者とは関係ありません。</p>\n'
+FAQ_K = {'@context': 'https://schema.org', '@type': 'FAQPage', 'mainEntity': [{'@type': 'Question', 'name': 'M-1は結成何年目のコンビが一番強い？', 'acceptedAnswer': {'@type': 'Answer', 'text': '2015〜2025年大会の戦績では、勝ち上がる割合がいちばん高いのは結成15年（ラストイヤー）で、プロのコンビの12.4%が準決勝、5.2%が決勝に進んでいます。優勝は結成5年から15年まで幅広く、結成年数の真ん中の値は10年です。'}}, {'@type': 'Question', 'name': 'M-1の決勝進出者は結成何年目が多い？', 'acceptedAnswer': {'@type': 'Answer', 'text': '2015〜2025年の決勝進出者のべ108組では、結成9年が13組でいちばん多く、結成10年以上が半分の54組でした。'}}, {'@type': 'Question', 'name': '結成1〜2年目でもM-1の決勝に行ける？', 'acceptedAnswer': {'@type': 'Answer', 'text': 'まれですが、2015〜2025年に結成3年以内で決勝に進んだのは6組ありました。'}}, {'@type': 'Question', 'name': 'M-1のラストイヤーとは？', 'acceptedAnswer': {'@type': 'Answer', 'text': 'M-1グランプリに出場できるのは結成15年以内のコンビで、出場できる最後の年をラストイヤーと呼びます。'}}]}
+page("kessei.html", "M-1は結成何年目が強い？2015〜2025年の公式戦績5万5,000件を集計", "M-1グランプリ公式サイトの戦績約5万5,000件を結成年数ごとに集計。準決勝進出率は結成5年で2.0%、10年で5.9%、ラストイヤーで12.4%。決勝進出者のべ108組の半分は結成10年以上。歴代王者の結成年数もまとめました。", KESSEI, extra=FAQ_K)
 page("about.html", "遊び方と仕組み", "漫才ガチャの遊び方、分かれ道の例、大会の勝ち上がりの仕組み、優勝できる確率をまとめました。", ABOUT)
 FAQ = {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
     {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in [
@@ -367,13 +375,13 @@ FAQ = {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
         ("M-1グランプリ2026の決勝進出者は？", "ジョックロック、ヤーレンズ、豪快キャプテン、空前メテオ、しんみ、ダンビラムーチョ、ミキ、アインシュタイン、真空ジェシカの9組（発表順）と、敗者復活戦の勝者1組です。"),
         ("M-1グランプリのエントリー数の推移は？", "2001年の第1回は1,603組で、2024年に初めて1万組を超え、2026年は過去最多の12,663組です。")]]}
 page("data.html", "M-1グランプリのエントリー数の推移と優勝する確率", "M-1グランプリのエントリー数は2001年の1,603組から2026年は過去最多の12,663組に。優勝する確率は約1万2,663分の1。2026年の決勝進出者9組と日程、各回戦に進めるコンビ数、出場条件もまとめました。", DATA, extra=FAQ)
-page("simulation.html", "漫才ガチャを20万回まわしてわかった、優勝と解散の確率", "芸人人生ゲーム「漫才ガチャ」を20万回シミュレーション。優勝は0.9%、解散は56%。優勝はラストイヤーが最多、解散は8年目が最多。才能の星・入口・出身・作戦で、結果がどれだけ変わるかを数字でまとめました。", SIM)
+page("simulation.html", "漫才ガチャを20万回まわしてわかった、優勝と解散の確率", "芸人人生ゲーム「漫才ガチャ」を20万回シミュレーション。優勝は0.8%、解散は61%。優勝はラストイヤーが最多、解散は11年目が最多。才能の星・入口・出身・作戦で、結果がどれだけ変わるかを数字でまとめました。", SIM)
 page("privacy.html", "プライバシーポリシー", "「漫才ガチャ」のプライバシーポリシー（保存する情報、外部サービス、広告、Cookie について）。", PRIVACY)
 page("contact.html", "運営者・お問い合わせ", "「漫才ガチャ」の運営者とお問い合わせ先。", CONTACT)
 
-pages = ["", "about.html", "data.html", "simulation.html", "privacy.html", "contact.html"]
+pages = ["", "about.html", "data.html", "simulation.html", "kessei.html", "privacy.html", "contact.html"]
 (ROOT / "sitemap.xml").write_text(
     '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
-    + "".join(f"  <url><loc>{U}{p}</loc><lastmod>2026-12-08</lastmod></url>\n" for p in pages)
+    + "".join(f"  <url><loc>{U}{p}</loc><lastmod>2026-12-12</lastmod></url>\n" for p in pages)
     + "</urlset>\n", encoding="utf-8")
 print("ok")
