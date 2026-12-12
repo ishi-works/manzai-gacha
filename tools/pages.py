@@ -158,6 +158,7 @@ def page(slug, title, desc, body, extra=None, h1=None):
 <h1>{h1 or title}</h1>
 {body.strip()}
 {NAV}
+<p class="others" style="font-size:13px;margin:10px 0 0">ほかの作品：<a href="/ningen-ni-naru-made/">人間になるまで</a> ・ <a href="/ad-escape/">この広告、閉じられる？</a> ・ <a href="/akari/">灯をとりもどせ</a></p>
 <p class="note">© 2026 ishi-works</p>
 </main>
 </body>
