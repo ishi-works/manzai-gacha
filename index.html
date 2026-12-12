@@ -153,6 +153,78 @@ button:disabled{opacity:.45;cursor:default}
 .conf{position:fixed;top:-16px;z-index:49;width:9px;height:15px;border-radius:2px;pointer-events:none;animation:fall linear forwards}
 @keyframes fall{to{transform:translate(var(--dx),105vh) rotate(var(--r));opacity:.9}}
 @media(prefers-reduced-motion:reduce){.reveal,.c.lit,.mekuri.reveal,#gCards.deal>div,#gCards.deal .star,.log li.new,.end.on,.end.on .best{animation:none}.stamp{animation:none;opacity:0}.conf{display:none}}
+/* game screen: stage + 12-month planner */
+:root{--c-neta:#5b8def;--c-stage:#d42a1c;--c-work:#8a7a6e;--c-sns:#c46be0}
+.fg{max-width:780px;margin:0 auto}
+.hand{display:grid;grid-template-columns:repeat(15,minmax(0,1fr));gap:3px;margin:0 0 10px}
+.hand i{height:34px;border-radius:5px;background:var(--panel);border:1.5px solid var(--line);display:flex;align-items:center;justify-content:center;font-style:normal;font-size:10px;color:var(--mute);line-height:1.1;text-align:center}
+.hand i.now{border-color:var(--ink);color:var(--ink);font-weight:700}
+.hand i.r0,.hand i.r1{background:var(--v1);border-color:transparent;color:var(--ink)}.hand i.r2{background:var(--v2);border-color:transparent;color:var(--ink)}.hand i.r3{background:var(--v3);border-color:transparent;color:#fff}.hand i.r4{background:var(--v4);border-color:transparent;color:#fff}.hand i.g{background:var(--gold);border-color:transparent;color:#1b1511;font-weight:900}
+.hand i.dead{opacity:.3}
+.hand i.new{animation:deal .45s ease-out both}
+.hcap{display:flex;justify-content:space-between;font-size:12px;color:var(--mute);margin-bottom:3px}
+.stagebox{position:relative;height:200px;border-radius:16px;overflow:hidden;background:radial-gradient(ellipse at 50% 120%,#5a1d14 0%,#2a120d 55%,#160c09 100%)}
+.curtain{position:absolute;inset:0 0 auto 0;height:20px;background:repeating-linear-gradient(90deg,#a51d12 0 18px,#8c170e 18px 36px)}
+.spot{position:absolute;left:50%;top:0;width:340px;height:100%;transform:translateX(-50%);background:radial-gradient(ellipse at 50% 100%,rgba(255,236,190,.22),transparent 65%);transition:opacity .4s}
+.floor{position:absolute;left:0;right:0;bottom:0;height:30px;background:#3a2016;border-top:2px solid #5c3221}
+.mic{position:absolute;left:50%;bottom:30px;width:4px;height:84px;background:#bbb;transform:translateX(-50%)}
+.mic::before{content:"";position:absolute;left:50%;top:-14px;width:14px;height:20px;border-radius:7px;background:#555;transform:translateX(-50%)}
+.pp{position:absolute;bottom:30px;width:42px;height:106px}
+.pp .h{position:absolute;left:50%;top:0;width:32px;height:32px;border-radius:50%;transform:translateX(-50%)}
+.pp .b{position:absolute;left:0;right:0;top:28px;bottom:0;border-radius:18px 18px 4px 4px}
+.pp.l{left:calc(50% - 80px)}.pp.r{right:calc(50% - 80px)}
+.pp.l .h,.pp.l .b{background:#f3ece4}.pp.r .h,.pp.r .b{background:#e0b44a}
+.pp.talk{animation:talk .3s ease-in-out 2}.pp.hit{animation:hit .35s ease-out}.pp.jump{animation:jump .5s ease-out 3}
+.cup{position:absolute;left:10px;right:10px;top:28px;display:flex;gap:3px;opacity:0;transition:opacity .3s}
+.cup.on{opacity:1}
+.cup i{flex:1;height:22px;border-radius:5px;background:rgba(0,0,0,.45);font-style:normal;font-size:10px;display:flex;align-items:center;justify-content:center;color:#b9a99d}
+.cup i.p{background:var(--ver);color:#fff}.cup i.g{background:var(--gold);color:#1b1511}.cup i.x{background:#3a2c26;color:#ff6a55;outline:1.5px solid #ff6a55}
+.cup i.hit{animation:bump .3s ease-out}
+.talkbox{display:flex;flex-direction:column;gap:7px;margin:12px 0;min-height:40px}
+.bub{max-width:86%;padding:9px 13px;border-radius:16px;font-size:15px;animation:pop .25s ease-out both;color:#1b1511}
+.bub.bo{align-self:flex-start;background:#f3ece4;border:1px solid var(--line);border-bottom-left-radius:4px}
+.bub.tk{align-self:flex-end;background:#e0b44a;border-bottom-right-radius:4px;font-weight:900}
+.bub .who{display:block;font-size:11px;opacity:.6;font-weight:700}
+.talkbox .why{font-size:13px;color:var(--mute);margin:0}
+.mc{align-self:center;font-family:"Dela Gothic One",sans-serif;font-size:26px;color:var(--ver2);padding:6px 16px;border:3px solid currentColor;border-radius:12px;transform:rotate(-3deg);animation:stampin .5s ease-out both}
+.mc.g{color:var(--gold2)}.mc.dim{color:var(--mute)}
+.bd{background:var(--panel);border-radius:12px;padding:12px 14px;font-size:14px;margin-bottom:14px;animation:pop .35s ease-out both}
+.bd .bar{position:relative;height:22px;border-radius:6px;background:var(--line);margin:10px 0 20px}
+.bd .seg{position:absolute;top:0;bottom:0}
+.bd .ln{position:absolute;top:-4px;bottom:-4px;width:2px;background:var(--ink)}
+.bd .ln span{position:absolute;top:100%;left:50%;transform:translateX(-50%);font-size:11px;white-space:nowrap;color:var(--mute)}
+.bd .lg{display:flex;flex-wrap:wrap;gap:4px 12px;color:var(--mute);font-size:13px}
+.bd .lg b{color:var(--ink)}
+.sw{display:inline-block;width:9px;height:9px;border-radius:2px;margin-right:3px}
+.planner .meter{position:relative;height:58px;margin:6px 0 20px}
+.meter .tr{position:absolute;left:0;right:0;top:32px;height:10px;border-radius:5px;background:var(--line)}
+.meter .tk{position:absolute;top:26px;height:22px;width:2px;background:var(--mute);opacity:.6}
+.meter .tk span{position:absolute;top:24px;left:50%;transform:translateX(-50%);font-size:10px;color:var(--mute);white-space:nowrap}
+.meter .band2{position:absolute;top:30px;height:14px;border-radius:7px;background:rgba(240,180,0,.35);transition:left .25s,width .25s}
+.meter .cur{position:absolute;top:24px;width:4px;height:26px;border-radius:2px;background:var(--ink);transition:left .25s}
+.meter .nx{position:absolute;top:18px;width:0;height:0;border:7px solid transparent;border-top-color:var(--gold);transform:translateX(-7px);transition:left .25s}
+.meter .cap{position:absolute;top:0;white-space:nowrap;left:0;font-size:12px;color:var(--mute)}
+.arow{display:grid;grid-template-columns:7.8em minmax(0,1fr) auto;gap:8px;align-items:center;margin:6px 0}
+.arow .nm b{display:block;font-size:15px}.arow .nm span{font-size:11px;color:var(--mute)}
+.dots{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:3px}
+.dots i{height:18px;border-radius:4px;background:var(--line);cursor:pointer}
+.arow[data-k=neta] .dots i.on{background:var(--c-neta)}.arow[data-k=stage] .dots i.on{background:var(--c-stage)}.arow[data-k=work] .dots i.on{background:var(--c-work)}.arow[data-k=sns] .dots i.on{background:var(--c-sns)}
+.pm{display:flex;gap:4px;align-items:center}.pm button{min-height:36px;width:36px;padding:0;font-weight:900}
+.pm output{width:2em;text-align:center;font-weight:900}
+.styles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:6px 0}
+.styles button{text-align:left;padding:8px 10px;line-height:1.35;height:auto}
+.styles button b{display:block;font-size:15px}.styles button span{font-size:12px;color:var(--mute)}
+.styles button.on{border-color:var(--gold);box-shadow:inset 0 0 0 2px var(--gold)}
+.planner h3{font-size:15px;margin:14px 0 2px}
+.hint{font-size:14px;color:var(--mute);margin:8px 0}.hint .warn{color:var(--ver2);font-weight:700}.hint b{color:var(--ink)}
+@keyframes talk{50%{transform:translateY(-6px)}}
+@keyframes hit{30%{transform:rotate(-12deg) translateX(-4px)}}
+@keyframes jump{50%{transform:translateY(-16px)}}
+@keyframes stampin{from{transform:scale(2) rotate(-10deg);opacity:0}}
+@keyframes bump{50%{transform:scale(1.15)}}
+@keyframes deal{from{transform:translateY(-20px) rotate(-15deg);opacity:0}}
+@media(max-width:560px){.meter .tk span{font-size:9px}.meter .tk.k4 span{display:none}.meter .cap{font-size:10.5px}.pm button{width:32px;min-height:32px}.pm output{width:1.6em}.arow{grid-template-columns:5.4em minmax(0,1fr) auto}.arow .nm span{display:none}.styles button span{display:none}.hand i{font-size:0}.hand i.now,.hand i.g{font-size:9px}}
+@media(prefers-reduced-motion:reduce){.bub,.mc,.bd,.hand i.new,.pp,.cup i.hit{animation:none}}
 </style>
 </head>
 <body>
@@ -164,7 +236,7 @@ button:disabled{opacity:.45;cursor:default}
       <h1>漫才ガチャ</h1>
       <p class="lead">才能も、入口も、相方も、ガチャで決まる。結成15年のラストイヤーまで、年末の漫才グランプリに挑み続けよう。</p>
       <div class="btns"><button class="go" id="bPull">ガチャを回す</button></div>
-      <p class="small" style="margin-top:12px">1年ずつ過ごし方を選ぶと、その年の大会の結果が出ます。所要時間は3〜5分。</p>
+      <p class="small" style="margin-top:12px">1年の12か月の使い方と、12月に持っていくネタを選ぶと、その年の大会の結果が出ます。所要時間は3〜5分。</p>
     </div>
     <div>
       <h2>実際の大会は、こんなに狭き門</h2>
@@ -201,30 +273,24 @@ button:disabled{opacity:.45;cursor:default}
     </div>
     <div class="meters" id="meters"></div>
   </div></div>
-  <div class="band main">
-    <div>
-      <h2>戦績表</h2>
-      <div class="board" id="board"></div>
-      <div class="key" id="key"></div>
-    </div>
-    <div>
-      <div class="end" id="end"></div>
-      <div class="panel" id="plan">
-        <h2 id="planQ">結成1年目。今年はどう過ごす？</h2>
-        <div class="plan" id="planBtns"></div>
-        <div class="btns" style="margin-top:10px"><button id="bAuto">おまかせで最後まで</button></div>
-      </div>
-      <ul class="log" id="log"></ul>
-    </div>
-  </div>
+  <div class="band"><div class="fg">
+    <div class="hcap"><span>15年の手札</span><span>1年ごとに、その年の結果が1枚たまる</span></div>
+    <div class="hand" id="hand"></div>
+    <div class="stagebox"><div class="spot" id="spot"></div><div class="curtain"></div><div class="cup" id="cup"></div><div class="mic"></div><div class="pp l" id="pl"><div class="h"></div><div class="b"></div></div><div class="pp r" id="pr"><div class="h"></div><div class="b"></div></div><div class="floor"></div></div>
+    <div class="talkbox" id="tb" aria-live="polite"></div>
+    <div id="bdx"></div>
+    <div class="end" id="end"></div>
+    <div class="panel" id="plan"></div>
+    <div class="btns" id="autoRow"><button id="bAuto">おまかせで最後まで</button></div>
+  </div></div>
 </section>
 
 </main>
 <section class="band info">
   <h2>漫才ガチャとは</h2>
-  <p>漫才ガチャは、M-1グランプリのような年末の漫才の大会を目指して、漫才コンビの芸人人生を1年ずつ生きる無料のブラウザゲームです。入口（NSC大阪・NSC東京・ほかの養成所・大学のお笑いサークル・フリー）、出身、相方との出会い、ネタ力・掛け合い・華の才能はガチャで決まります。毎年の過ごし方を選び、人生ゲームのように起きる出来事や分かれ道を越えながら、年末の漫才グランプリで優勝を目指します。結成15年を過ぎると大会には出られません。</p>
+  <p>漫才ガチャは、M-1グランプリのような年末の漫才の大会を目指して、漫才コンビの芸人人生を1年ずつ生きる無料のブラウザゲームです。入口（NSC大阪・NSC東京・ほかの養成所・大学のお笑いサークル・フリー）、出身、相方との出会い、ネタ力・掛け合い・華の才能はガチャで決まります。毎年、1年の12か月の使い方と12月に持っていくネタを選び、人生ゲームのように起きる出来事や分かれ道を越えながら、年末の漫才グランプリで優勝を目指します。結成15年を過ぎると大会には出られません。</p>
   <div class="cols">
-    <div><h3>遊び方</h3><ol><li>ガチャを回してコンビを決める（引き直しは3回まで）。</li><li>毎年「ネタ・劇場・バイト・SNS」から過ごし方を選ぶ。</li><li>恋愛、移籍、上京、相方とのケンカなどの分かれ道で2択を選ぶ。</li><li>年末の大会の結果が戦績表に積み上がる。優勝・解散・ラストイヤーのどれかで終わり。</li></ol></div>
+    <div><h3>遊び方</h3><ol><li>ガチャを回してコンビを決める（引き直しは3回まで）。</li><li>毎年、1年の12か月を「ネタを書く・劇場に出る・バイト・SNS・動画」に割り振る。実力メーターで、その作戦ならどこまで行けそうかが見える。</li><li>12月の大会に持っていくネタを「安定・いつもの・勝負」から選ぶ。</li><li>舞台の二人がその年の出来事を掛け合いで話し、恋愛、移籍、相方とのケンカなどの分かれ道で2択を選ぶ。</li><li>大会の結果と「なぜそこで負けたか」の内訳が出て、15年の手札が1枚ずつたまる。優勝・解散・ラストイヤーのどれかで終わり。</li></ol></div>
     <div><h3>優勝できる確率は？</h3><p>このゲームで1回の芸人人生のうちに優勝できるのは約0.1%（1,000組に1組）、決勝に進めるのは約1.3%です（<a href="simulation.html">100万回のシミュレーション</a>より）。1年ごとの勝ち上がりやすさと、翌年も続けるかどうかは、<a href="kessei.html">実際のM-1の結成年数ごとの戦績</a>に合わせています。実際の大会は2026年のエントリーが12,663組で、優勝は1組だけです。</p><p><a href="about.html">遊び方と仕組み</a> ・ <a href="data.html">M-1グランプリのエントリー数の推移と優勝する確率</a></p></div>
   </div>
 </section>
@@ -279,8 +345,16 @@ const TH=[56.4,70.5,74.1,83.1,86.3,91,93];
 /* chance a combo stops entering after a year that ended at this round (shaped on real M-1 re-entry rates) */
 const QUIT=[.48,.26,.19,.11,.09];
 const QUITT=["相方から「もう辞めよう」と言われた。コンビを解散した。","話し合って、コンビを解散した。","相方が就職を決めた。コンビを解散した。","別々の道を行くことにした。コンビを解散した。"];
+/* 12月に持っていくネタ: 安定 narrows the swing of the day, 勝負 widens it and costs やる気 when it flops */
+const STYLE={
+  safe:{n:"安定ネタ",d:"ブレが小さく、実力どおり。大負けしない",sd:3.5,mu:2.5},
+  usual:{n:"いつものネタ",d:"ふつう",sd:7,mu:0},
+  bet:{n:"勝負ネタ",d:"大ウケか大スベリ。スベるとやる気が大きく下がる",sd:9.5,mu:-4,flop:8}};
+const parts=s=>({neta:s.neta*.42,kake:s.kake*.36,hana:s.hana*.22,year:Math.min(s.year,10)*.3,fame:s.fame*.02});
 function contest(s){
-  const base=skill(s)-(s.tired?3:0),form=gauss()*7,sk=base+form;let lv=0;const tag=[];
+  const st=STYLE[s.style]||STYLE.usual;
+  const base=skill(s)-(s.tired?3:0),form=st.mu+gauss()*st.sd,sk=base+form;let lv=0;const tag=[];
+  if(st.flop&&form<-st.sd){s.kon-=st.flop;s.flopped=1}else s.flopped=0;
   for(let r=0;r<5;r++){
     const sc=sk+gauss()*4;
     if(sc>=TH[r])lv=r+1;else break;
@@ -289,6 +363,7 @@ function contest(s){
   if(lv===5){
     if(sk+gauss()*4>=TH[5]){lv=6;if(sk+gauss()*4>=TH[6]&&R()<.53)lv=7}
   }
+  s.lastC={base,form,lv,style:s.style||"usual",p:parts(s),tired:!!s.tired};
   return {lv,tag,base,form};
 }
 /* what the current strength usually reaches, for the HUD */
@@ -390,7 +465,34 @@ const AFTER={
 /* which yearly plan each event belongs to: the plan you choose makes its events far more likely */
 const TAGS=[[/劇場の出番|劇場で一度|劇場のランク|コントの大会|前説|営業先の客|セリフを飛ばし|大喜利|ベテラン漫才師|地方の営業/,"stage"],[/単独ライブ|作家さん|漫才の型|ツッコミのフレーズ|劇場で一度|物音|常連さんにネタ/,"neta"],[/バズ|ラジオ|炎上|ドッキリ|深夜のネタ番組|CMの|ファンレター/,"sns"],[/バイト先|夜勤|家賃|仕送り|宝くじ/,"work"]];
 for(const e of GEV.concat(LEV))e.p=TAGS.filter(t=>t[0].test(e.t)).map(t=>t[1]);
-function evPick(pool,s){const p=pool.map(e=>[e,e.w(s)*(e.p.length?(e.p.includes(s.plan)?3.5:.35):1)]).filter(x=>x[1]>0);return wpick(p)[0]}
+/* the plan an event belongs to pulls by how many months went to it */
+function evPick(pool,s){const A=s.alloc;const p=pool.map(e=>[e,e.w(s)*(e.p.length?(A?.35+3.15*Math.max(...e.p.map(t=>(A[t]||0)/12)):(e.p.includes(s.plan)?3.5:.35)):1)]).filter(x=>x[1]>0);return wpick(p)[0]}
+/* a year is 12 months shared out between the four activities; a little diminishing, so spreading pays off slightly */
+const ACT={neta:"ネタ",stage:"劇場",work:"バイト",sns:"SNS"};
+const share=(A,k)=>Math.pow((A[k]||0)/12,.8);
+function allocGrow(t,A){grow(t,"neta",4*share(A,"neta")-A.work/12);grow(t,"kake",4*share(A,"stage"));grow(t,"hana",share(A,"stage")+3*share(A,"sns"))}
+const allocMoney=(s,A)=>(-8*A.neta-6*A.stage+24*A.work-4*A.sns)/12-8-(s.kids||0)*4+(s.job?12:0);
+function yearStepAlloc(s,A){
+  s.year++;s.tired=0;s.plan=null;s.alloc=A;const L=[];
+  for(const k of ["neta","kake","hana"])grow(s,k,.6);
+  const b0={neta:s.neta,kake:s.kake,hana:s.hana,fame:s.fame,money:s.money,kon:s.kon};
+  allocGrow(s,A);s.money+=allocMoney(s,A);
+  s.kon+=(2*A.stage+5*A.work)/12;
+  s.fame+=(4+Math.round(R()*4))*A.sns/12;
+  const g=Object.keys(b0).map(k=>[k,Math.round(s[k]-b0[k])]).filter(x=>x[1]);
+  L.push(["今年の12か月："+Object.keys(ACT).filter(k=>A[k]).map(k=>ACT[k]+A[k]+"か月").join("・")+"。"+g.map(x=>({...SKL,fame:"知名度",money:"お金",kon:"やる気"})[x[0]]+(x[1]>0?" +":" ")+x[1]+(x[0]==="money"?"万":"")).join("、"),"why"]);
+  for(const pool of [GEV,LEV]){const e=evPick(pool,s);e.f(s);L.push([e.t,""])}
+  const ch=CH.map((c,i)=>[i,c.w(s)]).filter(x=>x[1]>0);
+  if(ch.length&&(s.year===14||R()<.55)){s.pend=wpick(ch)[0];L.push([CH[s.pend].t,"ask"]);return L}
+  return finish(s,L);
+}
+/* what an allocation will roughly do, for the planner */
+function preview(s,A){
+  const t={...s};for(const k of ["neta","kake","hana"])grow(t,k,.6);allocGrow(t,A);
+  const money=allocMoney(s,A);t.year=s.year+1;
+  return {neta:t.neta-s.neta,kake:t.kake-s.kake,hana:t.hana-s.hana,money,end:s.money+money,next:t};
+}
+function randAlloc(s){const a={neta:0,stage:0,work:0,sns:0};for(let i=0;i<12;i++)a[s.money<-20&&i<5?"work":pick(["neta","neta","stage","stage","work","sns"])]++;return a}
 function yearStep(s,plan){
   s.year++;s.tired=0;s.plan=plan;const L=[];
   const base=.6;for(const k of ["neta","kake","hana"])grow(s,k,base);
@@ -452,48 +554,115 @@ function showGacha(){
 $("bPull").onclick=()=>{rerolls=3;showGacha()};
 $("bReroll").onclick=()=>{if(rerolls>0){rerolls--;showGacha()}};
 $("end").addEventListener("click",e=>{const a=e.target.closest(".share a");if(a)gtag("event","share",{game:"manzai",method:a.href.includes("line")?"line":"x"})});
-$("bStart").onclick=()=>{gtag("event","game_start",{game:"manzai"});seenLog=0;S.log=[[0,S.meet+"とコンビを組み、"+S.gate+"から芸人人生が始まった。",""]];view("vGame");draw()};
-$("planBtns").onclick=e=>{const b=e.target.closest("button");if(!b||!S||S.over)return;if(b.dataset.c!==undefined){if(S.pend!=null)step(+b.dataset.c)}else if(S.pend==null)step(b.dataset.p)};
-let seenLog=0;
-function stamp(t,cls){const old=document.querySelector(".stamp");if(old)old.remove();const d=document.createElement("div");d.className="stamp "+cls+(auto?" q":"");d.textContent=t;document.body.appendChild(d);d.addEventListener("animationend",()=>d.remove())}
-function confetti(n){if(matchMedia("(prefers-reduced-motion:reduce)").matches)return;const C=["#f0b400","#d42a1c","#ffd34d","#fff","#de5a42"];for(let i=0;i<n;i++){const c=document.createElement("i");c.className="conf";c.style.left=R()*100+"vw";c.style.background=C[i%C.length];c.style.setProperty("--dx",(R()*160-80)+"px");c.style.setProperty("--r",(R()*720-360)+"deg");c.style.animationDuration=(1.3+R()*1.2)+"s";c.style.animationDelay=R()*.4+"s";document.body.appendChild(c);c.addEventListener("animationend",()=>c.remove())}}
-function celebrate(before){
-  if(S.res.length>before){const lv=S.res[S.res.length-1];
-    if(lv===7){stamp("優勝！！","g");confetti(70)}
-    else if(lv===6){stamp("最終決戦へ！","g");confetti(28)}
-    else if(lv===5){stamp("決勝進出！","g");confetti(18)}
-    else if(lv>=3)stamp(ST[lv]+"敗退","");
-    else if(!auto)stamp(ST[lv]+"敗退","dim");}
-  if(S.over&&S.over.includes("解散")&&S.res.length===before)stamp("解散","dim");
-  else if(S.over&&S.over.includes("解散"))setTimeout(()=>stamp("解散","dim"),auto?300:900);
+$("bStart").onclick=()=>{gtag("event","game_start",{game:"manzai"});S.log=[[0,S.meet+"とコンビを組み、"+S.gate+"から芸人人生が始まった。",""]];view("vGame");begin()};
+let busy=false,A={neta:4,stage:5,work:3,sns:0},style="usual";
+const RM=matchMedia("(prefers-reduced-motion:reduce)").matches;
+const wait=ms=>new Promise(r=>setTimeout(r,auto||RM?Math.min(ms,auto?30:120):ms));
+const resText=lv=>lv===7?"優勝":lv>=5?ST[lv]:ST[lv]+"敗退";
+const KEYS=["neta","stage","work","sns"],KN={neta:"ネタを書く",stage:"劇場に出る",work:"バイト",sns:"SNS・動画"};
+const NOTE={neta:"ネタ力↑ お金↓",stage:"掛け合い↑ やる気↑",work:"お金↑ ネタ力↓",sns:"華↑ 知名度↑"};
+const TKL=["2回戦","3回戦","準々決勝","準決勝","決勝","最終決戦","優勝"];
+const LO=35,HI=98,X=v=>clamp((v-LO)/(HI-LO)*100,0,100);
+const TK={good:["ええやん！","やるやん、俺ら！","それは素直にうれしいわ。","ほな来年もいけるやろ！"],bad:["なんでやねん！","笑われへんわ！","どないすんねん、それ。","もうええわ！"],money:["生活どないすんねん！","財布の中、レシートしかないやん！","今月もパンの耳か！"],plain:["ほんで？","知らんがな！","それ、ネタにできるやん。"]};
+const BAD=/なかった|閉店|滞納|炎上|飛ばし|辞めて|フラれ|入院|落とし|3人|ボロボロ|静まり|いつまで|動かない|伝わらな|合わなかった|口をきいて|足りな|膨らんで/;
+const GOOD=/バズ|上がった|優勝|好評|受かった|届いた|しっくり|生まれた|増えた|教わった|できた|当たり|呼ばれ|進んだ|好き|盛り上がり|任され|テレビの仕事|新聞に載った/;
+const tk=t=>/家賃|借金|閉店|バイト|財布|夜勤/.test(t)?pick(TK.money):BAD.test(t)?pick(TK.bad):GOOD.test(t)?pick(TK.good):pick(TK.plain);
+const boke=t=>t.replace(/^→ /,"");
+const RESULT_RE=/^(大会は|漫才グランプリで優勝|決勝の|敗者復活|結成\d+年目で頂点|ラストイヤーが終わった|話し合って|相方から|相方が就職|別々の道|コンビを解散|次の回戦|本番|実力は次)/;
+function bubble(cls,who,txt){$("tb").insertAdjacentHTML("beforeend",`<div class="bub ${cls}"><span class="who">${who}</span>${esc(txt)}</div>`)}
+function act(id,c){if(RM)return;const e=$(id);e.classList.remove("talk","hit","jump");void e.offsetWidth;e.classList.add(c)}
+function handHTML(s){return Array.from({length:15},(_,i)=>{const v=s.res[i];const now=!s.over&&i===s.res.length;return `<i class="${v==null?(s.over?"dead":""):v>=5?"g":"r"+Math.min(v,4)}${now?" now":""}" title="${i+1}年目${v==null?"":"："+resText(v)}">${v==null?(i+1):STS[v]}</i>`}).join("")}
+function resetStage(){$("tb").innerHTML="";$("bdx").innerHTML="";const c=$("cup");c.classList.remove("on");c.innerHTML=STS.map(t=>`<i>${t}</i>`).join("");$("spot").style.opacity=1}
+function breakdown(c){
+  const P=c.p,ps=[["ネタ力",P.neta,"var(--c-neta)"],["掛け合い",P.kake,"var(--c-stage)"],["華",P.hana,"var(--c-sns)"],["年数",P.year,"var(--c-work)"],["知名度",P.fame,"var(--mute)"]];
+  let x=0;const segs=[];const tot=ps.reduce((t,p)=>t+p[1],0)-(c.tired?3:0);
+  for(const [n,v,col] of ps){segs.push(`<span class="seg" style="left:${x/HI*100}%;width:${v/HI*100}%;background:${col}"></span>`);x+=v}
+  const f=c.form,fx=tot/HI*100;
+  segs.push(`<span class="seg" style="left:${Math.min(fx,fx+f/HI*100)}%;width:${Math.abs(f)/HI*100}%;background:${f>=0?"repeating-linear-gradient(45deg,#7fdc8f 0 4px,#4a8a55 4px 8px)":"repeating-linear-gradient(45deg,#ff6a55 0 4px,#8a3a30 4px 8px)"}"></span>`);
+  const nx=Math.min(c.lv,6),line=TH[nx],gap=Math.round(line-(tot+f));
+  return `<div class="bd"><b>なぜ${resText(c.lv)}？</b>　実力 ${tot.toFixed(0)} ＋ 本番の出来 ${f>=0?"+":"−"}${Math.abs(f).toFixed(0)}（${STYLE[c.style].n}） ＝ ${(tot+f).toFixed(0)}
+  <div class="bar">${segs.join("")}<span class="ln" style="left:${line/HI*100}%"><span>${TKL[nx]}の線 ${line.toFixed(0)}</span></span></div>
+  <div class="lg">${ps.map(p=>`<span><i class="sw" style="background:${p[2]}"></i>${p[0]} <b>${p[1].toFixed(0)}</b></span>`).join("")}${c.tired?"<span>疲れ <b>−3</b></span>":""}</div>
+  <p style="margin:8px 0 0">${c.lv===7?"頂点に立った。":gap>0?`${TKL[nx]}まで、あと<b>${gap}</b>。いちばん伸ばしやすいのは<b>${SKL[weakest(S)]}</b>。`:"線は越えていたが、その先の審査でわずかに届かなかった。"}${S.flopped?" 勝負ネタが大スベリして、やる気が大きく下がった。":""}</p></div>`;
 }
-function step(p){const before=S.res.length;const L=p==null?yearStep(S,null):typeof p==="number"?choose(S,p):yearStep(S,p);for(const l of L)S.log.push([S.year,l[0],l[1]]);draw(S.pend==null);celebrate(before);if(S.over){save(S);stopAuto();$("end").scrollIntoView({behavior:"smooth",block:"nearest"})}}
-function stopAuto(){clearInterval(auto);auto=null;$("bAuto").textContent="おまかせで最後まで"}
-$("bAuto").onclick=()=>{if(auto){stopAuto();return}$("bAuto").textContent="止める";auto=setInterval(()=>{if(!S||S.over){stopAuto();return}if(S.pend!=null){step(Math.floor(R()*2));return}const w=S.money<-20?"work":pick(["neta","neta","stage","stage","sns"]);step(w)},matchMedia("(prefers-reduced-motion:reduce)").matches?150:650)};
+function begin(){
+  A={neta:4,stage:5,work:3,sns:0};style="usual";busy=false;
+  resetStage();draw();
+  bubble("bo","ボケ",`${S.meet}の俺らで、コンビ組んでん。`);bubble("tk","ツッコミ","15年で、てっぺん取るで！");
+  ask();
+}
+async function step(p){
+  if(busy||!S||S.over)return;busy=true;$("plan").innerHTML="";$("plan").style.display="none";
+  const isChoice=typeof p==="number",n=S.res.length;
+  if(!isChoice){S.style=style;gtag("event","year_plan",{game:"manzai",year:S.year+1,neta:p.neta,stage:p.stage,work:p.work,sns:p.sns,style,auto:!!auto});resetStage()}
+  else gtag("event","year_choice",{game:"manzai",year:S.year,choice:p});
+  const L=isChoice?choose(S,p):yearStepAlloc(S,p);
+  for(const l of L)S.log.push([S.year,l[0],l[1]]);
+  draw();const tb=$("tb");
+  for(const [t,c] of L){
+    if(c==="ask"||c==="gold"||RESULT_RE.test(t))continue;
+    if(c==="why"){tb.insertAdjacentHTML("beforeend",`<p class="why">${esc(t)}</p>`);continue}
+    act("pl","talk");bubble("bo","ボケ",boke(t));await wait(650);act("pr","talk");act("pl","hit");bubble("tk","ツッコミ",tk(t));await wait(550);
+  }
+  if(S.res.length>n){
+    const c=S.lastC,lv=c.lv;await wait(200);
+    bubble("bo","ボケ",`12月。今年は${STYLE[c.style].n}で行くで。`);await wait(500);
+    const cup=$("cup");cup.classList.add("on");const cells=[...cup.children];
+    for(let i=0;i<=lv;i++){cells[i].className=(i===lv&&lv!==7?"x":i>=5?"g":"p")+" hit";await wait(i<3?240:i<5?450:750)}
+    tb.insertAdjacentHTML("beforeend",`<div class="mc ${lv>=5?"g":lv>=3?"":"dim"}">${resText(lv)}</div>`);
+    if(lv>=5){confetti(lv===7?70:lv===6?28:18);act("pl","jump");act("pr","jump")}
+    await wait(400);
+    const line=lv===7?["優勝してもうたで……。","泣くなって！俺も泣いてるけど！"]:lv>=5?["決勝の舞台、まぶしかったな。","来年は真ん中に立つで。"]:lv>=3?["あと少しやったな。","来年こそやで。"]:["今年もあかんかったな。","ほんまにな……。"];
+    bubble("bo","ボケ",line[0]);await wait(450);bubble("tk","ツッコミ",line[1]);
+    if(!auto)$("bdx").innerHTML=breakdown(c);
+    $("hand").innerHTML=handHTML(S);const nw=$("hand").children[S.res.length-1];nw&&nw.classList.add("new");
+  }
+  if(S.over&&S.over.includes("解散")){tb.insertAdjacentHTML("beforeend",`<div class="mc dim">解散</div>`);$("spot").style.opacity=0}
+  busy=false;draw();
+  if(S.over){save(S);stopAuto();$("end").scrollIntoView({behavior:RM?"auto":"smooth",block:"nearest"});return}
+  if(auto){await wait(auto?150:0);autoNext();return}
+  ask();
+  if(!isChoice&&S.pend==null)$("bdx").scrollIntoView({behavior:RM?"auto":"smooth",block:"nearest"});
+}
+function ask(){
+  const el=$("plan");el.style.display="";draw();
+  if(S.pend!=null){const c=CH[S.pend];el.classList.add("ask");el.innerHTML=`<h2>${S.year}年目の分かれ道：${esc(c.t)}</h2><div class="plan">${c.o.map((o,i)=>`<button data-c="${i}"><b>${esc(o[0])}</b></button>`).join("")}</div>`;return}
+  el.classList.remove("ask");
+  const used=KEYS.reduce((t,k)=>t+A[k],0),pv=preview(S,A),cur=skill(S),nb=skill(pv.next),st=STYLE[style];
+  const lo=nb+st.mu-st.sd,hi=nb+st.mu+st.sd;
+  el.innerHTML=`<div class="planner"><h2 style="margin:0">結成${S.year+1}年目の作戦</h2>
+  <div class="meter"><span class="cap">実力メーター　｜いま　▼この作戦なら　帯＝本番のブレ</span><div class="tr"></div>${TH.map((t,i)=>`<span class="tk${i===4?" k4":""}" style="left:${X(t)}%">${i<5?`<span>${STS[i+1]}</span>`:""}</span>`).join("")}<span class="band2" style="left:${X(lo)}%;width:${X(hi)-X(lo)}%"></span><span class="cur" style="left:${X(cur)}%"></span><span class="nx" style="left:${X(nb)}%"></span></div>
+  <h3>12か月の使い方　<span style="color:${used===12?"var(--mute)":"var(--ver2)"};font-weight:400">残り${12-used}か月</span></h3>
+  ${KEYS.map(k=>`<div class="arow" data-k="${k}"><div class="nm"><b>${KN[k]}</b><span>${NOTE[k]}</span></div><div class="dots">${Array.from({length:12},(_,i)=>`<i class="${i<A[k]?"on":""}" data-n="${i+1}"></i>`).join("")}</div><div class="pm"><button data-d="-1" aria-label="${KN[k]}を1か月減らす">−</button><output>${A[k]}</output><button data-d="1" aria-label="${KN[k]}を1か月増やす">＋</button></div></div>`).join("")}
+  <h3>12月に持っていくネタ</h3>
+  <div class="styles">${Object.entries(STYLE).map(([k,v])=>`<button data-s="${k}" class="${k===style?"on":""}"><b>${v.n}</b><span>${v.d}</span></button>`).join("")}</div>
+  <p class="hint">この作戦なら：ネタ力 +${pv.neta.toFixed(1)}・掛け合い +${pv.kake.toFixed(1)}・華 +${pv.hana.toFixed(1)}・お金 ${pv.money>=0?"+":"−"}${Math.abs(Math.round(pv.money))}万。<b>実力は${ST[rank(pv.next)]}クラス</b>。本番は${st.n}で、${lo.toFixed(0)}〜${hi.toFixed(0)}くらいの出来。${pv.end<-40?'<br><span class="warn">年末に借金が40万を超え、やる気が大きく下がる</span>':pv.end<-20?'<br><span class="warn">お金がかなり苦しい</span>':""}</p>
+  <div class="btns"><button class="go" data-ok ${used===12?"":"disabled"}>この作戦で1年を過ごす</button><button data-rand>おまかせ</button></div></div>`;
+}
+$("plan").onclick=e=>{
+  const b=e.target.closest("button,i[data-n]");if(!b||!S||S.over||busy)return;
+  if(b.dataset.c!==undefined){if(S.pend!=null)step(+b.dataset.c);return}
+  const used=KEYS.reduce((t,k)=>t+A[k],0);
+  if(b.dataset.ok!==undefined){if(used===12)step({...A});return}
+  if(b.dataset.s){style=b.dataset.s;ask();return}
+  if(b.dataset.rand!==undefined){A=randAlloc(S);style=pick(Object.keys(STYLE));ask();return}
+  const row=b.closest(".arow");if(!row)return;const k=row.dataset.k;
+  if(b.dataset.d){const d=+b.dataset.d;if(d>0&&used>=12){const o=KEYS.filter(x=>x!==k&&A[x]>0).sort((x,y)=>A[y]-A[x])[0];if(!o)return;A[o]--}A[k]=clamp(A[k]+d,0,12)}
+  else{const n=+b.dataset.n,cur=A[k],free=12-used+cur;A[k]=Math.min(n===cur?n-1:n,free)}
+  ask();
+};
+function stopAuto(){auto=null;$("bAuto").textContent="おまかせで最後まで"}
+function autoNext(){if(!auto||!S||S.over){stopAuto();return}if(S.pend!=null){step(Math.floor(R()*2));return}A=randAlloc(S);style=pick(Object.keys(STYLE));step({...A})}
+$("bAuto").onclick=()=>{if(auto){stopAuto();if(!busy&&S&&!S.over)ask();return}auto=1;$("bAuto").textContent="止める";gtag("event","auto_play",{game:"manzai",year:S?S.year:0});if(!busy)autoNext()};
 function meter(l,v,txt){return `<div>${l}<span style="float:right">${txt}</span><i><b style="width:${clamp(v,0,100)}%"></b></i></div>`}
-function draw(anim){
+function draw(){
   const s=S;
   $("hName").textContent=s.name;
   $("hYear").innerHTML=s.over?`${s.year}<small>年で幕</small>`:`${s.pend!=null?s.year:s.year+1}<small>年目</small>`;
   $("hSub").textContent=`${s.gate}・${s.home}出身・${s.age+s.year}歳・いまの実力は${ST[rank(s)]}クラス`;
   $("meters").innerHTML=meter("ネタ力",s.neta,Math.round(s.neta))+meter("掛け合い",s.kake,Math.round(s.kake))+meter("華",s.hana,Math.round(s.hana))+meter("やる気",s.kon,Math.round(s.kon))+meter("知名度",s.fame,Math.round(s.fame))+meter("お金",(s.money+60)/1.6,(s.money>=0?"":"−")+Math.abs(Math.round(s.money))+"万");
-  let h='<div class="brow head"><span></span>'+STS.map(x=>`<span>${x}</span>`).join("")+"<span></span></div>";
-  for(let y=1;y<=15;y++){
-    const lv=s.res[y-1];const done=lv!==undefined;const cur=!s.over&&y===s.year+1;const dead=s.over&&!done;
-    h+=`<div class="brow${cur?" now":""}${dead?" off":""}"><span>${y}年目</span>`;
-    for(let r=0;r<8;r++){
-      let c="c";
-      if(done&&r<=lv)c+=(r===7?" win":r>=5?" g":" l"+Math.min(r,4))+(anim&&y===s.year?" lit":"");
-      h+=`<i class="${c}" style="${anim&&y===s.year&&r<=lv?"animation-delay:"+r*70+"ms":""}"></i>`;
-    }
-    h+=`<span>${done?(lv===7?"優勝":lv>=5?ST[lv]:ST[lv]+(lv?"":"")):cur?"挑戦中":y===15?"ラスト":""}</span></div>`;
-  }
-  $("board").innerHTML=h;
-  const nw=s.log.length-seenLog;seenLog=s.log.length;
-  $("log").innerHTML=s.log.slice().reverse().map((l,i)=>`<li class="${l[2]}${i<nw&&nw<s.log.length?" new":""}" style="${i<nw?"animation-delay:"+(nw-1-i)*90+"ms":""}"><b>${l[0]?l[0]+"年目":"結成"}</b><span>${esc(l[1])}</span></li>`).join("");
-  if(s.pend!=null){const c=CH[s.pend];$("plan").classList.add("ask");$("planQ").textContent=`${s.year}年目の分かれ道：${c.t}`;$("planBtns").innerHTML=c.o.map((o,i)=>`<button data-c="${i}"><b>${esc(o[0])}</b></button>`).join("")}
-  else{$("plan").classList.remove("ask");$("planQ").textContent=`結成${s.year+1}年目。今年はどう過ごす？`;$("planBtns").innerHTML=PLAN.map(p=>`<button data-p="${p[0]}"><b>${p[1]}</b><span>${p[2]}</span></button>`).join("")}
-  $("plan").style.display=s.over?"none":"";
+  $("hand").innerHTML=handHTML(s);
+  $("autoRow").style.display=s.over?"none":"";
   const E=$("end");E.classList.toggle("on",!!s.over);
   if(s.over){
     const bt=bestText(s);
@@ -507,10 +676,9 @@ function draw(anim){
     $("bTop").onclick=()=>{showPast();view("vStart")};
   }
 }
-$("key").innerHTML=[["v0","1回戦"],["v2","3回戦"],["v4","準決勝"],["gold","決勝から上"]].map(k=>`<span><i style="background:var(--${k[0]})"></i>${k[1]}まで進んだ</span>`).join("");
 showPast();
 window.claude?.hot?.snapshot?.(()=>({S,rerolls}));
-const boot=d=>{if(d&&d.S){S=d.S;rerolls=d.rerolls??3;view("vGame");draw()}};
+const boot=d=>{if(d&&d.S){S=d.S;rerolls=d.rerolls??3;view("vGame");resetStage();draw();if(!S.over)ask()}};
 window.claude?.hot?.ready?window.claude.hot.ready(boot):boot(window.claude?.hot?.data??{});
 }
 </script>
