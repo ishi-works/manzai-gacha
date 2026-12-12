@@ -208,7 +208,7 @@ button:disabled{opacity:.45;cursor:default}
   <p>漫才ガチャは、M-1グランプリのような年末の漫才の大会を目指して、漫才コンビの芸人人生を1年ずつ生きる無料のブラウザゲームです。入口（NSC大阪・NSC東京・ほかの養成所・大学のお笑いサークル・フリー）、出身、相方との出会い、ネタ力・掛け合い・華の才能はガチャで決まります。毎年の過ごし方を選び、人生ゲームのように起きる出来事や分かれ道を越えながら、年末の漫才グランプリで優勝を目指します。結成15年を過ぎると大会には出られません。</p>
   <div class="cols">
     <div><h3>遊び方</h3><ol><li>ガチャを回してコンビを決める（引き直しは3回まで）。</li><li>毎年「ネタ・劇場・バイト・SNS」から過ごし方を選ぶ。</li><li>恋愛、移籍、上京、相方とのケンカなどの分かれ道で2択を選ぶ。</li><li>年末の大会の結果が戦績表に積み上がる。優勝・解散・ラストイヤーのどれかで終わり。</li></ol></div>
-    <div><h3>優勝できる確率は？</h3><p>このゲームで1回の芸人人生のうちに優勝できるのは約1%、決勝に進めるのは約11%です（<a href="simulation.html">20万回のシミュレーション</a>より）。実際の大会は2026年のエントリーが12,663組で、優勝は1組だけです。</p><p><a href="about.html">遊び方と仕組み</a> ・ <a href="data.html">M-1グランプリのエントリー数の推移と優勝する確率</a></p></div>
+    <div><h3>優勝できる確率は？</h3><p>このゲームで1回の芸人人生のうちに優勝できるのは約1%、決勝に進めるのは約10%です（<a href="simulation.html">20万回のシミュレーション</a>より）。実際の大会は2026年のエントリーが12,663組で、優勝は1組だけです。</p><p><a href="about.html">遊び方と仕組み</a> ・ <a href="data.html">M-1グランプリのエントリー数の推移と優勝する確率</a></p></div>
   </div>
 </section>
 <footer class="band foot">
@@ -247,26 +247,26 @@ function roll(){
   const st={neta:1+Math.floor(R()*5),kake:1+Math.floor(R()*5),hana:1+Math.floor(R()*5)};
   const s={name:pick(NA)+pick(NB),gate:g[0],home:h[0],meet:pick(MEET),age:18+Math.floor(R()*R()*13),
     stars:st,money:Math.round(-10+R()*60),fame:0,kon:60+Math.floor(R()*25),year:0,res:[],log:[],over:"",best:-1,love:0,kids:0,pend:null};
-  for(const k of ["neta","kake","hana"])s[k]=18+st[k]*9+Math.round(R()*6);
+  for(const k of ["neta","kake","hana"])s[k]=20+st[k]*8.5+Math.round(R()*6);
   for(const b of [g[2],h[2]])for(const k in b)s[k]+=b[k];
   s.kon=clamp(s.kon,0,100);
   return s;
 }
-const grow=(s,k,n)=>{s[k]=clamp(s[k]+n*(1-s[k]/115),0,100)};
+const grow=(s,k,n)=>{s[k]=clamp(s[k]+.63*n*(1-s[k]/115),0,100)};
 function skill(s){
-  const y=s.year, ripe=Math.min(y,10)*.5;
+  const y=s.year, ripe=Math.min(y,10)*.33;
   return s.neta*.42+s.kake*.36+s.hana*.22+ripe+s.fame*.02;
 }
-const TH=[56,65.5,74,82,92,93,95];
+const TH=[57,69.5,72.8,81.8,85.8,91,93];
 function contest(s){
-  const sk=skill(s)-(s.tired?3:0)+gauss()*5;let lv=0;const tag=[];
+  const sk=skill(s)-(s.tired?3:0)+gauss()*7;let lv=0;const tag=[];
   for(let r=0;r<5;r++){
     const sc=sk+gauss()*4;
     if(sc>=TH[r])lv=r+1;else break;
   }
   if(lv===4&&R()<.05){lv=5;tag.push("敗者復活")}
   if(lv===5){
-    if(sk+gauss()*4>=TH[5]){lv=6;if(sk+gauss()*4>=TH[6]&&R()<.45)lv=7}
+    if(sk+gauss()*4>=TH[5]){lv=6;if(sk+gauss()*4>=TH[6]&&R()<.57)lv=7}
   }
   return {lv,tag};
 }
@@ -389,7 +389,7 @@ function finish(s,L){
   if(c.lv>=5){s.fame+=c.lv*6;s.money+=20+c.lv*8;s.kon+=25;if(c.lv<7)L.push([pick(["翌週からテレビの仕事が10本入った。","地元の新聞に載った。","バイトを辞めた。"]),""])}
   else if(c.lv>=3){s.kon+=8;s.fame+=c.lv}
   else if(c.lv>=2){s.kon-=2}
-  else s.kon-=6+Math.max(0,s.year-4);
+  else s.kon-=4+Math.max(0,s.year-4)*.55;
   s.kon-=2;
   s.kon=clamp(s.kon,0,100);s.fame=clamp(s.fame,0,100);
   if(c.lv===7)return end(s,L,"結成"+s.year+"年目で頂点に立った。翌朝から、電話が鳴りやまない。","win");
