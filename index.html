@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>漫才ガチャ｜結成15年で漫才グランプリ優勝を目指す芸人人生ゲーム</title>
 <meta name="claude:search" content="漫才コンビの芸歴をガチャで始め、結成15年のラストイヤーまで年末の漫才グランプリに挑み続けるブラウザゲーム。入口・出身・才能をくじで決め、毎年の過ごし方と分かれ道を選ぶと、1回戦から決勝まで勝ち上がった段が戦績表に積み上がる。朱色と白の寄席のめくり風デザイン。学歴ガチャや人生ゲームの仲間。">
-<meta name="description" content="才能・入口・相方はガチャで決まる。M-1グランプリのような年末の漫才大会に、結成15年のラストイヤーまで挑み続ける無料の芸人人生シミュレーション。優勝できる確率は約1%。">
+<meta name="description" content="才能・入口・相方はガチャで決まる。M-1グランプリのような年末の漫才大会に、結成15年のラストイヤーまで挑み続ける無料の芸人人生シミュレーション。優勝できる確率は約0.1%。">
 <link rel="canonical" href="https://ishiworks.net/manzai-gacha/">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <meta name="theme-color" content="#d42a1c">
@@ -13,7 +13,7 @@
 <meta property="og:url" content="https://ishiworks.net/manzai-gacha/">
 <meta property="og:site_name" content="ishiworks.net">
 <meta property="og:title" content="漫才ガチャ｜あなたのコンビは漫才グランプリで優勝できる？">
-<meta property="og:description" content="才能・入口・相方はガチャで決まる。M-1グランプリのような年末の漫才大会に、結成15年のラストイヤーまで挑み続ける無料の芸人人生シミュレーション。優勝できる確率は約1%。">
+<meta property="og:description" content="才能・入口・相方はガチャで決まる。M-1グランプリのような年末の漫才大会に、結成15年のラストイヤーまで挑み続ける無料の芸人人生シミュレーション。優勝できる確率は約0.1%。">
 <meta property="og:image" content="https://ishiworks.net/manzai-gacha/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -22,7 +22,7 @@
 <meta name="twitter:title" content="漫才ガチャ｜あなたのコンビは漫才グランプリで優勝できる？">
 <meta name="twitter:description" content="才能も相方もガチャで決まる。結成15年のラストイヤーまで、年末の漫才大会に挑み続けよう。">
 <meta name="twitter:image" content="https://ishiworks.net/manzai-gacha/og.png">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"漫才ガチャ","url":"https://ishiworks.net/manzai-gacha/","description":"才能・入口・相方はガチャで決まる。M-1グランプリのような年末の漫才大会に、結成15年のラストイヤーまで挑み続ける無料の芸人人生シミュレーション。優勝できる確率は約1%。","applicationCategory":"GameApplication","genre":["シミュレーション","人生ゲーム"],"operatingSystem":"Any","inLanguage":"ja","image":"https://ishiworks.net/manzai-gacha/og.png","offers":{"@type":"Offer","price":"0","priceCurrency":"JPY"},"author":{"@type":"Organization","name":"ishiworks.net","url":"https://ishiworks.net/"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"漫才ガチャ","url":"https://ishiworks.net/manzai-gacha/","description":"才能・入口・相方はガチャで決まる。M-1グランプリのような年末の漫才大会に、結成15年のラストイヤーまで挑み続ける無料の芸人人生シミュレーション。優勝できる確率は約0.1%。","applicationCategory":"GameApplication","genre":["シミュレーション","人生ゲーム"],"operatingSystem":"Any","inLanguage":"ja","image":"https://ishiworks.net/manzai-gacha/og.png","offers":{"@type":"Offer","price":"0","priceCurrency":"JPY"},"author":{"@type":"Organization","name":"ishiworks.net","url":"https://ishiworks.net/"}}</script>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-WRWCQLC3NX"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}(function(){try{var k="iw_notrack",q=location.search;if(/[?&]notrack=1/.test(q))localStorage.setItem(k,"1");if(/[?&]notrack=0/.test(q))localStorage.removeItem(k);if(location.hostname!=="ishiworks.net"||localStorage.getItem(k)==="1")window["ga-disable-G-WRWCQLC3NX"]=true}catch(e){}})();gtag("js",new Date());gtag("config","G-WRWCQLC3NX");</script>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6886239413739998" crossorigin="anonymous"></script>
@@ -113,6 +113,7 @@ button:disabled{opacity:.45;cursor:default}
 .log li b{color:var(--mute);white-space:nowrap;font-variant-numeric:tabular-nums}
 .log li.big span{font-weight:700;color:var(--ver2)}
 .log li.ask span{font-weight:700}
+.log li.why span{color:var(--mute);font-size:14px}
 .panel.ask{background:var(--ver);color:#fff}
 .panel.ask button{background:var(--paper);color:#1b1511;border-color:var(--paper)}
 .log li.gold span{font-weight:900;color:var(--gold2)}
@@ -224,11 +225,11 @@ button:disabled{opacity:.45;cursor:default}
   <p>漫才ガチャは、M-1グランプリのような年末の漫才の大会を目指して、漫才コンビの芸人人生を1年ずつ生きる無料のブラウザゲームです。入口（NSC大阪・NSC東京・ほかの養成所・大学のお笑いサークル・フリー）、出身、相方との出会い、ネタ力・掛け合い・華の才能はガチャで決まります。毎年の過ごし方を選び、人生ゲームのように起きる出来事や分かれ道を越えながら、年末の漫才グランプリで優勝を目指します。結成15年を過ぎると大会には出られません。</p>
   <div class="cols">
     <div><h3>遊び方</h3><ol><li>ガチャを回してコンビを決める（引き直しは3回まで）。</li><li>毎年「ネタ・劇場・バイト・SNS」から過ごし方を選ぶ。</li><li>恋愛、移籍、上京、相方とのケンカなどの分かれ道で2択を選ぶ。</li><li>年末の大会の結果が戦績表に積み上がる。優勝・解散・ラストイヤーのどれかで終わり。</li></ol></div>
-    <div><h3>優勝できる確率は？</h3><p>このゲームで1回の芸人人生のうちに優勝できるのは約1%、決勝に進めるのは約10%です（<a href="simulation.html">20万回のシミュレーション</a>より）。1年ごとの勝ち上がりやすさは、<a href="kessei.html">実際のM-1の結成年数ごとの戦績</a>に合わせています。実際の大会は2026年のエントリーが12,663組で、優勝は1組だけです。</p><p><a href="about.html">遊び方と仕組み</a> ・ <a href="data.html">M-1グランプリのエントリー数の推移と優勝する確率</a></p></div>
+    <div><h3>優勝できる確率は？</h3><p>このゲームで1回の芸人人生のうちに優勝できるのは約0.1%（1,000組に1組）、決勝に進めるのは約1.3%です（<a href="simulation.html">100万回のシミュレーション</a>より）。1年ごとの勝ち上がりやすさと、翌年も続けるかどうかは、<a href="kessei.html">実際のM-1の結成年数ごとの戦績</a>に合わせています。実際の大会は2026年のエントリーが12,663組で、優勝は1組だけです。</p><p><a href="about.html">遊び方と仕組み</a> ・ <a href="data.html">M-1グランプリのエントリー数の推移と優勝する確率</a></p></div>
   </div>
 </section>
 <footer class="band foot">
-  <nav class="links"><a href="./">ゲームで遊ぶ</a><a href="about.html">遊び方と仕組み</a><a href="data.html">M-1のエントリー数と優勝確率</a><a href="simulation.html">20万回まわした結果</a><a href="kessei.html">M-1は結成何年目が強い？</a><a href="privacy.html">プライバシーポリシー</a><a href="contact.html">運営者・お問い合わせ</a><a href="/">ishiworks.net のほかの作品</a></nav>
+  <nav class="links"><a href="./">ゲームで遊ぶ</a><a href="about.html">遊び方と仕組み</a><a href="data.html">M-1のエントリー数と優勝確率</a><a href="simulation.html">100万回まわした結果</a><a href="kessei.html">M-1は結成何年目が強い？</a><a href="privacy.html">プライバシーポリシー</a><a href="contact.html">運営者・お問い合わせ</a><a href="/">ishiworks.net のほかの作品</a></nav>
   <p class="others" style="font-size:13px;margin:10px 0 0">ほかの作品：<a href="/ningen-ni-naru-made/">人間になるまで</a> ・ <a href="/ad-escape/">この広告、閉じられる？</a> ・ <a href="/akari/">灯をとりもどせ</a></p>
   <p>大会・コンビ・出来事はすべて架空です。大会の段階と進出数は、実在する「M-1グランプリ」（結成15年以内のコンビが出場する漫才の大会）を参考にした目安です。本サイトは非公式のファンゲームで、M-1グランプリ事務局や関係各社とは関係ありません。</p>
   <p>© 2026 ishi-works</p>
@@ -264,41 +265,48 @@ function roll(){
   const st={neta:1+Math.floor(R()*5),kake:1+Math.floor(R()*5),hana:1+Math.floor(R()*5)};
   const s={name:pick(NA)+pick(NB),gate:g[0],home:h[0],meet:pick(MEET),age:18+Math.floor(R()*R()*13),
     stars:st,money:Math.round(-10+R()*60),fame:0,kon:60+Math.floor(R()*25),year:0,res:[],log:[],over:"",best:-1,love:0,kids:0,pend:null};
-  for(const k of ["neta","kake","hana"])s[k]=20+st[k]*8.5+Math.round(R()*6);
+  for(const k of ["neta","kake","hana"])s[k]=19.7+st[k]*8.8+Math.round(R()*6);
   for(const b of [g[2],h[2]])for(const k in b)s[k]+=b[k];
   s.kon=clamp(s.kon,0,100);
   return s;
 }
-const grow=(s,k,n)=>{s[k]=clamp(s[k]+.63*n*(1-s[k]/115),0,100)};
+const grow=(s,k,n)=>{s[k]=clamp(s[k]+.46*n*(1-s[k]/115),0,100)};
 function skill(s){
-  const y=s.year, ripe=Math.min(y,10)*.33;
+  const y=s.year, ripe=Math.min(y,10)*.3;
   return s.neta*.42+s.kake*.36+s.hana*.22+ripe+s.fame*.02;
 }
-const TH=[57,69.5,72.8,81.8,85.8,91,93];
+const TH=[56.4,70.5,74.1,83.1,86.3,91,93];
+/* chance a combo stops entering after a year that ended at this round (shaped on real M-1 re-entry rates) */
+const QUIT=[.48,.26,.19,.11,.09];
+const QUITT=["相方から「もう辞めよう」と言われた。コンビを解散した。","話し合って、コンビを解散した。","相方が就職を決めた。コンビを解散した。","別々の道を行くことにした。コンビを解散した。"];
 function contest(s){
-  const sk=skill(s)-(s.tired?3:0)+gauss()*7;let lv=0;const tag=[];
+  const base=skill(s)-(s.tired?3:0),form=gauss()*7,sk=base+form;let lv=0;const tag=[];
   for(let r=0;r<5;r++){
     const sc=sk+gauss()*4;
     if(sc>=TH[r])lv=r+1;else break;
   }
   if(lv===4&&R()<.05){lv=5;tag.push("敗者復活")}
   if(lv===5){
-    if(sk+gauss()*4>=TH[5]){lv=6;if(sk+gauss()*4>=TH[6]&&R()<.57)lv=7}
+    if(sk+gauss()*4>=TH[5]){lv=6;if(sk+gauss()*4>=TH[6]&&R()<.53)lv=7}
   }
-  return {lv,tag};
+  return {lv,tag,base,form};
 }
+/* what the current strength usually reaches, for the HUD */
+function rank(s){const b=skill(s);let r=0;while(r<5&&b>=TH[r])r++;return r}
+const SKL={neta:"ネタ力",kake:"掛け合い",hana:"華"};
+function weakest(s){return ["neta","kake","hana"].sort((a,b)=>s[a]-s[b])[0]}
 const g2=(s,a,b,n1,n2)=>{grow(s,a,n1);if(b)grow(s,b,n2)};
 /* 芸人としての出来事 */
 const GEV=[
   {w:s=>9,t:"劇場の出番が増えた。",f:s=>g2(s,"kake",0,3)},
   {w:s=>7,t:"先輩に毎晩飲みに連れて行かれた。財布は軽く、心は少し温かい。",f:s=>{s.money-=8;s.kon+=4}},
-  {w:s=>7,t:"新ネタが劇場で一度も笑いを取れなかった。",f:s=>{s.kon-=8;g2(s,"neta",0,2)}},
+  {w:s=>s.neta<45?11:3,t:"新ネタが劇場で一度も笑いを取れなかった。",f:s=>{s.kon-=8;g2(s,"neta",0,2)}},
   {w:s=>s.year>2?6:1,t:"単独ライブを開いた。客席は半分。でも新ネタが3本できた。",f:s=>{g2(s,"neta",0,4);s.money-=6}},
   {w:s=>3+s.hana/12,t:"ネタ動画がバズって、再生数が100万回を超えた。",f:s=>{s.fame+=12;g2(s,"hana",0,4)}},
   {w:s=>s.fame>15?7:1,t:"深夜のネタ番組に出られた。",f:s=>{s.fame+=8;s.money+=6;s.kon+=6}},
   {w:s=>5,t:"地方の営業で、ショッピングモールの特設ステージに立った。",f:s=>{s.money+=6;g2(s,"kake",0,2)}},
   {w:s=>5,t:"作家さんにネタを見てもらい、ボロボロに直された。",f:s=>{g2(s,"neta",0,5);s.kon-=3}},
-  {w:s=>5,t:"劇場のランクが一つ上がった。",f:s=>{g2(s,"kake",0,3);s.kon+=8;s.fame+=3}},
+  {w:s=>s.kake>50?9:2,t:"劇場のランクが一つ上がった。",f:s=>{g2(s,"kake",0,3);s.kon+=8;s.fame+=3}},
   {w:s=>4,t:"漫才の型を変えてみた。しっくりきた。",f:s=>g2(s,"neta","hana",3,3)},
   {w:s=>s.year<4?7:2,t:"同期が次々と辞めていった。",f:s=>{s.kon-=6}},
   {w:s=>s.fame>8?5:1,t:"ラジオのゲストに呼ばれ、フリートークが好評だった。",f:s=>{g2(s,"hana",0,3);s.fame+=4}},
@@ -307,8 +315,8 @@ const GEV=[
   {w:s=>s.fame>12?5:1,t:"ドッキリ番組の仕掛けられ役に呼ばれた。リアクションが好評。",f:s=>{s.fame+=6;s.money+=5}},
   {w:s=>4,t:"営業先の客が3人だった。そのうち1人は店長だった。",f:s=>{s.kon-=4;g2(s,"kake",0,2)}},
   {w:s=>s.year>4?5:1,t:"後輩に「あのネタ、めっちゃ好きです」と言われた。",f:s=>{s.kon+=5}},
-  {w:s=>4,t:"劇場の大喜利イベントで優勝した。",f:s=>{g2(s,"hana",0,2);s.kon+=4}},
-  {w:s=>4,t:"本番中に相方がセリフを飛ばした。客席は静まり返った。",f:s=>{s.kon-=4}},
+  {w:s=>s.hana>45?6:2,t:"劇場の大喜利イベントで優勝した。",f:s=>{g2(s,"hana",0,2);s.kon+=4}},
+  {w:s=>s.kake<40?7:2,t:"本番中に相方がセリフを飛ばした。客席は静まり返った。",f:s=>{s.kon-=4}},
   {w:s=>s.year>3?4:1,t:"ベテラン漫才師に楽屋で声をかけられ、間の取り方を教わった。",f:s=>g2(s,"neta","kake",3,3)},
   {w:s=>s.fame>5?5:1,t:"初めてファンレターが届いた。",f:s=>{s.kon+=8}},
   {w:s=>s.fame>20?4:0,t:"ネットでの何気ない発言が炎上した。",f:s=>{s.fame+=3;s.kon-=10}},
@@ -337,12 +345,12 @@ const LEV=[
 const CH=[
   {w:s=>s.kon<55?7:3,t:"相方と大ゲンカした。どうする？",o:[
     ["自分から謝る",s=>{s.kon+=5;return "先に謝ったら、相方も謝ってきた。帰りにラーメンをおごった。"}],
-    ["本音でぶつかる",s=>{if(R()<.5){g2(s,"neta",0,5);s.kon-=4;return "朝まで言い合った。翌日、ネタが一段よくなった。"}s.kon-=15;return "言い過ぎた。しばらく口をきいていない。"}]]},
+    ["本音でぶつかる",s=>{if(s.kake+gauss()*6>=45){g2(s,"neta",0,5);s.kon-=4;return "掛け合いを重ねてきた二人だから、本音も漫才になった。朝まで言い合い、翌日ネタが一段よくなった。"}s.kon-=15;return "まだ掛け合いが噛み合わない二人には、本音は重すぎた。しばらく口をきいていない。"}]]},
   {w:s=>s.year>2&&s.year<11?4:0,t:"バイト先の店長に「社員にならないか」と誘われた。",o:[
     ["芸人を続ける",s=>{s.kon+=5;return "「夢、応援してるよ」と言われた。"}],
     ["社員になって両立する",s=>{s.money+=35;s.kon-=10;s.job=1;return "給料は安定したが、ネタを書く時間が減った。"}]]},
   {w:s=>s.year>3?3:0,t:"別の事務所から移籍の誘いが来た。",o:[
-    ["移籍する",s=>{if(R()<.55){s.fame+=8;g2(s,"kake",0,3);return "新しい事務所で劇場の出番が倍になった。"}s.kon-=8;return "新しい事務所の空気が合わなかった。"}],
+    ["移籍する",s=>{if(s.kake+s.fame/2+gauss()*6>=55){s.fame+=8;g2(s,"kake",0,3);return "劇場で鍛えた掛け合いが評価され、新しい事務所で出番が倍になった。"}s.kon-=8;return "新しい事務所で見せられる武器がまだなく、出番は増えなかった。"}],
     ["今の事務所に残る",s=>{s.kon+=3;return "マネージャーが少しだけ優しくなった。"}]]},
   {w:s=>s.year>1&&s.year<7&&s.best<3&&!s.renamed?3:0,t:"「コンビ名が覚えにくい」と言われた。変える？",o:[
     ["変える",s=>{const o=s.name;s.name=pick(NA)+pick(NB);s.renamed=1;g2(s,"hana",0,3);return "「"+o+"」から「"+s.name+"」に改名した。"}],
@@ -355,9 +363,9 @@ const CH=[
     ["夜勤を増やす",s=>{s.money+=20;grow(s,"neta",-2);return "昼は劇場、夜は倉庫。ネタを考える時間がない。"}]]},
   {w:s=>s.love===1&&s.year>3?5:0,t:"恋人に「そろそろ将来のこと、考えてる？」と聞かれた。",o:[
     ["結婚する",s=>{s.love=2;s.kon+=6;s.money-=10;return "結婚した。式の司会は同期がやってくれた。"}],
-    ["もう少し待ってもらう",s=>{if(R()<.5){s.love=0;s.kon-=8;return "待ってもらえなかった。"}return "「グランプリの決勝に出たらね」と言われた。"}]]},
+    ["もう少し待ってもらう",s=>{if(s.best<3&&s.money<10){s.love=0;s.kon-=8;return "結果もお金もない。待ってもらえなかった。"}return (s.best>=3?"準々決勝まで行けた実績を信じてくれた。":"貯金があるのが効いた。")+"「グランプリの決勝に出たらね」と言われた。"}]]},
   {w:s=>s.year>5&&s.kon<60?3:0,t:"相方が「ピンでやってみたい」と言い出した。",o:[
-    ["説得する",s=>{if(R()<.65){s.kon+=5;return "居酒屋で3時間話した。「もう1年だけやろう」と決まった。"}s.split=1;return "相方の決意は固かった。"}],
+    ["説得する",s=>{if(s.best>=3||s.kon+gauss()*8>=40){s.kon+=5;return (s.best>=3?"「準々決勝のあの感じ、もう一回やろうや」。":"")+"居酒屋で3時間話した。「もう1年だけやろう」と決まった。"}s.split=1;return "大会で結果が出ていない今、相方の決意は固かった。"}],
     ["好きにさせる",s=>{s.split=1;return "笑って送り出した。"}]]},
   {w:s=>s.kake>55?3:0,t:"劇場の若手ユニットのメンバーに選ばれた。",o:[
     ["ユニットに入る",s=>{s.fame+=6;g2(s,"kake",0,3);s.money-=3;return "毎週の公演で顔と名前が売れてきた。"}],
@@ -366,11 +374,11 @@ const CH=[
     ["上京する",s=>{s.moved=1;g2(s,"hana",0,3);s.fame+=4;s.money-=15;s.kon+=4;return "新幹線で東京へ。家賃の高さに震えた。"}],
     ["地元の劇場に残る",s=>{s.moved=1;g2(s,"kake",0,4);return "地元の劇場で看板を目指すことにした。"}]]},
   {w:s=>!s.yt&&s.year>1?3:0,t:"YouTubeチャンネルを始めるか、相方と相談した。",o:[
-    ["始める",s=>{s.yt=1;if(R()<.3){s.fame+=15;s.money+=20;return "企画が当たり、登録者が10万人を超えた。"}s.kon-=4;return "再生数は2桁から動かない。"}],
+    ["始める",s=>{s.yt=1;if(s.hana+s.fame/2+gauss()*6>=58){s.fame+=15;s.money+=20;return "華のある二人の企画が当たり、登録者が10万人を超えた。"}s.kon-=4;return "画面映えする華がまだ足りず、再生数は2桁から動かない。"}],
     ["やめておく",s=>{g2(s,"neta",0,2);return "その時間でネタを書くことにした。"}]]},
   {w:s=>3,t:"今年のネタの方向性を決める。",o:[
     ["王道のしゃべくり漫才",s=>{g2(s,"kake",0,4);return "テンポを磨き上げた。"}],
-    ["変わった設定で勝負",s=>{if(R()<.6){g2(s,"neta","hana",5,2);return "誰も見たことのない設定が生まれた。"}s.kon-=4;return "設定に凝りすぎて、誰にも伝わらなかった。"}]]},
+    ["変わった設定で勝負",s=>{if(s.neta+gauss()*6>=48){g2(s,"neta","hana",5,2);return "書き込んできたネタ力で、誰も見たことのない設定が生まれた。"}s.kon-=4;return "ネタ力が追いつかず、設定に凝りすぎて誰にも伝わらなかった。"}]]},
   {w:s=>s.year===14?30:0,t:"来年はラストイヤー。どう向き合う？",o:[
     ["すべてを懸ける",s=>{g2(s,"neta","kake",5,5);s.money-=20;s.kon+=10;return "バイトを辞め、ネタ合わせだけの1年にすると決めた。"}],
     ["いつも通りにやる",s=>{s.kon+=5;return "特別なことはしない。いつもの漫才を信じる。"}]]}];
@@ -379,15 +387,20 @@ const AFTER={
   final:["決勝の翌日からテレビの仕事が途切れなくなった。","バラエティのひな壇の常連になった。","劇場の看板コンビとして、毎日漫才を続けた。"],
   last:["大会を卒業しても、劇場で漫才を続けている。","若手の大会の審査員を頼まれるようになった。","40歳を過ぎて、営業の仕事が一番の稼ぎになった。"],
   split:["放送作家になり、後輩のネタを直している。","地元に戻って家業を継いだ。宴会の挨拶だけは誰にも負けない。","会社員になった。忘年会の出し物は毎年大ウケ。","ピン芸人として再出発した。","YouTuberとして食べていけるようになった。","俳優の仕事が増え、ドラマに出ている。"]};
-function evPick(pool,s){const p=pool.map(e=>[e,e.w(s)]).filter(x=>x[1]>0);return wpick(p)[0]}
+/* which yearly plan each event belongs to: the plan you choose makes its events far more likely */
+const TAGS=[[/劇場の出番|劇場で一度|劇場のランク|コントの大会|前説|営業先の客|セリフを飛ばし|大喜利|ベテラン漫才師|地方の営業/,"stage"],[/単独ライブ|作家さん|漫才の型|ツッコミのフレーズ|劇場で一度|物音|常連さんにネタ/,"neta"],[/バズ|ラジオ|炎上|ドッキリ|深夜のネタ番組|CMの|ファンレター/,"sns"],[/バイト先|夜勤|家賃|仕送り|宝くじ/,"work"]];
+for(const e of GEV.concat(LEV))e.p=TAGS.filter(t=>t[0].test(e.t)).map(t=>t[1]);
+function evPick(pool,s){const p=pool.map(e=>[e,e.w(s)*(e.p.length?(e.p.includes(s.plan)?3.5:.35):1)]).filter(x=>x[1]>0);return wpick(p)[0]}
 function yearStep(s,plan){
-  s.year++;s.tired=0;const L=[];
+  s.year++;s.tired=0;s.plan=plan;const L=[];
   const base=.6;for(const k of ["neta","kake","hana"])grow(s,k,base);
+  const b0={neta:s.neta,kake:s.kake,hana:s.hana,fame:s.fame};
   if(plan==="neta"){grow(s,"neta",4);s.money-=8}
   else if(plan==="stage"){grow(s,"kake",4);grow(s,"hana",1);s.money-=6;s.kon+=2}
   else if(plan==="work"){grow(s,"neta",-1);s.money+=24;s.kon+=5}
   else {grow(s,"hana",3);s.fame+=4+Math.round(R()*4);s.money-=4}
   s.money-=8+(s.kids||0)*4;if(s.job)s.money+=12;
+  const pl=PLAN.find(p=>p[0]===plan);if(pl){const g=Object.keys(b0).map(k=>[k,Math.round(s[k]-b0[k])]).filter(x=>x[1]);L.push([{neta:"ネタを書きまくった",stage:"劇場に出まくった",work:"バイトを増やした",sns:"SNS・動画に力を入れた"}[plan]+"1年。"+(g.length?g.map(x=>({...SKL,fame:"知名度"})[x[0]]+(x[1]>0?" +":" ")+x[1]).join("、"):""),"why"])}
   for(const pool of [GEV,LEV]){const e=evPick(pool,s);e.f(s);L.push([e.t,""])}
   const ch=CH.map((c,i)=>[i,c.w(s)]).filter(x=>x[1]>0);
   if(ch.length&&(s.year===14||R()<.55)){s.pend=wpick(ch)[0];L.push([CH[s.pend].t,"ask"]);return L}
@@ -403,14 +416,17 @@ function finish(s,L){
   const c=contest(s);s.res.push(c.lv);s.best=Math.max(s.best,c.lv);
   const txt=c.lv===7?"漫才グランプリで優勝！":c.lv===6?"決勝の最終決戦まで進んだ。":c.lv===5?(c.tag.length?"敗者復活戦を勝ち上がり、":"")+"決勝の舞台に立った。":c.lv===0?"大会は1回戦で敗退した。":"大会は"+ST[c.lv]+"で敗退した。";
   L.push([txt,c.lv>=5?"gold":c.lv>=3?"big":""]);
+  if(c.lv<7){const f=c.form>=6?"本番は実力以上の出来だった。":c.form<=-6?"本番で緊張し、実力を出し切れなかった。":"";const nx=Math.min(c.lv,6),gap=Math.round(TH[nx]-c.base);
+    L.push([f+(gap<=0?"実力は次の回戦に届いていた。あとは当日の出来だけ。":"次の回戦まで、実力があと"+gap+"点。いちばん足りないのは"+SKL[weakest(s)]+"。"),"why"]);}
   if(c.lv>=5){s.fame+=c.lv*6;s.money+=20+c.lv*8;s.kon+=25;if(c.lv<7)L.push([pick(["翌週からテレビの仕事が10本入った。","地元の新聞に載った。","バイトを辞めた。"]),""])}
   else if(c.lv>=3){s.kon+=8;s.fame+=c.lv}
   else if(c.lv>=2){s.kon-=2}
-  else s.kon-=4+Math.max(0,s.year-4)*.55;
+  else s.kon-=4.2+Math.max(0,s.year-4)*.22;
   s.kon-=2;
   s.kon=clamp(s.kon,0,100);s.fame=clamp(s.fame,0,100);
   if(c.lv===7)return end(s,L,"結成"+s.year+"年目で頂点に立った。翌朝から、電話が鳴りやまない。","win");
   if(s.kon<=0||(s.kon<15&&R()<.3))return end(s,L,"話し合って、コンビを解散した。","split");
+  if(s.year<15&&c.lv<5&&R()<QUIT[c.lv]*(1-s.kon/250))return end(s,L,pick(QUITT),"split");
   if(s.year>=15)return end(s,L,"ラストイヤーが終わった。大会には出られなくなっても、漫才は続く。",s.best>=5?"final":"last");
   return L;
 }
@@ -459,7 +475,7 @@ function draw(anim){
   const s=S;
   $("hName").textContent=s.name;
   $("hYear").innerHTML=s.over?`${s.year}<small>年で幕</small>`:`${s.pend!=null?s.year:s.year+1}<small>年目</small>`;
-  $("hSub").textContent=`${s.gate}・${s.home}出身・${s.age+s.year}歳`;
+  $("hSub").textContent=`${s.gate}・${s.home}出身・${s.age+s.year}歳・いまの実力は${ST[rank(s)]}クラス`;
   $("meters").innerHTML=meter("ネタ力",s.neta,Math.round(s.neta))+meter("掛け合い",s.kake,Math.round(s.kake))+meter("華",s.hana,Math.round(s.hana))+meter("やる気",s.kon,Math.round(s.kon))+meter("知名度",s.fame,Math.round(s.fame))+meter("お金",(s.money+60)/1.6,(s.money>=0?"":"−")+Math.abs(Math.round(s.money))+"万");
   let h='<div class="brow head"><span></span>'+STS.map(x=>`<span>${x}</span>`).join("")+"<span></span></div>";
   for(let y=1;y<=15;y++){
