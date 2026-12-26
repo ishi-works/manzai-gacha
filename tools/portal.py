@@ -15,6 +15,8 @@ CSS = """
 /* game portal package */
 html.embed .credit{display:flex;flex-wrap:wrap;gap:2px 14px;justify-content:space-between;text-align:left}
 #busy{display:none}
+html.embed .past li:nth-child(n+6){display:none}
+@media(max-width:699px){html.embed .meters{width:100%}html.embed .log2{margin-top:12px}html.embed .band{padding-inline:14px}}
 @media(min-width:700px) and (min-height:540px){
   html.embed,html.embed body{height:100%;overflow:hidden}
   html.embed body{display:flex;flex-direction:column}
@@ -54,6 +56,7 @@ html.embed .credit{display:flex;flex-wrap:wrap;gap:2px 14px;justify-content:spac
   html.embed #vGame #plan[style*=none]+#busy{display:grid;place-content:center;height:100%;color:var(--mute);background:var(--panel);border-radius:10px}
   html.embed #vGame .arow{grid-template-columns:8em minmax(0,1fr) auto}
   html.embed #vGame .arow .nm span{display:block;white-space:nowrap}
+  html.embed #vGame .planner .meter{margin-bottom:16px}
   html.embed #vGame .hint{display:block;font-size:12px;line-height:1.45;margin:6px 0;min-height:4.4em}
   html.embed #vGame .pm button{padding:0}
   html.embed #vGame .plan{grid-template-columns:minmax(0,1fr)}
@@ -68,13 +71,18 @@ html.embed .credit{display:flex;flex-wrap:wrap;gap:2px 14px;justify-content:spac
   html.embed .shot img{width:auto;max-width:100%;max-height:calc(100vh - 190px)}
 }
 @media(min-width:700px) and (min-height:540px) and (max-height:639px),(min-width:700px) and (max-width:999px) and (min-height:540px){
-  html.embed #vGame .planner .meter{height:42px;margin:2px 0 10px}
+  html.embed #vGame .planner .meter{height:46px;margin:2px 0 17px}
+  html.embed #vGame .meter .tk.k4 span{display:none}
   html.embed #vGame .planner h3{margin:4px 0 1px}
   html.embed #vGame .arow{margin:2px 0;grid-template-columns:7.2em minmax(0,1fr) auto}
   html.embed #vGame .arow .nm span{font-size:10px;line-height:1.3}
   html.embed #vGame .hint{font-size:11px;line-height:1.4;margin:4px 0;min-height:4.2em}
   html.embed #vGame .styles{margin:3px 0}
-  html.embed #vGame .stagebox{height:96px}
+  html.embed #vGame .stagebox{height:104px}
+  html.embed #vGame .pp{width:24px;height:50px}
+  html.embed #vGame .pp .h{width:19px;height:19px}
+  html.embed #vGame .pp .b{top:16px}
+  html.embed #vGame .mic{height:36px}
   html.embed #vGame .planner .btns button{min-height:34px}
 }
 @media(min-width:1000px) and (min-height:640px){
