@@ -280,6 +280,7 @@ const boke=t=>t.replace(/^→ /,"");
 const RESULT_RE=/^(大会は|漫才グランプリで優勝|決勝の|敗者復活|結成\d+年目で頂点|ラストイヤーが終わった|話し合って|相方から|相方が就職|別々の道|コンビを解散|次の回戦|本番|実力は次)/;
 function bubble(cls,who,txt){$("tb").insertAdjacentHTML("beforeend",`<div class="bub ${cls}"><span class="who">${who}</span>${esc(txt)}</div>`)}
 function act(id,c){if(RM)return;const e=$(id);e.classList.remove("talk","hit","jump");void e.offsetWidth;e.classList.add(c)}
+function confetti(n){if(matchMedia("(prefers-reduced-motion:reduce)").matches)return;const C=["#f0b400","#d42a1c","#ffd34d","#fff","#de5a42"];for(let i=0;i<n;i++){const c=document.createElement("i");c.className="conf";c.style.left=R()*100+"vw";c.style.background=C[i%C.length];c.style.setProperty("--dx",(R()*160-80)+"px");c.style.setProperty("--r",(R()*720-360)+"deg");c.style.animationDuration=(1.3+R()*1.2)+"s";c.style.animationDelay=R()*.4+"s";document.body.appendChild(c);c.addEventListener("animationend",()=>c.remove())}}
 function handHTML(s){return Array.from({length:15},(_,i)=>{const v=s.res[i];const now=!s.over&&i===s.res.length;return `<i class="${v==null?(s.over?"dead":""):v>=5?"g":"r"+Math.min(v,4)}${now?" now":""}" title="${i+1}年目${v==null?"":"："+resText(v)}">${v==null?(i+1):STS[v]}</i>`}).join("")}
 function resetStage(){$("tb").innerHTML="";$("bdx").innerHTML="";const c=$("cup");c.classList.remove("on");c.innerHTML=STS.map(t=>`<i>${t}</i>`).join("");$("spot").style.opacity=1}
 function breakdown(c){
