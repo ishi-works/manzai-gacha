@@ -1,4 +1,7 @@
-"""Generate the text pages (about, data, privacy, contact) for 漫才ガチャ."""
+"""Generate the text pages (about, data, articles) for 漫才ガチャ.
+
+privacy.html and contact.html only forward to the ishiworks.net pages (merged 2026-12-28); edit those in ishiworks-site.
+"""
 import json, pathlib
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
@@ -20,7 +23,7 @@ details{border-top:1px solid var(--line);padding:12px 0}h2+details{border-top:0}
 nav.links{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:14px;margin-top:40px;padding-top:16px;border-top:1px solid var(--line)}"""
 
 NAV = ('<nav class="links"><a href="./">ゲームで遊ぶ</a><a href="about.html">遊び方と仕組み</a>'
-       '<a href="privacy.html">プライバシーポリシー</a><a href="contact.html">運営者・お問い合わせ</a></nav>')
+       '<a href="/privacy.html">プライバシーポリシー</a><a href="/contact.html">運営者・お問い合わせ</a></nav>')
 ARTICLES = [("yusho.html", "M-1で優勝できる確率は？"), ("kessei.html", "M-1は結成何年目が強い？"),
             ("data.html", "M-1のエントリー数の推移"), ("simulation.html", "漫才ガチャを100万回まわした結果")]
 PR = '''<div class="pr"><span class="prl">PR</span><a href="https://rpx.a8.net/svt/ejp?a8mat=4BILT0+3U4L4I+2HOM+BW8O1&rakuten=y&a8ejpredirect=http%3A%2F%2Fhb.afl.rakuten.co.jp%2Fhgc%2F0ea62065.34400275.0ea62066.204f04c0%2Fa26120895648_4BILT0_3U4L4I_2HOM_BW8O1%3Fpc%3Dhttps%253A%252F%252Fsearch.rakuten.co.jp%252Fsearch%252Fmall%252FM-1%2525E3%252582%2525B0%2525E3%252583%2525A9%2525E3%252583%2525B3%2525E3%252583%252597%2525E3%252583%2525AA%252BDVD%252F%26m%3Dhttps%253A%252F%252Fsearch.rakuten.co.jp%252Fsearch%252Fmall%252FM-1%2525E3%252582%2525B0%2525E3%252583%2525A9%2525E3%252583%2525B3%2525E3%252583%252597%2525E3%252583%2525AA%252BDVD%252F" rel="nofollow sponsored noopener" target="_blank">歴代のM-1グランプリDVDを楽天市場で見る</a><img border="0" width="1" height="1" src="https://www10.a8.net/0.gif?a8mat=4BILT0+3U4L4I+2HOM+BW8O1" alt=""></div>
@@ -223,42 +226,6 @@ DATA = f"""
 """
 
 
-PRIVACY = """
-<p>「漫才ガチャ」（以下「本サイト」）は、ishiworks.net（以下「運営者」）が運営しています。本サイトでの情報の扱いについて、次のとおり定めます。</p>
-<h2>1. 本サイトが保存する情報</h2>
-<p>本サイトは会員登録やログインがなく、氏名やメールアドレスなどの個人情報を集めません。これまでに遊んだコンビの結果（コンビ名・芸歴・最高成績・日付）だけを、お使いのブラウザ内（localStorage）に保存します。この情報は運営者のサーバーには送られず、ブラウザのデータを消去すると削除されます。</p>
-<h2>2. 外部サービスの利用</h2>
-<ul>
-<li><b>Google Fonts</b>：文字の表示に Google のフォント配信を使っています。フォントを読み込む際、IPアドレスなどが Google に送られます。</li>
-<li><b>GitHub Pages</b>：本サイトは GitHub のサービス上で公開されています。アクセス時の情報は GitHub が処理します。</li>
-<li><b>SNSでの共有</b>：共有ボタンを押すと、LINE・X の共有画面に移動します。移動先での情報の扱いは、各サービスのポリシーに従います。</li>
-</ul>
-<h2>3. 広告について</h2>
-<p>本サイトでは、第三者配信の広告サービス「Google アドセンス」を利用することがあります。広告配信事業者は、ユーザーの興味に応じた広告を表示するため、Cookie を使用することがあります。</p>
-<p>Google などの第三者配信事業者は Cookie を使い、ユーザーが本サイトや他のサイトに過去にアクセスした情報にもとづいて広告を配信します。Google が広告 Cookie を使うことで、Google やそのパートナーは、本サイトや他のサイトへのアクセス情報にもとづいて適切な広告を表示できます。</p>
-<p>パーソナライズ広告は、<a href="https://adssettings.google.com/" target="_blank" rel="noopener">Google の広告設定</a>で無効にできます。また、<a href="https://www.aboutads.info/" target="_blank" rel="noopener">www.aboutads.info</a> で、第三者配信事業者の Cookie を無効にできます。Google による情報の扱いについては、<a href="https://policies.google.com/technologies/partner-sites?hl=ja" target="_blank" rel="noopener">Google のポリシー</a>をご覧ください。</p>
-<p>本サイトは、A8.net、もしもアフィリエイトなどのアフィリエイトプログラムに参加しています。紹介した商品やサービスのリンクから購入や申し込みがあった場合、運営者が紹介料を受け取ることがあります。アフィリエイトのリンクには「PR」と表示します。</p>
-<p>本サイトはアフィリエイト広告（Amazonアソシエイト含む）を掲載しています。Amazonのアソシエイトとして、本サイトは適格販売により収入を得ています。</p>
-<h2>4. アクセス解析について</h2>
-<p>本サイトでは、Google が提供するアクセス解析ツール「Google アナリティクス」を利用しています。Google アナリティクスは、訪問者の利用状況（見たページ、滞在時間、おおよその地域、使っている端末など）を把握するために Cookie を使い、個人を特定しない形でデータを集めます。</p>
-<p>集めたデータは、Google のプライバシーポリシーにもとづいて管理されます。くわしくは<a href="https://marketingplatform.google.com/about/analytics/terms/jp/" target="_blank" rel="noopener">Google アナリティクス利用規約</a>と、<a href="https://policies.google.com/technologies/partner-sites?hl=ja" target="_blank" rel="noopener">Google によるデータの使用</a>をご覧ください。ブラウザの設定で Cookie を無効にするか、<a href="https://tools.google.com/dlpage/gaoptout?hl=ja" target="_blank" rel="noopener">Google アナリティクス オプトアウト アドオン</a>を使うと、データの収集を止められます。</p>
-<h2>5. 免責事項</h2>
-<p>本サイトの大会・コンビ・出来事はすべて架空です。実在の大会の数字は報道にもとづく目安で、正確さを保証するものではありません。本サイトの利用によって生じた損害について、運営者は責任を負いません。</p>
-<h2>6. 改定</h2>
-<p>このポリシーは、必要に応じて改定します。改定後の内容は、このページに掲載した時点から適用されます。</p>
-<p class="note">制定日：2026年12月8日</p>
-"""
-
-CONTACT = """
-<h2>運営者</h2>
-<p>ishiworks.net</p>
-<h2>お問い合わせ</h2>
-<p>ご意見、不具合の報告、データの誤りのご指摘は、GitHub の Issues からお送りください。</p>
-<p><a href="https://github.com/ishi-works/manzai-gacha/issues" target="_blank" rel="noopener">お問い合わせ（GitHub Issues）</a></p>
-<p class="note">投稿は GitHub 上で公開されます。個人情報は書かないようご注意ください。</p>
-<h2>このサイトについて</h2>
-<p>「漫才ガチャ」は、漫才コンビの芸人人生を1年ずつ生き、年末の漫才グランプリで優勝を目指すブラウザゲームです。仕組みは<a href="about.html">遊び方と仕組み</a>、参考にした数字は<a href="data.html">M-1のエントリー数と優勝確率</a>をご覧ください。本サイトは非公式のファンゲームで、実在の大会の主催者とは関係ありません。</p>
-"""
 
 KESSEI = f"""
 <div class="ans">準決勝に進む割合がいちばん高いのは<b>結成15年のラストイヤー</b><p>プロのコンビの12.4%、およそ8組に1組が準決勝に進んでいます。</p></div>
@@ -365,12 +332,10 @@ page("yusho.html", "M-1で優勝できる確率は？1組のコンビの15年で
 page("about.html", "遊び方と仕組み", "漫才ガチャの遊び方、分かれ道の例、大会の勝ち上がりの仕組み、優勝できる確率をまとめました。", ABOUT)
 page("data.html", "M-1グランプリのエントリー数の推移と優勝する確率", "M-1グランプリのエントリー数は2001年の1,603組から、2026年は過去最多の12,663組に。優勝する確率は約1万2,663分の1。各回戦に進めるコンビの数、出場条件、2026年の決勝の結果もまとめました。", DATA, h1="M-1のエントリー数の推移")
 page("simulation.html", "漫才ガチャを100万回まわしてわかった、優勝と解散の確率", "芸人人生ゲーム「漫才ガチャ」を100万回シミュレーション。優勝は0.12%（約1,000組に1組）、解散は98%。解散は1年目が、優勝は15年目がいちばん多い。才能の星と1年の使い方で、結果がどれだけ変わるかをまとめました。", SIM, h1="漫才ガチャを100万回まわした結果")
-page("privacy.html", "プライバシーポリシー", "「漫才ガチャ」のプライバシーポリシー（保存する情報、外部サービス、広告、Cookie について）。", PRIVACY)
-page("contact.html", "運営者・お問い合わせ", "「漫才ガチャ」の運営者とお問い合わせ先。", CONTACT)
 
-pages = ["", "about.html", "data.html", "simulation.html", "kessei.html", "yusho.html", "privacy.html", "contact.html"]
+pages = ["", "about.html", "data.html", "simulation.html", "kessei.html", "yusho.html"]
 (ROOT / "sitemap.xml").write_text(
     '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
-    + "".join(f"  <url><loc>{U}{p}</loc><lastmod>2026-12-24</lastmod></url>\n" for p in pages)
+    + "".join(f"  <url><loc>{U}{p}</loc><lastmod>2026-12-28</lastmod></url>\n" for p in pages)
     + "</urlset>\n", encoding="utf-8")
 print("ok")
